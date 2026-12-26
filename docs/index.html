@@ -326,7 +326,7 @@ match1:[t('仁川 · 大型组颁奖','Incheon · Large Division awards'),t('清
 china0:[t('北京 · 机器人世界杯中国赛','Beijing · RoboCup China Open'),t('北京联合大学机器人学院','Beijing Union University'),src.buu],
 china1:[t('北京 · 小型组比赛','Beijing · Small Division matches'),t('华中科技大学新闻网','HUST News'),src.hust],
 china2:[t('北京 · 中国赛场边准备','Beijing · Preparing for a match'),t('北京联合大学机器人学院','Beijing Union University'),src.buu],
-hnu0:[t('长沙 · 5 对 5 邀请赛','Changsha · 5-a-side invitational'),t('湖南大学新闻网','Hunan University'),src.changsha],
+hnu0:[t('长沙 · 大型组 Advanced（5v5）','Changsha · Large Advanced (5v5)'),t('湖南大学新闻网','Hunan University'),src.changsha],
 hnu1:[t('长沙 · 参赛队伍入场','Changsha · Team parade'),t('湖南大学新闻网','Hunan University'),src.changsha],
 hnu2:[t('长沙 · 机器人列队入场','Changsha · Robots at the opening ceremony'),t('湖南大学新闻网','Hunan University'),src.changsha]
 });
@@ -404,7 +404,7 @@ return '<section class="frame photo-show" aria-label="'+t('比赛照片轮播','
 function setSlide(i){slide=(i+slideKeys.length)%slideKeys.length;$('.stage').innerHTML=img(slideKeys[slide],'',false);all('.dot').forEach((b,j)=>b.setAttribute('aria-pressed',j===slide))}
 function promo(){return '<section class="promo">'+textures(1)+'<div class="frame"><div><h2>'+t('中国队伍<br>历年参赛记录','Chinese teams<br>and results')+'</h2>'+link('teams',t('查看队伍名录','Team directory'),'pill')+'</div>'+logo()+'</div></section>'}
 function stories(){return [
- ['2026-12-20','hnu0','closed',t('长沙邀请赛闭幕，HRT 获 3 对 3 季军','HRT takes third in Changsha 3v3'),t('华中科技大学 HRT 在季军赛中以 3 比 2 获胜。湖南大学与吉林大学组成的 CSN 联队获 5 对 5 季军。','HRT won the third-place match 3–2. CSN, a joint team from Hunan University and Jilin University, took third in 5v5.')],
+ ['2026-12-20','hnu0','closed',t('长沙邀请赛闭幕，HRT 获大型组 Foundation 季军','HRT takes third in Large Foundation at Changsha'),t('华中科技大学 HRT 在 Foundation（3v3）季军赛中以 3 比 2 获胜。湖南大学与吉林大学组成的 CSN 联队获 Advanced（5v5）季军。','HRT won the Foundation (3v3) third-place match 3–2. CSN, a joint team from Hunan University and Jilin University, took third in Advanced (5v5).')],
  ['2026-12-08','game0','cfp',t('2027 年机器人世界杯人形足球组发布参赛通知','RoboCup 2027 opens applications for humanoid soccer'),t('国际联赛公布小型组、中型组和大型组的申请条件，参赛队需按组别分别提交材料。','The league has published requirements for all three divisions. Teams entering multiple divisions must apply separately.')],
  ['2026-07-07','match1','thu',t('清华火神队夺得世界杯大型组冠军','Tsinghua Hephaestus takes the Large Division title'),t('在韩国仁川举行的决赛中，清华火神队以 6 比 2 战胜中国农业大学山海队。','Tsinghua Hephaestus beat CAU Mountain&Sea 6–2 in the final in Incheon, South Korea.')],
  ['2026-05-07','china1','hust',t('华中科技大学 HRT 队获中国赛小型组冠军','HUST HRT wins the Small Division in Beijing'),t('华中科技大学 HRT 队首次参加中国赛，在决赛中以 2 比 0 战胜浙江大学队。','HUST HRT beat Zhejiang University 2–0 in the final on its first appearance at the China Open.')],

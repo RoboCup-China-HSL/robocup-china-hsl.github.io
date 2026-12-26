@@ -1269,7 +1269,8 @@ const roster = {
       "team": "hrt",
       "event": "changsha",
       "entry": "HRT",
-      "division": "3v3",
+      "division": "Large",
+      "configuration": "Foundation",
       "result": "3",
       "games": [
         [
@@ -1381,7 +1382,8 @@ const roster = {
       "id": "cs-water",
       "team": "water",
       "event": "changsha",
-      "division": "3v3",
+      "division": "Large",
+      "configuration": "Foundation",
       "result": "8",
       "entry": "Water",
       "games": [
@@ -1422,7 +1424,8 @@ const roster = {
       "id": "cs-jlu-aim",
       "team": "jlu-aim",
       "event": "changsha",
-      "division": "3v3",
+      "division": "Large",
+      "configuration": "Foundation",
       "result": "5",
       "entry": "JLU AIM",
       "games": [
@@ -1799,7 +1802,8 @@ const roster = {
       "id": "changsha-csn-5v5",
       "event": "changsha",
       "entry": "CSN",
-      "division": "5v5",
+      "division": "Large",
+      "configuration": "Advanced",
       "result": "3",
       "evidence": "https://hn.rednet.cn/content/646056/64/16589994.html",
       "teams": [
@@ -1812,7 +1816,8 @@ const roster = {
       "team": "bigherox",
       "event": "changsha",
       "entry": "BigHeroX",
-      "division": "3v3",
+      "division": "Large",
+      "configuration": "Foundation",
       "games": [
         [
           "Round 3",

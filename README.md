@@ -33,7 +33,7 @@ npm start
 
 队伍名录按 `clubs` 中的英文名排序，每队只显示一次。添加参赛记录时，在 `rows` 中保留原始参赛名，用 `team` 指向固定的队伍 ID。联队用 `teams` 存放各成员队的 ID。例如，长沙的 CSN 在成绩表中占一行，BigHeroX 和 JLU AIM 的详情页都能查到这条记录。
 
-赛事和组别筛选会匹配同一条参赛记录。澳门的 Major 和 U19 中型组都归入 M。长沙的 3v3 和 5v5 只表示赛制，可用关键词搜索，不据此推断尺寸组别。新增赛事时，同时更新 `docs/teams.js` 中的 `competitions` 和 `sourceFor`。
+赛事和组别筛选会匹配同一条参赛记录。澳门的 Major 和 U19 中型组都归入 M。长沙的两种赛制都归入大型组（`division: "Large"`）。用 `configuration` 区分 Foundation（3v3）与 Advanced（5v5），两种赛制分别列出成绩。新增赛事时，同时更新 `docs/teams.js` 中的 `competitions` 和 `sourceFor`。
 
 修改后运行 `npm test`，再提交到 `main`。照片来源见网页的“图片来源”栏目。
 

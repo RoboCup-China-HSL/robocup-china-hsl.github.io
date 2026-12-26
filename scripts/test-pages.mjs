@@ -71,11 +71,25 @@ for(const lang of ['zh','en']){
  assert.deepEqual(listed('RCAP Beijing'),['cau-mountain-sea','vector-x','thu-hephaestus'])
  assert.deepEqual(listed('北京大师赛 M'),['vector-x'])
  assert.deepEqual(listed('中型组'),listed('','','Middle'))
- assert.deepEqual(listed('','changsha','5v5'),['bigherox','jlu-aim'])
+ const changsha=['bigherox','hrt','jlu-aim','water']
+ const advanced=['bigherox','jlu-aim']
+ assert.ok(run("seed.filter(r=>r.event==='changsha').every(r=>r.division==='Large' && Object.hasOwn(configurations,r.configuration))"))
+ assert.deepEqual(listed('','changsha','Large'),changsha)
+ assert.equal((dom['#listing'].innerHTML.match(/>L<\/abbr>/g)||[]).length,4)
+ assert.match(dom['#listing'].innerHTML,/Foundation \/ Advanced/)
+ assert.deepEqual(listed('','changsha','Middle'),[])
+ assert.deepEqual(listed('','changsha','Foundation'),changsha)
+ assert.deepEqual(listed('','changsha','Advanced'),advanced)
+ assert.deepEqual(listed('长沙 L Foundation'),changsha)
+ assert.deepEqual(listed('Advanced','changsha','Large'),advanced)
+ assert.deepEqual(listed('3v3'),changsha)
+ assert.deepEqual(listed('5v5'),advanced)
+ assert.deepEqual(listed('5对5'),advanced)
+ assert.deepEqual(listed('Advanced','changsha','Foundation'),[])
  assert.deepEqual(listed('CSN'),['bigherox','jlu-aim'])
  assert.deepEqual(listed('浙江大学','macao','Middle'),['zjudancer'])
  assert.deepEqual(listed('ZJUDancer','incheon','Middle'),[])
- assert.deepEqual(listed('Water','changsha','Large'),[])
+ assert.deepEqual(listed('Water','changsha','Large'),['water'])
  assert.deepEqual(listed('澳门','macao','Middle'),['pcms-hrg','zjudancer'])
  assert.deepEqual(listed('WHU United','incheon','Large'),['whuai-invic'])
  assert.deepEqual(listed('Invic'),['whuai-invic'])
@@ -98,12 +112,23 @@ for(const lang of ['zh','en']){
  for(const ev of run('eventList()')){
   openList('results',ev)
   assert.equal(rowsShown(),run('seed.filter(r=>r.event==='+JSON.stringify(ev)+').length'))
-  if(ev==='changsha')assert.equal((dom['#listing'].innerHTML.match(/CSN/g)||[]).length,1)
+  if(ev==='changsha'){
+   assert.equal((dom['#listing'].innerHTML.match(/CSN/g)||[]).length,1)
+   const headings=Array.from(dom['#listing'].innerHTML.matchAll(/<h3>([^<]+)<\/h3>/g),m=>m[1])
+   const large=lang==='zh'?'大型组':'Large'
+   assert.deepEqual(headings,[large+' · Foundation (3v3)',large+' · Advanced (5v5)'])
+   for(const [division,count] of [['Large',5],['Foundation',4],['Advanced',1],['Small',0]]){
+    listed('',ev,division)
+    assert.equal(rowsShown(),count)
+   }
+  }
  }
  for(const key of ['#query','#division','#region','.directory'])delete dom[key]
  for(const id of ['jlu-aim','bigherox']){
   check('team/'+id)
   assert.match(dom['#main'].innerHTML,/CSN/)
+  assert.match(dom['#main'].innerHTML,/Advanced \(5v5\)/)
+  assert.match(dom['#main'].innerHTML,/Foundation \(3v3\)/)
  }
  console.log(lang,'OK')
 }
