@@ -293,6 +293,8 @@ dialog{max-width:100vw;width:100vw}dialog img{max-width:100%}.lightbar{gap:4px;p
 const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
 const assets={
  china103192:'./photos/china103192.jpg',china100192:'./photos/china100192.jpg',
+ incheon104:'./photos/incheon104.jpg',incheon105:'./photos/incheon105.jpg',
+ incheon106:'./photos/incheon106.jpg',incheon107:'./photos/incheon107.jpg',
  "hnu1": "./photos/hnu1.jpg", "game0": "./photos/game0.jpg", "china2": "./photos/china2.jpg", "china0": "./photos/china0.jpg", "china1": "./photos/china1.jpg", "match21": "./photos/match21.jpg", "match1": "./photos/match1.jpg", "game1": "./photos/game1.jpg", "hnu0": "./photos/hnu0.jpg", "logo0": "./photos/logo0.jpg", "hnu2": "./photos/hnu2.jpg"};
 const src={
   world:'https://hsl.robocup.org/robocup-2027/',
@@ -342,6 +344,10 @@ function textures(type){
 const captions=()=>({
 china103192:[t('中国赛 · 参赛队员与机器人合影','China Open · Participants with their robots')],
 china100192:[t('中国赛 · 参赛队员合影','China Open · Group photo of participants')],
+incheon104:[t('仁川 · 半决赛，双方 3 号机器人争球','Incheon · The two No. 3 robots contest the ball in the semifinals')],
+incheon105:[t('仁川 · 瑞士轮第二天，ZJUDancer 的 4 号机器人','Incheon · ZJUDancer’s No. 4 on day two of the Swiss stage')],
+incheon106:[t('仁川 · 红蓝双方在球门前争抢','Incheon · Red and blue robots battle for the ball in front of goal')],
+incheon107:[t('仁川 · 武汉大学与 Hamburg Bit-Bots 队员及机器人合影','Incheon · Wuhan University and Hamburg Bit-Bots with their robots')],
 match21:[t('仁川 · 人形机器人足球比赛','Incheon · Humanoid soccer match'),'Booster Robotics',src.booster],
 game0:[t('仁川 · 大型组比赛','Incheon · Large Division match'),t('清华大学自动化系','Tsinghua University'),src.thu],
 game1:[t('仁川 · 清华火神队场边调试','Incheon · Tsinghua Hephaestus at the touchline'),t('清华大学自动化系','Tsinghua University'),src.thu],
@@ -354,8 +360,11 @@ hnu1:[t('长沙 · 参赛队伍入场','Changsha · Team parade'),t('湖南大�
 hnu2:[t('长沙 · 机器人列队入场','Changsha · Robots at the opening ceremony'),t('湖南大学新闻网','Hunan University'),src.changsha]
 });
 const groupPhotos=['china103192','china100192'];
-const galleryKeys=[...groupPhotos,'hnu0','game1','china0','hnu2','match21','china2','game0','hnu1','china1','match1'];
-const ratio={china103192:'5000/3328',china100192:'5000/3330',match21:"1656/972",game0:"1000/563",game1:"1000/668",match1:"1536/864",china0:"1000/666",china1:"1536/651",china2:"1000/750",hnu0:"1000/667",hnu1:"1000/665",hnu2:"1000/666"};
+const galleryKeys=[...groupPhotos,'incheon104','incheon105','incheon106','incheon107',
+ 'hnu0','game1','china0','hnu2','match21','china2','game0','hnu1','china1','match1'];
+const ratio={china103192:'5000/3328',china100192:'5000/3330',
+ incheon104:'1264/1567',incheon105:'1264/1575',incheon106:'1264/933',incheon107:'1264/897',
+ match21:"1656/972",game0:"1000/563",game1:"1000/668",match1:"1536/864",china0:"1000/666",china1:"1536/651",china2:"1000/750",hnu0:"1000/667",hnu1:"1000/665",hnu2:"1000/666"};
 function img(key,cl='',lazy=true){
  const loading=cl==='on'?'fetchpriority="high" ':lazy?'loading="lazy" ':'';
  const classes=groupPhotos.includes(key)?('group-photo '+cl).trim():cl;

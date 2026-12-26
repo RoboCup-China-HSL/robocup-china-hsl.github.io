@@ -6,7 +6,7 @@ const html=read('index.html')
 const code=html.match(/<script>([\s\S]+?)<\/script>/)[1]+'\n'+read('roster.js')+'\n'+read('teams.js')
 const base='https://robocup-china-hsl.github.io/'
 const refs=[...html.matchAll(/(?:url\(|["'])(\.\/(?:fonts|photos)\/[\w.-]+|\.\/(?:teams\.(?:css|js)|roster\.js))/g)]
-assert.equal(refs.length,24)
+assert.equal(refs.length,28)
 for(const [,path] of refs){
  assert.ok(new URL(path,base).href.startsWith(base))
  assert.ok(existsSync(new URL('../docs/'+path,import.meta.url)))
@@ -41,6 +41,12 @@ for(const lang of ['zh','en']){
  run(code)
  const check=hash=>{context.location.hash='#'+hash;run('render()');assert.ok(dom['#main'].innerHTML.length>30,hash)}
  const groupPhotos=['china103192','china100192']
+ const incheonPhotos=['incheon104','incheon105','incheon106','incheon107']
+ assert.deepEqual(Array.from(run('galleryKeys.slice(2,6)')),incheonPhotos)
+ for(const key of incheonPhotos){
+  assert.equal(run("assets['"+key+"']"),'./photos/'+key+'.jpg')
+  assert.ok(run("captions()['"+key+"'][0]").includes(lang==='zh'?'仁川':'Incheon'))
+ }
  for(const list of ['heroKeys','slideKeys','galleryKeys']){
   const keys=Array.from(run(list))
   assert.deepEqual(keys.slice(0,2),groupPhotos)
