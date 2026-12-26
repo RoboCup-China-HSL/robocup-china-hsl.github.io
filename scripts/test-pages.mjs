@@ -6,7 +6,7 @@ const html=read('index.html')
 const code=html.match(/<script>([\s\S]+?)<\/script>/)[1]+'\n'+read('roster.js')+'\n'+read('teams.js')
 const base='https://robocup-china-hsl.github.io/'
 const refs=[...html.matchAll(/(?:url\(|["'])(\.\/(?:fonts|photos)\/[\w.-]+|\.\/(?:teams\.(?:css|js)|roster\.js))/g)]
-assert.equal(refs.length,22)
+assert.equal(refs.length,24)
 for(const [,path] of refs){
  assert.ok(new URL(path,base).href.startsWith(base))
  assert.ok(existsSync(new URL('../docs/'+path,import.meta.url)))
@@ -40,6 +40,17 @@ for(const lang of ['zh','en']){
  const run=expr=>runInNewContext(expr,context)
  run(code)
  const check=hash=>{context.location.hash='#'+hash;run('render()');assert.ok(dom['#main'].innerHTML.length>30,hash)}
+ const groupPhotos=['china103192','china100192']
+ for(const list of ['heroKeys','slideKeys','galleryKeys']){
+  const keys=Array.from(run(list))
+  assert.deepEqual(keys.slice(0,2),groupPhotos)
+  assert.equal(new Set(keys).size,keys.length)
+  assert.ok(keys.every(key=>run(`galleryKeys.includes('${key}')`)))
+ }
+ for(const [i,key] of groupPhotos.entries()){
+  assert.equal(run(`assets['${key}']`),'./photos/'+key+'.jpg')
+  assert.equal(run(`ratio['${key}']`),i===0?'5000/3328':'5000/3330')
+ }
  for(const page of run("Object.keys(labels()).filter(k=>k!=='team'&&k!=='results')"))check(page)
  const menu=dom.header.innerHTML.match(/class="mega events-menu">([\s\S]*?)<\/li>/)[1]
  const groups=Array.from(menu.matchAll(/<section><h3>(.*?)<\/h3>(.*?)<\/section>/g))

@@ -87,13 +87,16 @@ header{position:relative;z-index:100;background:white;border-bottom:2px solid va
 .pill:hover{filter:brightness(.89);text-decoration:none}
 .gold{background:var(--gold);color:#431c0a}.wine{background:var(--wine)}
 .lead{position:relative;overflow:hidden}
-.film{height:clamp(320px,50vw,760px);position:relative;overflow:hidden;isolation:isolate;background:#342122}
+.film{height:clamp(320px,50vw,max(760px,45vw));position:relative;overflow:hidden;isolation:isolate;background:#342122}
 .film>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
-.film>img.on{opacity:1}.film>img:nth-child(3){object-position:50% 65%}
+.film>img.on{opacity:1}.film>img[src$="/china0.jpg"]{object-position:50% 65%}
+.film>img.group-photo,.stage img.group-photo{object-position:center bottom}
+/* Leave the group and the event logos above the white curve. */
+.film>img.group-photo{padding-bottom:4.18vw;background:white}
 @media(min-width:1280px){.notice-acts a:first-child{min-width:351px}.notice-acts a:last-child{min-width:309px}}
 .film:after{content:"";position:absolute;left:50%;bottom:0;transform:translate(-50%,89%);width:125vw;height:38vw;border-radius:9999px;background:white;pointer-events:none}
 .film>a{position:absolute;z-index:2;left:50%;bottom:40px;transform:translateX(-50%);white-space:nowrap}
-.pause{position:absolute;right:18px;bottom:calc(4.18vw + 16px);height:38px;width:38px;background:#0007;border-radius:50%;display:grid;place-items:center;color:white}
+.pause{position:absolute;z-index:2;right:18px;top:16px;height:38px;width:38px;background:#0007;border-radius:50%;display:grid;place-items:center;color:white}
 .identity{padding-block:40px}
 .identity h1{margin-bottom:5px}
 .identity p{font-size:2rem;line-height:1.35;font-weight:700;font-style:italic;color:#111e;margin-bottom:20px}
@@ -217,6 +220,9 @@ main:focus{outline:none}
 .feature-row{display:block;padding-block:30px}
 .notice-acts{align-items:start;margin-top:30px}
 .film:after{width:140vw;height:80vw}
+.film>img.group-photo{padding-bottom:8.8vw}
+.pause{top:auto;bottom:16px}
+.dots{bottom:-44px}
 .identity{padding-block:25px}.identity h1{font-size:3.5rem}
 .feature{padding-block:50px 75px}
 .promo h2{font-size:3.25rem}
@@ -243,15 +249,16 @@ h2{font-size:2.5rem}.feature-row h2{font-size:clamp(1.85rem,7.8vw,2.5rem);margin
 .feature-row br.optional{display:none}
 p,.bodyText{font-size:1.125rem;line-height:1.5}
 .pill{font-size:1.125rem;padding:15px 25px;max-width:100%}
-.film{height:clamp(260px,56vw,680px)}.film:after{width:180vw;height:110vw}
-.film>a{bottom:30px}.pause{right:12px;bottom:calc(12.1vw + 12px)}
+.film{height:clamp(280px,56vw,680px)}.film:after{width:180vw;height:110vw}
+.film>img.group-photo{padding-bottom:max(70px,12.1vw)}
+.film>a{bottom:min(4vw,30px)}.pause{right:12px;bottom:min(5vw,35px)}
 .identity h1{font-size:clamp(2rem,8.55vw,3rem)}
 .identity p{font-size:1.375rem}
 .intro{padding-top:22px;padding-bottom:15px}
 .social a{width:50px;height:50px}.social svg{width:25px;height:25px}
 .feature{padding-block:36px 50px}.feature h2,.gallery h2,.news h2{font-size:2rem}
 .ctas{gap:12px;margin-top:25px}
-.photo-show .stage{height:clamp(230px,56vw,400px)}.dots{padding-inline:14px}
+.photo-show .stage{height:clamp(min(230px,60vw),56vw,400px)}.dots{padding-inline:14px}
 .promo{margin-block:32px 38px}.promo .frame{padding-block:50px 30px;flex-direction:column;align-items:start}
 .promo h2{font-size:2.5rem;margin-bottom:24px}.promo .logo{width:200px;margin:0 auto}
 .news-row{grid-template-columns:1fr}.story{min-height:460px}
@@ -284,7 +291,9 @@ dialog{max-width:100vw;width:100vw}dialog img{max-width:100%}.lightbar{gap:4px;p
 <script>
 'use strict';
 const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
-const assets={"hnu1": "./photos/hnu1.jpg", "game0": "./photos/game0.jpg", "china2": "./photos/china2.jpg", "china0": "./photos/china0.jpg", "china1": "./photos/china1.jpg", "match21": "./photos/match21.jpg", "match1": "./photos/match1.jpg", "game1": "./photos/game1.jpg", "hnu0": "./photos/hnu0.jpg", "logo0": "./photos/logo0.jpg", "hnu2": "./photos/hnu2.jpg"};
+const assets={
+ china103192:'./photos/china103192.jpg',china100192:'./photos/china100192.jpg',
+ "hnu1": "./photos/hnu1.jpg", "game0": "./photos/game0.jpg", "china2": "./photos/china2.jpg", "china0": "./photos/china0.jpg", "china1": "./photos/china1.jpg", "match21": "./photos/match21.jpg", "match1": "./photos/match1.jpg", "game1": "./photos/game1.jpg", "hnu0": "./photos/hnu0.jpg", "logo0": "./photos/logo0.jpg", "hnu2": "./photos/hnu2.jpg"};
 const src={
   world:'https://hsl.robocup.org/robocup-2027/',
   cfp:'https://hsl.robocup.org/robocup-2027/call-for-participation/',
@@ -331,6 +340,8 @@ function textures(type){
   return '<svg class="lines" aria-hidden="true" viewBox="0 0 1360 310" preserveAspectRatio="none">'+(type===0?'<defs>'+gradient+'</defs><rect width="1360" height="310" fill="url(#pale)"/>':'')+'<g fill="none" stroke="'+(type===1?'#efaaa5':'white')+'" stroke-width="'+(type===1?6:3)+'">'+paths+'</g>'+(type===0?'<rect width="1360" height="310" fill="url(#wash)"/>':'')+'</svg>'
 }
 const captions=()=>({
+china103192:[t('中国赛 · 参赛队员与机器人合影','China Open · Participants with their robots')],
+china100192:[t('中国赛 · 参赛队员合影','China Open · Group photo of participants')],
 match21:[t('仁川 · 人形机器人足球比赛','Incheon · Humanoid soccer match'),'Booster Robotics',src.booster],
 game0:[t('仁川 · 大型组比赛','Incheon · Large Division match'),t('清华大学自动化系','Tsinghua University'),src.thu],
 game1:[t('仁川 · 清华火神队场边调试','Incheon · Tsinghua Hephaestus at the touchline'),t('清华大学自动化系','Tsinghua University'),src.thu],
@@ -342,9 +353,14 @@ hnu0:[t('长沙 · 大型组 Advanced（5v5）','Changsha · Large Advanced (5v5
 hnu1:[t('长沙 · 参赛队伍入场','Changsha · Team parade'),t('湖南大学新闻网','Hunan University'),src.changsha],
 hnu2:[t('长沙 · 机器人列队入场','Changsha · Robots at the opening ceremony'),t('湖南大学新闻网','Hunan University'),src.changsha]
 });
-const galleryKeys=['hnu0','game1','china0','hnu2','match21','china2','game0','hnu1','china1','match1'];
-const ratio={match21:"1656/972",game0:"1000/563",game1:"1000/668",match1:"1536/864",china0:"1000/666",china1:"1536/651",china2:"1000/750",hnu0:"1000/667",hnu1:"1000/665",hnu2:"1000/666"};
-const img=(key,cl='',lazy=true)=>'<img style="--ratio:'+ratio[key]+'" '+(lazy?'loading="lazy" ':'')+'decoding="async" class="'+cl+'" alt="'+captions()[key][0]+'" src="'+assets[key]+'">';
+const groupPhotos=['china103192','china100192'];
+const galleryKeys=[...groupPhotos,'hnu0','game1','china0','hnu2','match21','china2','game0','hnu1','china1','match1'];
+const ratio={china103192:'5000/3328',china100192:'5000/3330',match21:"1656/972",game0:"1000/563",game1:"1000/668",match1:"1536/864",china0:"1000/666",china1:"1536/651",china2:"1000/750",hnu0:"1000/667",hnu1:"1000/665",hnu2:"1000/666"};
+function img(key,cl='',lazy=true){
+ const loading=cl==='on'?'fetchpriority="high" ':lazy?'loading="lazy" ':'';
+ const classes=groupPhotos.includes(key)?('group-photo '+cl).trim():cl;
+ return '<img style="--ratio:'+ratio[key]+'" '+loading+'decoding="async" class="'+classes+'" alt="'+captions()[key][0]+'" src="'+assets[key]+'">'
+}
 
 const labels=()=>({
 home:t('首页','Home'),events:t('赛事日历','Event calendar'),china:t('中国赛','China Open'),world:t('世界杯','World Championship'),regional:t('亚太赛事','Asia-Pacific events'),leagues:t('联赛与组别','League divisions'),resources:t('技术资源','Technical resources'),teams:t('中国参赛队伍','Teams in China'),results:t('比赛成绩','Results'),media:t('赛事影像','Photos and video'),news:t('新闻公告','News'),organization:t('组织机构','Organization'),partners:t('合作伙伴','Partners'),about:t('联赛介绍','About the league'),contact:t('联系方式','Contact'),credits:t('图片来源','Photo credits')});
@@ -392,8 +408,8 @@ function navReset(mobile=true){
  all('.mega').forEach(m=>m.hidden=true);all('.nav-item[aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','false'));
  if(mobile){$('#nav').classList.remove('open');$('.burger').setAttribute('aria-expanded','false');$('.burger').textContent='☰'}
 }
-const heroKeys=['match21','game0','china0','hnu0'];
-const slideKeys=['game0','hnu0','china2','hnu2','game1'];
+const heroKeys=[...groupPhotos,'match21','game0','china0','hnu0'];
+const slideKeys=[...groupPhotos,'game0','hnu0','china2','hnu2','game1'];
 let hero=0,slide=0,current=0,newsPage=0,clock=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const pageSize=()=>innerWidth<768?1:innerWidth<1024?2:3;
@@ -410,7 +426,9 @@ function play(){
  b.onclick=()=>{paused=!paused;play()};
  const imgs=all('.film>img');imgs.forEach((el,i)=>el.setAttribute('aria-hidden',i!==hero));
  if(!paused)clock=setInterval(()=>{if(document.hidden||!$('.film')||$('.film').getBoundingClientRect().bottom<0||$('dialog').open)return;
- hero=(hero+1)%imgs.length;imgs.forEach((im,i)=>{im.classList.toggle('on',i===hero);im.setAttribute('aria-hidden',i!==hero)})},6800)
+ const next=(hero+1)%imgs.length;
+ if(!imgs[hero].complete||!imgs[next].complete)return;
+ hero=next;imgs.forEach((im,i)=>{im.classList.toggle('on',i===hero);im.setAttribute('aria-hidden',i!==hero)})},6800)
 }
 function intro(){return '<p>'+t('球传到脚下，前方有两名对手。带球、传给队友，还是直接射门？','A pass reaches a robot with two defenders ahead. Should it dribble, find a teammate or shoot?')+'</p><p>'+t('在 RoboCup 人形机器人足球比赛中，场上的机器人自己做决定。它们通过摄像头寻找球和球门，判断队友与对手的位置，在跑动中完成传接球和射门。','In RoboCup humanoid soccer, the players make these decisions on their own. They use cameras to find the ball and the goal, locate teammates and opponents, and time each pass or shot while running.')+'</p><p>'+t('场边的队员负责设计机器人、编写程序和调试设备。比赛开始后，机器人自主完成攻防，队员不能遥控它们。','Teams build the robots, develop the software and test their systems at the touchline. During play, the robots attack and defend without remote control.')+'</p><p>'+t('2026 年，原类人组与标准平台组合并为人形机器人足球联赛（HSL），在韩国仁川首次举行合并后的世界杯比赛。','The Humanoid League and Standard Platform League joined to form the Humanoid Soccer League (HSL). The first HSL World Championship took place in Incheon, South Korea, in 2026.')+'</p>'}
 function highlight(){
@@ -443,7 +461,8 @@ const viewer=$('#viewer');
 function showPhoto(i){
  current=(i+galleryKeys.length)%galleryKeys.length;
  const key=galleryKeys[current],[title,by,url]=captions()[key];
- viewer.innerHTML=btn('close',t('关闭','Close'),'×')+img(key,'',false)+'<div class="lightbar">'+btn('lprev',t('上一张','Previous'),chevron(-1))+'<div id="caption">'+title+ext(url,t('图片来源 · ','Photo · ')+by)+'</div>'+btn('lnext',t('下一张','Next'),chevron(1))+'</div>';
+ const source=by?ext(url,t('图片来源 · ','Photo · ')+by):ext(assets[key],t('查看原图','View original'));
+ viewer.innerHTML=btn('close',t('关闭','Close'),'×')+img(key,'',false)+'<div class="lightbar">'+btn('lprev',t('上一张','Previous'),chevron(-1))+'<div id="caption">'+title+source+'</div>'+btn('lnext',t('下一张','Next'),chevron(1))+'</div>';
  if(!viewer.open)viewer.showModal();document.body.classList.add('lock');viewer.querySelector('.close').focus({preventScroll:true})
 }
 viewer.addEventListener('close',()=>document.body.classList.remove('lock'));
