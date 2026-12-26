@@ -30,8 +30,8 @@ function hostedLabels(year,venue,world){
  return [cn+' · '+venue[0],english+' · '+venue[1],cn,english]
 }
 function rcapLabels(year,city,name,cnSuffix='',enSuffix=''){
- const cn=year+' RCAP '+city,english='RCAP '+year+' '+name;
- return [cn+cnSuffix,english+enSuffix,cn,english]
+ const cn=year+' RCAP '+city,english='RCAP '+name;
+ return [cn+cnSuffix,english+enSuffix+' '+year,cn,english+' '+year]
 }
 const events2026={
  china:hostedLabels(2026,['北京','Beijing'],false),

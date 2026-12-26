@@ -102,7 +102,7 @@ for(const lang of ['zh','en']){
  const dancerEvents=run("teamSummary('zjudancer','','')[3]").replace(/<[^>]*>/g,'')
  assert.equal(dancerEvents,lang==='zh'?
   '2026 中国赛 · 2026 世界杯 · 2026 RCAP 澳门 · 2025 世界杯 · 2025 中国赛 · 2024 世界杯 · 2023 中国赛':
-  'RoboCup China Open 2026 · RoboCup 2026 · RCAP 2026 Macao · RoboCup 2025 · RoboCup China Open 2025 · RoboCup 2024 · RoboCup China Open 2023')
+  'RoboCup China Open 2026 · RoboCup 2026 · RCAP Macao 2026 · RoboCup 2025 · RoboCup China Open 2025 · RoboCup 2024 · RoboCup China Open 2023')
  for(const ev of run('eventList()')){
   const short=run(`eventShort('${ev}')`)
   assert.deepEqual(listed(short),listed('',ev),short)
@@ -144,7 +144,7 @@ for(const lang of ['zh','en']){
  assert.deepEqual(listed('','macao','Large'),[])
  assert.deepEqual(listed('仁川 S'),listed('','incheon','Small'))
  assert.deepEqual(listed('2026 RCAP 天津 中型组'),['cau-mountain-sea','thmos'])
- assert.deepEqual(listed('RCAP 2026 Beijing'),['cau-mountain-sea','vector-x','thu-hephaestus'])
+ assert.deepEqual(listed('RCAP Beijing 2026'),['cau-mountain-sea','vector-x','thu-hephaestus'])
  assert.deepEqual(listed('北京大师赛 M'),['vector-x'])
  assert.deepEqual(listed('中型组'),listed('','','Middle'))
  const changsha=['bigherox','hrt','jlu-aim','water']
