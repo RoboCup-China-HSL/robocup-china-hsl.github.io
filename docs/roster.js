@@ -1832,6 +1832,103 @@ const roster = {
           "BigHeroX"
         ]
       ]
+    },
+    {
+      "id": "china-2023-starkit",
+      "event": "china-2023",
+      "division": "KidSize",
+      "entry": "STARKIT",
+      "guest": [
+        "俄罗斯",
+        "Russia"
+      ],
+      "result": "1",
+      "evidence": "https://jjjjb.fjdaily.com/pc/att/202310/16/beea192f-6088-4e6a-87da-4c0698e8bc61.pdf#page=1"
+    },
+    {
+      "id": "china-2023-thmos",
+      "event": "china-2023",
+      "division": "KidSize",
+      "entry": "TH-MOS",
+      "team": "thmos",
+      "result": "2",
+      "evidence": "https://me.tsinghua.edu.cn/info/1003/3063.htm"
+    },
+    {
+      "id": "china-2023-seu-unirobot",
+      "event": "china-2023",
+      "division": "KidSize",
+      "entry": "SEU-Unirobot",
+      "team": "seu-unirobot",
+      "result": "4",
+      "award": "Second Prize",
+      "evidence": "https://automation.seu.edu.cn/zb_32794/main.psp"
+    },
+    {
+      "id": "china-2023-zjudancer",
+      "event": "china-2023",
+      "division": "KidSize",
+      "entry": "ZJUDancer",
+      "team": "zjudancer",
+      "evidence": "https://me.tsinghua.edu.cn/info/1003/3063.htm"
+    },
+    {
+      "id": "china-2024-thmos",
+      "event": "china-2024",
+      "division": "KidSize",
+      "entry": "TH-MOS",
+      "team": "thmos",
+      "result": "1",
+      "evidence": "https://kjt.fujian.gov.cn/xxgk/kjyw/sxdt/202405/t20240528_6456260.htm"
+    },
+    {
+      "id": "china-2024-seu-unirobot",
+      "event": "china-2024",
+      "division": "KidSize",
+      "entry": "SEU-Unirobot",
+      "team": "seu-unirobot",
+      "result": "2",
+      "evidence": "https://automation.seu.edu.cn/zb_32794/main.psp"
+    },
+    {
+      "id": "china-2025-thmos",
+      "event": "china-2025",
+      "division": "KidSize",
+      "entry": "TH-MOS",
+      "team": "thmos",
+      "result": "1",
+      "evidence": "https://me.tsinghua.edu.cn/info/1003/3606.htm"
+    },
+    {
+      "id": "china-2025-zjudancer",
+      "event": "china-2025",
+      "division": "KidSize",
+      "entry": "ZJUDancer",
+      "team": "zjudancer",
+      "result": "2",
+      "evidence": "https://me.tsinghua.edu.cn/info/1003/3606.htm"
+    },
+    {
+      "id": "china-2025-seu-unirobot",
+      "event": "china-2025",
+      "division": "KidSize",
+      "entry": "SEU-Unirobot",
+      "team": "seu-unirobot",
+      "result": "3",
+      "inferred": true,
+      "award": "Second Prize",
+      "evidence": "https://automation.seu.edu.cn/zb_32794/main.psp"
+    },
+    {
+      "id": "china-2025-i-kid",
+      "event": "china-2025",
+      "division": "KidSize",
+      "entry": "I-Kid",
+      "team": "i-kid",
+      "result": "4",
+      "inferred": true,
+      "award": "Second Prize",
+      "evidence": "https://gd.bistu.edu.cn/jxky/3398953d055e480d875a2670b381096c.htm"
     }
   ],
   "sources": {
@@ -1842,5 +1939,156 @@ const roster = {
     "changsha": "https://hn.rednet.cn/content/646056/64/16589994.html",
     "mo": "https://hsl.app.workbuddy.host/?sharecode=BNWLB4CTKX",
     "beijing": "https://bjm2026.robocupap.org/wp-content/2026/2A1.%20RCAP-BJM_Award_Major_Humanoid.pdf"
+  },
+  "chinaArchive": {
+    "china-2025": {
+      "year": 2025,
+      "venue": [
+        "北京",
+        "Beijing"
+      ],
+      "dates": [
+        "5 月 2–4 日",
+        "2–4 May"
+      ],
+      "reports": [
+        [
+          "清华大学",
+          "Tsinghua University",
+          "https://me.tsinghua.edu.cn/info/1003/3606.htm"
+        ],
+        [
+          "北京信息科技大学",
+          "BISTU",
+          "https://gd.bistu.edu.cn/jxky/3398953d055e480d875a2670b381096c.htm"
+        ],
+        [
+          "东南大学",
+          "Southeast University",
+          "https://automation.seu.edu.cn/zb_32794/main.psp"
+        ]
+      ],
+      "games": [
+        [
+          "Group stage",
+          "TH-MOS",
+          "0:0",
+          "SEU-Unirobot"
+        ],
+        [
+          "Semi-Final",
+          "TH-MOS",
+          "5:0",
+          "I-Kid"
+        ],
+        [
+          "Final",
+          "TH-MOS",
+          "2:1",
+          "ZJUDancer"
+        ]
+      ]
+    },
+    "china-2024": {
+      "year": 2024,
+      "venue": [
+        "晋江",
+        "Jinjiang"
+      ],
+      "dates": [
+        "5 月 17–19 日",
+        "17–19 May"
+      ],
+      "reports": [
+        [
+          "福建省科技厅",
+          "Fujian Department of Science and Technology",
+          "https://kjt.fujian.gov.cn/xxgk/kjyw/sxdt/202405/t20240528_6456260.htm"
+        ],
+        [
+          "东南大学",
+          "Southeast University",
+          "https://automation.seu.edu.cn/zb_32794/main.psp"
+        ],
+        [
+          "TH-MOS 赛报",
+          "TH-MOS match report",
+          "https://www.sohu.com/a/783191860_121124031"
+        ]
+      ],
+      "games": [
+        [
+          "Group stage",
+          "SEU-Unirobot",
+          "1:0",
+          "TH-MOS"
+        ],
+        [
+          "Final (a.e.t.)",
+          "TH-MOS",
+          "2:1",
+          "SEU-Unirobot"
+        ]
+      ]
+    },
+    "china-2023": {
+      "year": 2023,
+      "venue": [
+        "晋江",
+        "Jinjiang"
+      ],
+      "dates": [
+        "10 月 13–15 日",
+        "13–15 Oct"
+      ],
+      "reports": [
+        [
+          "清华大学",
+          "Tsinghua University",
+          "https://me.tsinghua.edu.cn/info/1003/3063.htm"
+        ],
+        [
+          "东南大学",
+          "Southeast University",
+          "https://automation.seu.edu.cn/zb_32794/main.psp"
+        ],
+        [
+          "晋江经济报",
+          "Jinjiang Economic News",
+          "https://jjjjb.fjdaily.com/pc/att/202310/16/beea192f-6088-4e6a-87da-4c0698e8bc61.pdf#page=1"
+        ],
+        [
+          "TH-MOS 赛报",
+          "TH-MOS match report",
+          "https://www.sohu.com/a/729923555_121124031"
+        ]
+      ],
+      "games": [
+        [
+          "Group stage",
+          "STARKIT",
+          "4:0",
+          "TH-MOS"
+        ],
+        [
+          "Group stage",
+          "TH-MOS",
+          "2:0",
+          "ZJUDancer"
+        ],
+        [
+          "Semi-Final",
+          "TH-MOS",
+          "2:0",
+          "SEU-Unirobot"
+        ],
+        [
+          "Final",
+          "STARKIT",
+          "8:0",
+          "TH-MOS"
+        ]
+      ]
+    }
   }
 };

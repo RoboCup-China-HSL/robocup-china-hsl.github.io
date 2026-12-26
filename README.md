@@ -1,6 +1,6 @@
 # RoboCup China HSL
 
-中国人形机器人足球联赛中英文网站。公开版包含赛事日历、新闻、联赛规则、队伍名录、成绩、技术资源和比赛影像。当前收录 27 支中国队伍在 6 项赛事中的 67 条参赛记录。
+中国人形机器人足球联赛中英文网站。公开版包含赛事日历、新闻、联赛规则、队伍名录、成绩、技术资源和比赛影像。当前收录 27 支中国队伍，9 届赛事共 77 条参赛记录，其中 1 条为中国赛外籍参赛队伍。
 
 ## GitHub Pages
 
@@ -32,6 +32,8 @@ npm start
 | [docs/photos](./docs/photos) 和 [docs/fonts](./docs/fonts) | 本站图片、标识、字体和字体许可文件 |
 
 队伍名录按 `clubs` 中的英文名排序，每队只显示一次。添加参赛记录时，在 `rows` 中保留原始参赛名，用 `team` 指向固定的队伍 ID。联队用 `teams` 存放各成员队的 ID。例如，长沙的 CSN 在成绩表中占一行，BigHeroX 和 JLU AIM 的详情页都能查到这条记录。
+
+中国赛页按年份切换，旧届赛事可直接访问 `#china/2025` 或 `#results/china-2025`。2023–2025 年中国赛均为 `KidSize`，赛事和队伍详情使用当年组别。仅在队伍名录中将 `KidSize` 归入 S、`AdultSize` 归入 L。历史赛历、报道链接和双方共享的比分维护在 `roster.chinaArchive`。外籍队伍用 `guest` 记录国别，仅列入比赛成绩。没有确切名次时留空，按赛报推定的名次标记 `inferred`。
 
 赛事和组别筛选会匹配同一条参赛记录。澳门的 Major 和 U19 中型组都归入 M。长沙的两种赛制都归入大型组（`division: "Large"`）。用 `configuration` 区分 Foundation（3v3）与 Advanced（5v5），两种赛制分别列出成绩。新增赛事时，同时更新 `docs/teams.js` 中的 `competitions` 和 `sourceFor`。
 

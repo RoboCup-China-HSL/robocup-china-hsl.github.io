@@ -438,11 +438,14 @@ const eventData=()=>[
  ['2026',t('6 月 30 日至 7 月 6 日','30 June – 6 July'),t('机器人世界杯','RoboCup World Championship'),t('韩国仁川','Incheon, Korea'),'results'],
  ['2026',t('5 月 28–31 日','28–31 May'),t('亚太机器人世界杯天津邀请赛','RCAP Tianjin Invitational'),t('中国天津','Tianjin, China'),'calendar'],
  ['2026',t('5 月','May'),t('机器人世界杯中国赛','RoboCup China Open'),t('中国北京','Beijing, China'),'china'],
- ['2026',t('3 月 10–14 日','10–14 Mar'),t('德国公开赛','RoboCup German Open'),t('德国科隆','Cologne, Germany'),'calendar']
+ ['2026',t('3 月 10–14 日','10–14 Mar'),t('德国公开赛','RoboCup German Open'),t('德国科隆','Cologne, Germany'),'calendar'],
+ ...Object.values(chinaArchive).map(({year,dates,venue})=>[
+   String(year),t(...dates),t('机器人世界杯中国赛','RoboCup China Open'),t('中国'+venue[0],venue[1]+', China'),'china/'+year
+ ])
 ];
 function tabular(head,rows){return '<div class="scrolltable"><table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(val=>'<td>'+val+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
 const h=s=>'<h2>'+s+'</h2>',p=s=>'<p>'+s+'</p>',row=(...items)=>'<div class="ctas">'+items.join('')+'</div>';
-function eventTable(arr){return tabular(t(['年份','日期','赛事','举办地'],['Year','Date','Competition','Venue']),arr.map(([year,date,name,city,k])=>[year,date,k==='world'||k==='china'?link(k,name):ext(src[k],name),city]))}
+function eventTable(arr){return tabular(t(['年份','日期','赛事','举办地'],['Year','Date','Competition','Venue']),arr.map(([year,date,name,city,k])=>[year,date,k==='world'||k==='china'||k.startsWith('china/')?link(k,name):ext(src[k],name),city]))}
 function resources(){
 const list=[
  ['rules',t('HSL 竞赛规则','HSL rulebook'),t('竞赛规则、场地尺寸与机器人要求。','Game rules, pitch dimensions and robot specifications.')],
@@ -456,7 +459,9 @@ function content(key){
  switch(key){
  case 'events':return eventTable(eventData())+p(ext(src.calendar,t('国际联赛赛事日历','International HSL calendar')))+row(link('teams',l.teams,'pill'),link('results',l.results,'pill gold'));
  case 'regional':return eventTable(eventData().filter(r=>['macao','changsha','beijing','calendar'].includes(r[4])&&r[3].includes(t('中国','China'))))+p(link('results',l.results));
- case 'china':return teamsPanel(true)+h(t('2026 机器人世界杯中国赛 · 北京','RoboCup China Open 2026 · Beijing'))+p(ext(src.china,t('中国自动化学会公布的赛程与报到须知','Schedules and check-in instructions from the Chinese Association of Automation')))+h(t('中国赛报道','Chinese university reports'))+p(ext(src.hust,t('华中科技大学 HRT 队获小型组冠军','HUST HRT wins the Small Division')))+p(ext(src.buu,t('北京联合大学赤宸队获中型组亚军','Beijing Union University finishes second in the Middle Division')))+row(link('media',l.media,'pill'));
+ case 'china':
+  if(chinaEvent()!=='china')return chinaPanel();
+  return chinaPanel()+p(link('results/china',t('按名次查看 2026 中国赛成绩','View the 2026 China Open standings')))+p(ext(src.china,t('中国自动化学会公布的赛程与报到须知','Schedules and check-in instructions from the Chinese Association of Automation')))+h(t('中国赛报道','Chinese university reports'))+p(ext(src.hust,t('华中科技大学 HRT 队获小型组冠军','HUST HRT wins the Small Division')))+p(ext(src.buu,t('北京联合大学赤宸队获中型组亚军','Beijing Union University finishes second in the Middle Division')))+row(link('media',l.media,'pill'));
  case 'world':return h('RoboCup 2027')+p(t('2027 年 6 月 15 日至 21 日，德国纽伦堡。','15–21 June 2027, Nuremberg, Germany.'))+p(t('世界杯人形机器人足球比赛分为小型组、中型组和大型组。队伍须根据参赛机器人的身高与重量选择组别。','The World Championship has three humanoid soccer divisions. Robot height and weight determine the division.'))+row(ext(src.world,t('RoboCup 2027 赛事主页','RoboCup 2027 event page'),'pill'),ext(src.cfp,t('参赛通知全文','Call for participation'),'pill gold'))+h(t('赛事档案','Archive'))+p(ext(src.directory,t('2026 世界杯完整队伍名录','RoboCup 2026 team directory'))+' · '+link('results/incheon',t('2026 世界杯成绩','RoboCup 2026 results')));
  case 'team':return profile();
  case 'about':return intro()+row(link('leagues',l.leagues,'pill'),ext(src.league,t('国际联赛官网','International HSL website'),'pill wine'));
@@ -485,7 +490,11 @@ function render(keep=false){
  $('#main').innerHTML=(key==='home'?home():key==='news'||key==='media'?'<div class="frame inner" style="min-height:0"><div class="crumb">'+link('home',l.home)+'<span>/</span>'+l[key]+'</div></div>'+(key==='news'?newsBlock():gallery()):head+content(key)+'</section>')+'<div class="fade">'+textures(2)+'</div>';
  if($('.news-row'))updateNews(newsPage);
  if($('.stage')){setSlide(slide);play()}
- if(key==='results')$('#region').onchange=()=>{$('#division').value='';filterTeams()};
+ if(key==='results')$('#region').onchange=()=>{
+  $('#division').innerHTML=divisionOptions('results',$('#region').value);
+  $('#division').value='';
+  filterTeams()
+ };
  if($('#query')){['#query','#division','#region'].forEach((q,i)=>{if(!$(q))return;if(old[i])$(q).value=old[i];$(q).oninput=filterTeams});filterTeams()}
  if(!keep)window.scrollTo(0,0);else if(where){const el=all('main>section,footer')[where[1]];if(el)window.scrollBy(0,el.getBoundingClientRect().top-where[0])}
 }
