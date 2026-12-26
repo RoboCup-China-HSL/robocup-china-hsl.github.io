@@ -177,7 +177,7 @@ for(const lang of ['zh','en']){
  assert.equal(rowsShown(),24)
  assert.ok(!dom['#listing'].innerHTML.includes('pcms-hrg'))
  for(const [year,entries,places] of [
-  [2023,['Starkit','TH-MOS','SEU-Unirobot','ZJUDancer'],['1','2','4',null]],
+  [2023,['Starkit','TH-MOS','SEU-Unirobot','ZJUDancer'],['1','2','4','5']],
   [2024,['TH-MOS','SEU-Unirobot'],['1','2']],
   [2025,['TH-MOS','ZJUDancer','SEU-Unirobot','I-Kid'],['1','2','3','4']]
  ]){

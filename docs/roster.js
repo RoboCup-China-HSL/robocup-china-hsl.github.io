@@ -1870,6 +1870,7 @@ const roster = {
       "division": "KidSize",
       "entry": "ZJUDancer",
       "team": "zjudancer",
+      "result": "5",
       "evidence": "https://me.tsinghua.edu.cn/info/1003/3063.htm"
     },
     {
