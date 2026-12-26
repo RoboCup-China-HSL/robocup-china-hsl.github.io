@@ -4,7 +4,7 @@ import {runInNewContext} from 'node:vm'
 const read=p=>readFileSync(new URL('../docs/'+p,import.meta.url),'utf8')
 const html=read('index.html')
 const code=html.match(/<script>([\s\S]+?)<\/script>/)[1]+'\n'+read('roster.js')+'\n'+read('teams.js')
-const base='https://yiranwang2004.github.io/RoboCup_China_HSL_Website/'
+const base='https://robocup-china-hsl.github.io/'
 const refs=[...html.matchAll(/(?:url\(|["'])(\.\/(?:fonts|photos)\/[\w.-]+|\.\/(?:teams\.(?:css|js)|roster\.js))/g)]
 assert.equal(refs.length,22)
 for(const [,path] of refs){
