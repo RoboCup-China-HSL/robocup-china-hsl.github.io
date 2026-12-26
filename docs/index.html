@@ -281,7 +281,7 @@ const src={
   org:'https://hsl.robocup.org/robocup-2027/committees/',
   rules:'https://github.com/RoboCup-HumanoidSoccerLeague/HSL-Rules/',
   gc:'https://github.com/RoboCup-HumanoidSoccerLeague/GameController',
-  sim:'https://gitlab.com/robocup-sim/rcssservermj',dancer:'https://github.com/ZJUDancer/dancer-rcssservermj',
+  sim:'https://gitlab.com/robocup-sim/rcssservermj',
   directory:'https://hsl.robocup.org/robocup-2026/qualified-teams/',
   results:'https://hsl.robocup.org/robocup-2026/results/',
   program:'https://robotprogram.robocup.org/',archive:'https://hsl.robocup.org/resources/',
@@ -448,7 +448,6 @@ const list=[
  ['rules',t('HSL 竞赛规则','HSL rulebook'),t('竞赛规则、场地尺寸与机器人要求。','Game rules, pitch dimensions and robot specifications.')],
  ['gc','GameController',t('裁判端比赛控制程序。','Referee software for controlling match states.')],
  ['sim','RCSSServerMJ',t('基于 MuJoCo 的机器人足球仿真服务器。','MuJoCo simulation server for robot soccer.')],
- ['dancer','ZJUDancer / dancer-rcssservermj',t('浙江大学 ZJUDancer 队维护的仿真分支。','The simulation fork maintained by ZJUDancer at Zhejiang University.')],
  ['program',t('RoboCup 人形机器人计划','RoboCup Humanoid Robot Program'),t('可选机器人平台与参加计划的厂商。','Available robot platforms and participating manufacturers.')],
  ['archive',t('国际联赛资料','International league resources'),t('联赛文档及新队伍参赛指南。','League documents and information for new teams.')]];
 return tabular(t(['项目','内容'],['Resource','Description']),list.map(([k,a,b])=>[ext(src[k],a),b]))}
