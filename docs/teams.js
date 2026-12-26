@@ -23,23 +23,30 @@ for(const [id,c] of Object.entries(clubs)){
 for(const n of ['梧渊队','jlu-phoenix'])aliases.set(norm(n),'jlu-aim');
 for(const n of ['数字山海','sjtu-szsh-1','sjtu-shanhai'])aliases.set(norm(n),'sjtu-szsh');
 for(const n of ['农大青禾','农大云川','农大山海','cau-mountain-and-sea'])aliases.set(norm(n),'cau-mountain-sea');
-// Full event labels for the filters and short labels for the directory.
+// Full labels retain the venue or tournament subtitle. The last two are the directory names.
+function hostedLabels(year,venue,world){
+ const cn=year+(world?' 世界杯':' 中国赛');
+ const english=(world?'RoboCup ':'RoboCup China Open ')+year;
+ return [cn+' · '+venue[0],english+' · '+venue[1],cn,english]
+}
+function rcapLabels(year,city,name,cnSuffix='',enSuffix=''){
+ const cn=year+' RCAP '+city,english='RCAP '+year+' '+name;
+ return [cn+cnSuffix,english+enSuffix,cn,english]
+}
 const events2026={
- china:['2026 中国赛 · 北京','2026 China Open · Beijing','2026 中国赛','2026 China Open'],
- tianjin:['2026 RCAP 天津','2026 RCAP Tianjin','RCAP 天津','RCAP Tianjin'],
- incheon:['2026 世界杯 · 仁川','2026 RoboCup · Incheon','仁川世界杯','Incheon'],
- beijing:['2026 RCAP 北京大师赛','2026 RCAP Beijing Masters','RCAP 北京','RCAP Beijing'],
- macao:['2026 RCAP 澳门','2026 RCAP Macao','RCAP 澳门','RCAP Macao'],
- changsha:['2026 RCAP 长沙','2026 RCAP Changsha','RCAP 长沙','RCAP Changsha']
+ china:hostedLabels(2026,['北京','Beijing'],false),
+ tianjin:rcapLabels(2026,'天津','Tianjin'),
+ incheon:hostedLabels(2026,['仁川','Incheon'],true),
+ beijing:rcapLabels(2026,'北京','Beijing','大师赛',' Masters'),
+ macao:rcapLabels(2026,'澳门','Macao'),
+ changsha:rcapLabels(2026,'长沙','Changsha')
 };
 const is2026=event=>Object.hasOwn(events2026,event);
 const competitions={
  ...events2026,
  ...Object.fromEntries(archiveIds.map(key=>{
   const {year,venue}=archives[key];
-  const cn=year+(worldArchive[key]?' 世界杯':' 中国赛');
-  const en=year+(worldArchive[key]?' RoboCup':' China Open');
-  return [key,[cn+' · '+venue[0],en+' · '+venue[1],cn,en]]
+  return [key,hostedLabels(year,venue,Object.hasOwn(worldArchive,key))]
  }))
 };
 const chinaEvent=()=>{
@@ -55,7 +62,7 @@ const eventSearch=Object.fromEntries(Object.entries(competitions).map(([ev,label
  if(ev==='macao')keywords.push('Macau');
  if(ev==='incheon'||worldArchive[ev]){
   const year=worldArchive[ev]?.year||2026;
-  keywords.push(year+' World Cup',year+' World Championship',year+(worldArchive[ev]?.venue[0]||'仁川'));
+  keywords.push(year+' World Cup',year+' World Championship');
   if(worldArchive[ev])keywords.push(...worldArchive[ev].country)
  }
  return [ev,norm(keywords.join('|'))]
@@ -159,7 +166,8 @@ const teamSearch=new Map(teamIds.map(id=>[id,norm([
 ].join('|'))]));
 
 function matchingTeams(query,event,division){
- const words=query.trim().split(/\s+/).map(norm).filter(Boolean);
+ // Keep "RoboCup 2026" together so it doesn't also match "RoboCup China Open 2026".
+ const words=query.trim().replace(/\brobocup\s+(\d{4})\b/ig,'RoboCup$1').split(/\s+/).map(norm).filter(Boolean);
  const sizes=words.filter(w=>sizeTerms.has(w)).map(w=>sizeTerms.get(w));
  const terms=words.filter(w=>!sizeTerms.has(w));
  const venues=terms.includes('rcap')?terms.filter(w=>Object.values(eventSearch).some(text=>text.includes(w))):[];
@@ -192,7 +200,7 @@ function teamSummary(id,event,division){
      (!Object.hasOwn(configurations,division)||division===key));
    const suffix=played.length?' ('+played.join(' / ')+')':'';
    return '<span title="'+esc(eventName(ev))+'">'+esc(eventShort(ev)+suffix)+'</span>'
- }).join('');
+ }).filter(Boolean).join(' · ');
  return [name,school(id),'<div class="team-sizes">'+(badges||'—')+'</div>','<div class="team-events">'+events+'</div>']
 }
 function showDirectory(query,event,division){

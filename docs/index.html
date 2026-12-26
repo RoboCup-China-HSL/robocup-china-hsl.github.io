@@ -431,19 +431,17 @@ viewer.addEventListener('close',()=>document.body.classList.remove('lock'));
 
 const divisions=()=>t(['小型组','中型组','大型组'],['Small','Middle','Large']);
 const eventData=()=>[
- ['2027',t('6 月 15–21 日','15–21 June'),t('机器人世界杯','RoboCup World Championship'),t('德国纽伦堡','Nuremberg, Germany'),'world'],
- ['2026',t('12 月 17–20 日','17–20 Dec'),t('亚太机器人世界杯长沙邀请赛','RCAP Changsha Invitational'),t('中国长沙','Changsha, China'),'changsha'],
- ['2026',t('11 月 27–29 日','27–29 Nov'),t('亚太机器人世界杯澳门邀请赛','RCAP Macao Invitational'),t('中国澳门','Macao, China'),'macao'],
- ['2026',t('8 月 22–26 日','22–26 Aug'),t('亚太机器人世界杯北京大师赛','RCAP Beijing Masters'),t('中国北京','Beijing, China'),'beijing'],
- ['2026',t('6 月 30 日至 7 月 6 日','30 June – 6 July'),t('机器人世界杯','RoboCup World Championship'),t('韩国仁川','Incheon, Korea'),'results'],
- ['2026',t('5 月 28–31 日','28–31 May'),t('亚太机器人世界杯天津邀请赛','RCAP Tianjin Invitational'),t('中国天津','Tianjin, China'),'calendar'],
- ['2026',t('5 月','May'),t('机器人世界杯中国赛','RoboCup China Open'),t('中国北京','Beijing, China'),'china'],
- ['2026',t('3 月 10–14 日','10–14 Mar'),t('德国公开赛','RoboCup German Open'),t('德国科隆','Cologne, Germany'),'calendar'],
+ ['2027',t('6 月 15–21 日','15–21 June'),t('2027 世界杯','RoboCup 2027'),t('德国纽伦堡','Nuremberg, Germany'),'world'],
+ ['2026',t('12 月 17–20 日','17–20 Dec'),eventShort('changsha'),t('中国长沙','Changsha, China'),'changsha'],
+ ['2026',t('11 月 27–29 日','27–29 Nov'),eventShort('macao'),t('中国澳门','Macao, China'),'macao'],
+ ['2026',t('8 月 22–26 日','22–26 Aug'),eventShort('beijing'),t('中国北京','Beijing, China'),'beijing'],
+ ['2026',t('6 月 30 日至 7 月 6 日','30 June – 6 July'),eventShort('incheon'),t('韩国仁川','Incheon, Korea'),'results'],
+ ['2026',t('5 月 28–31 日','28–31 May'),eventShort('tianjin'),t('中国天津','Tianjin, China'),'calendar'],
+ ['2026',t('5 月','May'),eventShort('china'),t('中国北京','Beijing, China'),'china'],
+ ['2026',t('3 月 10–14 日','10–14 Mar'),t('2026 德国公开赛','RoboCup German Open 2026'),t('德国科隆','Cologne, Germany'),'calendar'],
  ...archiveIds.map(id=>{
-   const {year,dates,venue,country}=archives[id];
-   return worldArchive[id]?
-    [String(year),t(...dates),t('机器人世界杯人形组正赛','RoboCup Humanoid League matches'),t(country[0]+venue[0],venue[1]+', '+country[1]),'results/'+id]:
-    [String(year),t(...dates),t('机器人世界杯中国赛','RoboCup China Open'),t('中国'+venue[0],venue[1]+', China'),'china/'+year]
+   const {year,dates,venue,country=['中国','China']}=archives[id];
+   return [String(year),t(...dates),eventShort(id),t(country[0]+venue[0],venue[1]+', '+country[1]),worldArchive[id]?'results/'+id:'china/'+year]
  })
 ];
 function tabular(head,rows){return '<div class="scrolltable"><table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(val=>'<td>'+val+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
@@ -464,7 +462,7 @@ function content(key){
  case 'regional':return eventTable(eventData().filter(r=>['macao','changsha','beijing','calendar'].includes(r[4])&&r[3].includes(t('中国','China'))))+p(link('results',l.results));
  case 'china':
   if(chinaEvent()!=='china')return chinaPanel();
-  return chinaPanel()+p(link('results/china',t('按名次查看 2026 中国赛成绩','View the 2026 China Open standings')))+p(ext(src.china,t('中国自动化学会公布的赛程与报到须知','Schedules and check-in instructions from the Chinese Association of Automation')))+h(t('中国赛报道','Chinese university reports'))+p(ext(src.hust,t('华中科技大学 HRT 队获小型组冠军','HUST HRT wins the Small Division')))+p(ext(src.buu,t('北京联合大学赤宸队获中型组亚军','Beijing Union University finishes second in the Middle Division')))+row(link('media',l.media,'pill'));
+  return chinaPanel()+p(link('results/china',t('按名次查看 2026 中国赛成绩','View the RoboCup China Open 2026 standings')))+p(ext(src.china,t('中国自动化学会公布的赛程与报到须知','Schedules and check-in instructions from the Chinese Association of Automation')))+h(t('中国赛报道','Chinese university reports'))+p(ext(src.hust,t('华中科技大学 HRT 队获小型组冠军','HUST HRT wins the Small Division')))+p(ext(src.buu,t('北京联合大学赤宸队获中型组亚军','Beijing Union University finishes second in the Middle Division')))+row(link('media',l.media,'pill'));
  case 'world':return h('RoboCup 2027')+p(t('2027 年 6 月 15 日至 21 日，德国纽伦堡。','15–21 June 2027, Nuremberg, Germany.'))+p(t('世界杯人形机器人足球比赛分为小型组、中型组和大型组。队伍须根据参赛机器人的身高与重量选择组别。','The World Championship has three humanoid soccer divisions. Robot height and weight determine the division.'))+row(ext(src.world,t('RoboCup 2027 赛事主页','RoboCup 2027 event page'),'pill'),ext(src.cfp,t('参赛通知全文','Call for participation'),'pill gold'))+
   h(t('中国队历届世界杯成绩','Chinese teams at the World Championship'))+
   ['incheon',...Object.keys(worldArchive)].map(id=>p(link('results/'+id,eventName(id)))).join('')+

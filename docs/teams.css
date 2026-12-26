@@ -57,23 +57,13 @@
 .directory[data-scope=teams] :is(td,th):nth-child(3){width:148px}
 .directory[data-scope=teams] td:first-child a{font-weight:600}
 .directory[data-scope=teams] td:first-child small{font-size:1rem}
-.team-sizes,.team-events{display:flex;align-items:center;gap:6px}
+.team-sizes{display:flex;align-items:center;gap:6px}
 .team-sizes abbr{display:inline-grid;place-items:center;font:600 1rem/1 var(--mono);color:var(--wine);background:#f8e7e5;border-radius:4px;width:31px;height:30px;text-decoration:none}
-.team-events{flex-wrap:wrap;gap:2px 0;color:#444;font-size:1.0625rem}
-.team-events span{display:inline-block}
-.team-events span:not(:last-child):after{content:'·';margin:0 .55em;color:#9a746f}
+.team-events{color:#9a746f;font-size:1.0625rem;line-height:1.65}
+.team-events span{display:inline-block;color:#444;vertical-align:top}
 @media(max-width:920px){
 .directory[data-scope=teams] .teamfilter .find{flex-basis:100%}
 .directory[data-scope=teams] .teamfilter label:not(.find){flex:1}
-}
-@media(max-width:760px){
-.china-years{justify-content:space-around}
-.china-years a{text-align:center;flex:1}
-.archive-games li{grid-template-columns:1fr 48px 1fr;gap:4px;padding:9px 0;font-size:1rem;overflow-wrap:anywhere}
-.archive-games span:first-child{grid-column:1/-1;text-align:center;font-size:.875rem}
-.archive-games time{grid-column:1/-1;text-align:center;font-size:.875rem}
-.directory #listing>.score-heading{font-size:1.1875rem;line-height:1.4}
-.directory .roster-block td:first-child{align-self:start}
 .directory-intro{font-size:1rem}
 .directory[data-scope=teams] .teamfilter{gap:12px}
 .directory[data-scope=teams] .teamfilter :is(select,input){font-size:1rem;height:44px}
@@ -90,9 +80,18 @@
 .directory[data-scope=teams] td:nth-child(3){grid-column:2;grid-row:1}
 .directory[data-scope=teams] td:nth-child(2),.directory[data-scope=teams] td:last-child{grid-column:1/-1}
 .directory[data-scope=teams] td:empty{display:none}
-.team-events{font-size:.9375rem;color:#555}
+.team-events{font-size:.9375rem}
 .team-sizes{gap:4px}
 .team-sizes abbr{font-size:.938rem;width:25px;height:25px}
+}
+@media(max-width:760px){
+.china-years{justify-content:space-around}
+.china-years a{text-align:center;flex:1}
+.archive-games li{grid-template-columns:1fr 48px 1fr;gap:4px;padding:9px 0;font-size:1rem;overflow-wrap:anywhere}
+.archive-games span:first-child{grid-column:1/-1;text-align:center;font-size:.875rem}
+.archive-games time{grid-column:1/-1;text-align:center;font-size:.875rem}
+.directory #listing>.score-heading{font-size:1.1875rem;line-height:1.4}
+.directory .roster-block td:first-child{align-self:start}
 
 .teamfilter label:not(.find){flex:1;min-width:128px}
 .teamfilter label.find{flex-basis:100%}
