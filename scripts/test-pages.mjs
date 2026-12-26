@@ -55,6 +55,21 @@ for(const lang of ['zh','en']){
  assert.ok(run("seed.filter(r=>r.event.startsWith('china-')).every(r=>r.division==='KidSize'&&r.evidence)"))
  assert.ok(run(`Object.entries(chinaArchive).every(([event,archive])=>archive.games.every(([,a,score,b])=>
   /^\\d+:\\d+$/.test(score)&&[a,b].every(entry=>seed.some(r=>r.event===event&&r.entry===entry))))`))
+ const worldRows=run('seed.filter(r=>Object.hasOwn(worldArchive,r.event))')
+ assert.equal(worldRows.length,10)
+ for(const r of worldRows){
+  assert.ok(['KidSize','AdultSize'].includes(r.division))
+  assert.ok(r.evidence)
+  const games=run(`archiveGames('${r.event}','${r.division}',[seed.find(r=>r.id==='${r.id}')])`)
+  const record=[0,0,0]
+  for(const [,a,score,b] of games){
+   assert.ok(a===r.entry||b===r.entry)
+   const [left,right]=score.replace('*','').split(':').map(Number)
+   const margin=(left-right)*(a===r.entry?1:-1)
+   record[1-Math.sign(margin)]++
+  }
+  assert.deepEqual(record,Array.from(r.record),r.id)
+ }
  for(const id of run('Object.keys(clubs)')){
   check('team/'+id)
   assert.doesNotMatch(dom['#main'].innerHTML, /#desk|#review|<form|Upload documents|补充成绩|更正/)
@@ -96,7 +111,11 @@ for(const lang of ['zh','en']){
  assert.deepEqual(listed('','china-2025'),teams25)
  assert.deepEqual(badges(dom['#listing'].innerHTML),{'i-kid':'SML','seu-unirobot':'S',thmos:'SM',zjudancer:'SM'})
  assert.ok(dom['#division'].disabled)
- for(const ev of ['china-2023','china-2024','china-2025']){
+ assert.deepEqual(listed('2023 世界杯'),['thmos'])
+ assert.deepEqual(listed('2024 World Cup KidSize'),['thmos','zjudancer'])
+ assert.deepEqual(listed('2025 世界杯 AdultSize'),['cau-mountain-sea','thmos','thu-hephaestus'])
+ assert.deepEqual(listed('','world-2025'),['cau-mountain-sea','thmos','thu-hephaestus','zjudancer'])
+ for(const ev of run('archiveIds')){
   const ids=listed('',ev)
   assert.deepEqual(badges(dom['#listing'].innerHTML),Object.fromEntries(ids.map(id=>[id,allBadges[id]])))
   for(const size of ['Small','Middle','Large'])assert.equal(run(`matchingTeams('', '${ev}', '${size}').length`),0)
@@ -189,6 +208,37 @@ for(const lang of ['zh','en']){
     assert.match(dom['#listing'].innerHTML,/Starkit/)
    }
   }
+  if(ev.startsWith('world-')){
+   const listing=()=>dom['#listing'].innerHTML
+   const matchRows=()=> (listing().match(/<li>/g)||[]).length
+   const [kid,adult]={'world-2023':[8,0],'world-2024':[9,9],'world-2025':[11,16]}[ev]
+   assert.equal(matchRows(),kid+adult)
+   assert.match(listing(),/humanoid\.robocup\.org/)
+   assert.doesNotMatch(listing(),/Drop.?in|Technical Challenge|技术挑战|ZJUNlict/i)
+   assert.doesNotMatch(dom['#main'].innerHTML,/value="(Small|Middle|Large)"/)
+   listed('',ev,'KidSize')
+   assert.equal(matchRows(),kid)
+   assert.doesNotMatch(listing(),/UT Austin Villa|HERoEHS<\/span>/)
+   if(ev==='world-2024'){
+    assert.match(listing(),/八强|Quarter-finals/)
+    assert.match(listing(),/十六强|Round of 16/)
+    listed('',ev,'AdultSize')
+    assert.match(listing(),/HERoEHS<\/span><b>5:1<\/b><span>Tsinghua Hephaestus/)
+    assert.match(listing(),/循环赛第 5|Round robin 5th/)
+   }
+   if(ev==='world-2025'){
+    assert.match(listing(),/扩展点球|Extended penalties/)
+    assert.match(listing(),/ZJUDancer<\/span><b>1\*:0<\/b><span>PUMAS/)
+    listed('',ev,'AdultSize')
+    assert.equal(matchRows(),adult)
+    assert.equal((listing().match(/Tsinghua Hephaestus<\/span><b>5:2<\/b><span>CAU Mountain&amp;Sea/g)||[]).length,1)
+    listed('THMOS',ev,'KidSize')
+    assert.equal(matchRows(),5)
+    listed('THMOS',ev,'AdultSize')
+    assert.equal(matchRows(),8)
+    assert.doesNotMatch(listing(),/Boosted HTWK/)
+   }
+  }
   if(ev==='incheon'){
    // Positions include the teams outside China in each HSL ranking.
    const places={
@@ -221,9 +271,17 @@ for(const lang of ['zh','en']){
  assert.match(dom['#main'].innerHTML,/ZJUDancer<\/td><td><b>0:2<\/b><\/td><td>TH-MOS/)
  assert.match(dom['#main'].innerHTML,/#results\/china-2025[\s\S]+#results\/china-2023/)
  check('team/thmos')
- assert.equal((dom['#main'].innerHTML.match(/<td>KidSize<\/td>/g)||[]).length,3)
+ assert.equal((dom['#main'].innerHTML.match(/<td>KidSize<\/td>/g)||[]).length,6)
+ assert.equal((dom['#main'].innerHTML.match(/<td>AdultSize<\/td>/g)||[]).length,2)
+ assert.match(dom['#main'].innerHTML,/THMOS<\/td><td><b>0:11<\/b><\/td><td>Boosted HTWK/)
+ check('team/cau-mountain-sea')
+ assert.match(dom['#main'].innerHTML,/CAU Mountain&amp;Sea<\/td><td><b>2:5<\/b><\/td><td>Tsinghua Hephaestus/)
  check('events')
  for(const year of [2023,2024,2025])assert.match(dom['#main'].innerHTML,new RegExp('href="#china/'+year+'"'))
+ for(const page of ['world','events']){
+  check(page)
+  for(const year of [2023,2024,2025])assert.ok(dom['#main'].innerHTML.includes('href="#results/world-'+year+'"'))
+ }
  for(const id of ['jlu-aim','bigherox']){
   check('team/'+id)
   assert.match(dom['#main'].innerHTML,/CSN/)

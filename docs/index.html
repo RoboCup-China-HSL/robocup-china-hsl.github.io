@@ -439,13 +439,16 @@ const eventData=()=>[
  ['2026',t('5 月 28–31 日','28–31 May'),t('亚太机器人世界杯天津邀请赛','RCAP Tianjin Invitational'),t('中国天津','Tianjin, China'),'calendar'],
  ['2026',t('5 月','May'),t('机器人世界杯中国赛','RoboCup China Open'),t('中国北京','Beijing, China'),'china'],
  ['2026',t('3 月 10–14 日','10–14 Mar'),t('德国公开赛','RoboCup German Open'),t('德国科隆','Cologne, Germany'),'calendar'],
- ...Object.values(chinaArchive).map(({year,dates,venue})=>[
-   String(year),t(...dates),t('机器人世界杯中国赛','RoboCup China Open'),t('中国'+venue[0],venue[1]+', China'),'china/'+year
- ])
+ ...archiveIds.map(id=>{
+   const {year,dates,venue,country}=archives[id];
+   return worldArchive[id]?
+    [String(year),t(...dates),t('机器人世界杯人形组正赛','RoboCup Humanoid League matches'),t(country[0]+venue[0],venue[1]+', '+country[1]),'results/'+id]:
+    [String(year),t(...dates),t('机器人世界杯中国赛','RoboCup China Open'),t('中国'+venue[0],venue[1]+', China'),'china/'+year]
+ })
 ];
 function tabular(head,rows){return '<div class="scrolltable"><table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(val=>'<td>'+val+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
 const h=s=>'<h2>'+s+'</h2>',p=s=>'<p>'+s+'</p>',row=(...items)=>'<div class="ctas">'+items.join('')+'</div>';
-function eventTable(arr){return tabular(t(['年份','日期','赛事','举办地'],['Year','Date','Competition','Venue']),arr.map(([year,date,name,city,k])=>[year,date,k==='world'||k==='china'||k.startsWith('china/')?link(k,name):ext(src[k],name),city]))}
+function eventTable(arr){return tabular(t(['年份','日期','赛事','举办地'],['Year','Date','Competition','Venue']),arr.map(([year,date,name,city,k])=>[year,date,k==='world'||k==='china'||k.startsWith('china/')||k.startsWith('results/')?link(k,name):ext(src[k],name),city]))}
 function resources(){
 const list=[
  ['rules',t('HSL 竞赛规则','HSL rulebook'),t('竞赛规则、场地尺寸与机器人要求。','Game rules, pitch dimensions and robot specifications.')],
@@ -462,7 +465,10 @@ function content(key){
  case 'china':
   if(chinaEvent()!=='china')return chinaPanel();
   return chinaPanel()+p(link('results/china',t('按名次查看 2026 中国赛成绩','View the 2026 China Open standings')))+p(ext(src.china,t('中国自动化学会公布的赛程与报到须知','Schedules and check-in instructions from the Chinese Association of Automation')))+h(t('中国赛报道','Chinese university reports'))+p(ext(src.hust,t('华中科技大学 HRT 队获小型组冠军','HUST HRT wins the Small Division')))+p(ext(src.buu,t('北京联合大学赤宸队获中型组亚军','Beijing Union University finishes second in the Middle Division')))+row(link('media',l.media,'pill'));
- case 'world':return h('RoboCup 2027')+p(t('2027 年 6 月 15 日至 21 日，德国纽伦堡。','15–21 June 2027, Nuremberg, Germany.'))+p(t('世界杯人形机器人足球比赛分为小型组、中型组和大型组。队伍须根据参赛机器人的身高与重量选择组别。','The World Championship has three humanoid soccer divisions. Robot height and weight determine the division.'))+row(ext(src.world,t('RoboCup 2027 赛事主页','RoboCup 2027 event page'),'pill'),ext(src.cfp,t('参赛通知全文','Call for participation'),'pill gold'))+h(t('赛事档案','Archive'))+p(ext(src.directory,t('2026 世界杯完整队伍名录','RoboCup 2026 team directory'))+' · '+link('results/incheon',t('2026 世界杯成绩','RoboCup 2026 results')));
+ case 'world':return h('RoboCup 2027')+p(t('2027 年 6 月 15 日至 21 日，德国纽伦堡。','15–21 June 2027, Nuremberg, Germany.'))+p(t('世界杯人形机器人足球比赛分为小型组、中型组和大型组。队伍须根据参赛机器人的身高与重量选择组别。','The World Championship has three humanoid soccer divisions. Robot height and weight determine the division.'))+row(ext(src.world,t('RoboCup 2027 赛事主页','RoboCup 2027 event page'),'pill'),ext(src.cfp,t('参赛通知全文','Call for participation'),'pill gold'))+
+  h(t('中国队历届世界杯成绩','Chinese teams at the World Championship'))+
+  ['incheon',...Object.keys(worldArchive)].map(id=>p(link('results/'+id,eventName(id)))).join('')+
+  p(ext(src.directory,t('2026 世界杯完整队伍名录','RoboCup 2026 team directory')));
  case 'team':return profile();
  case 'about':return intro()+row(link('leagues',l.leagues,'pill'),ext(src.league,t('国际联赛官网','International HSL website'),'pill wine'));
  case 'leagues':return h(t('2027 世界杯人形足球组别','RoboCup 2027 divisions'))+p(t('每台机器人参加符合身高和重量上限的最小组别。以下标准来自国际联赛的世界杯参赛通知。','Robots must play in the smallest division for which they meet both limits. These limits come from the international call for participation.'))+tabular(t(['组别','身高上限','重量上限','每队场上球员上限'],['Division','Max. height','Max. weight','Players per side']),divisions().map((d,i)=>[d,[110,125,190][i]+' cm',[15,25,80][i]+' kg',[7,5,5][i]]))+p(ext(src.cfp,t('参赛通知','Call for participation'))+' · '+ext(src.rules,t('HSL 竞赛规则','HSL rulebook')))+row(link('resources',l.resources,'pill'));

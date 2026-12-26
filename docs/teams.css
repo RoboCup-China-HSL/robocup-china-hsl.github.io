@@ -20,6 +20,7 @@
 .archive-games span:first-child{color:#555;font-size:1rem}
 .archive-games span:nth-child(2){text-align:right}
 .archive-games b{text-align:center;color:var(--wine);font-family:var(--mono)}
+.archive-games time{text-align:right;font-size:1rem;color:#555;font-variant-numeric:tabular-nums}
 .history-table td:nth-child(4) small{white-space:normal;max-width:15em}
 .international,.hint,.also-names,.fixtures p{font-size:1.0625rem;color:#484848;margin-top:16px}
 .inner .international{border-top:1px solid #ccc;margin-top:28px;padding-top:18px;max-width:none}
@@ -69,6 +70,7 @@
 .china-years a{text-align:center;flex:1}
 .archive-games li{grid-template-columns:1fr 48px 1fr;gap:4px;padding:9px 0;font-size:1rem;overflow-wrap:anywhere}
 .archive-games span:first-child{grid-column:1/-1;text-align:center;font-size:.875rem}
+.archive-games time{grid-column:1/-1;text-align:center;font-size:.875rem}
 .directory .roster-block td:first-child{align-self:start}
 .directory-intro{font-size:1rem}
 .directory[data-scope=teams] .teamfilter{gap:12px}

@@ -1929,6 +1929,116 @@ const roster = {
       "inferred": true,
       "award": "Second Prize",
       "evidence": "https://gd.bistu.edu.cn/jxky/3398953d055e480d875a2670b381096c.htm"
+    },
+    {
+      "id": "world-2023-thmos-kidsize",
+      "event": "world-2023",
+      "team": "thmos",
+      "entry": "THMOS",
+      "division": "KidSize",
+      "result": "4",
+      "pool": ["C 组第 3 → D 组第 1", "Group C 3rd → Group D 1st"],
+      "record": [2, 3, 3],
+      "evidence": "https://humanoid.robocup.org/previous-editions/hl-2023/results/kid-and-adult-sizes-games/"
+    },
+    {
+      "id": "world-2024-thmos-kidsize",
+      "event": "world-2024",
+      "team": "thmos",
+      "entry": "THMOS",
+      "division": "KidSize",
+      "result": "Quarter-finals",
+      "pool": ["D 组第 1", "Group D 1st"],
+      "record": [4, 0, 1],
+      "evidence": "https://humanoid.robocup.org/wp-content/uploads/image-20.png"
+    },
+    {
+      "id": "world-2024-zjudancer-kidsize",
+      "event": "world-2024",
+      "team": "zjudancer",
+      "entry": "ZJUDancer",
+      "division": "KidSize",
+      "result": "Round of 16",
+      "pool": ["B 组第 3", "Group B 3rd"],
+      "record": [0, 1, 3],
+      "evidence": "https://humanoid.robocup.org/wp-content/uploads/image-9.png"
+    },
+    {
+      "id": "world-2024-thu-hephaestus-adultsize",
+      "event": "world-2024",
+      "team": "thu-hephaestus",
+      "entry": "Tsinghua Hephaestus",
+      "division": "AdultSize",
+      "result": "4",
+      "pool": ["循环赛第 2", "Round robin 2nd"],
+      "record": [3, 0, 3],
+      "evidence": "https://sites.google.com/site/heroehslab/robocup"
+    },
+    {
+      "id": "world-2024-thmos-adultsize",
+      "event": "world-2024",
+      "team": "thmos",
+      "entry": "THMOS",
+      "division": "AdultSize",
+      "result": "Group stage",
+      "pool": ["循环赛第 5", "Round robin 5th"],
+      "record": [0, 0, 4],
+      "evidence": "https://humanoid.robocup.org/wp-content/uploads/image-11.png"
+    },
+    {
+      "id": "world-2025-thmos-kidsize",
+      "event": "world-2025",
+      "team": "thmos",
+      "entry": "THMOS",
+      "division": "KidSize",
+      "result": "2",
+      "pool": ["B 组第 1", "Group B 1st"],
+      "record": [4, 0, 1],
+      "evidence": "https://humanoid.robocup.org/wp-content/uploads/image-76.png"
+    },
+    {
+      "id": "world-2025-zjudancer-kidsize",
+      "event": "world-2025",
+      "team": "zjudancer",
+      "entry": "ZJUDancer",
+      "division": "KidSize",
+      "result": "4",
+      "pool": ["C 组第 1", "Group C 1st"],
+      "record": [4, 0, 2],
+      "evidence": "https://humanoid.robocup.org/wp-content/uploads/image-76.png"
+    },
+    {
+      "id": "world-2025-thu-hephaestus-adultsize",
+      "event": "world-2025",
+      "team": "thu-hephaestus",
+      "entry": "Tsinghua Hephaestus",
+      "division": "AdultSize",
+      "result": "1",
+      "pool": ["首轮第 2 → 次轮第 1", "2nd → 1st in round robins"],
+      "record": [7, 0, 1],
+      "evidence": "https://humanoid.robocup.org/wp-content/uploads/image-70.png"
+    },
+    {
+      "id": "world-2025-cau-mountain-sea-adultsize",
+      "event": "world-2025",
+      "team": "cau-mountain-sea",
+      "entry": "CAU Mountain&Sea",
+      "division": "AdultSize",
+      "result": "2",
+      "pool": ["首轮第 1 → 次轮第 2", "1st → 2nd in round robins"],
+      "record": [6, 0, 2],
+      "evidence": "https://humanoid.robocup.org/wp-content/uploads/image-70.png"
+    },
+    {
+      "id": "world-2025-thmos-adultsize",
+      "event": "world-2025",
+      "team": "thmos",
+      "entry": "THMOS",
+      "division": "AdultSize",
+      "result": "4",
+      "pool": ["首轮第 3 → 次轮第 4", "3rd → 4th in round robins"],
+      "record": [1, 1, 6],
+      "evidence": "https://humanoid.robocup.org/wp-content/uploads/image-70.png"
     }
   ],
   "sources": {
@@ -2089,6 +2199,105 @@ const roster = {
           "TH-MOS"
         ]
       ]
+    }
+  },
+  "worldArchive": {
+    "world-2025": {
+      "year": 2025,
+      "venue": ["萨尔瓦多", "Salvador"],
+      "country": ["巴西", "Brazil"],
+      "dates": ["7 月 17–20 日", "17–20 July"],
+      "reports": [
+        ["人形组官方赛程与比分", "Official Humanoid League scores", "https://humanoid.robocup.org/robocup-2025/schedule-and-results-rc-hl-2025/"]
+      ],
+      "games": {
+        "KidSize": [
+          ["Group C", "ZJUDancer", "3:0", "Blenders FC", "07/17 16:00"],
+          ["Group B", "Bold Hearts", "0:6", "THMOS", "07/17 17:15"],
+          ["Group C", "ITAndroids", "0:1", "ZJUDancer", "07/18 09:30"],
+          ["Group B", "THMOS", "5:4", "Rhoban", "07/18 10:45"],
+          ["Round of 16", "ZJUDancer", "1*:0", "PUMAS", "07/18 13:00"],
+          ["Quarter-Final", "WF Wolves", "0:3", "THMOS", "07/19 14:00"],
+          ["Quarter-Final", "ZJUDancer", "3:0", "Blenders FC", "07/19 16:00"],
+          ["Semi-Final", "Boosted HTWK", "13:0", "ZJUDancer", "07/19 18:00"],
+          ["Semi-Final", "THMOS", "8:0", "NUbots", "07/19 18:00"],
+          ["Third", "ZJUDancer", "0:1", "NUbots", "07/20 09:30"],
+          ["Final", "Boosted HTWK", "11:0", "THMOS", "07/20 10:30"]
+        ],
+        "AdultSize": [
+          ["Round robin 1", "CAU Mountain&Sea", "17:0", "THMOS", "07/17 14:30"],
+          ["Round robin 1", "Tsinghua Hephaestus", "17:0", "UT Austin Villa", "07/17 14:30"],
+          ["Round robin 1", "Tsinghua Hephaestus", "12:0", "THMOS", "07/17 15:30"],
+          ["Round robin 1", "UT Austin Villa", "0:17", "CAU Mountain&Sea", "07/17 15:30"],
+          ["Round robin 1", "UT Austin Villa", "0:1", "THMOS", "07/17 16:30"],
+          ["Round robin 1", "CAU Mountain&Sea", "8:2", "Tsinghua Hephaestus", "07/17 16:30"],
+          ["Round robin 2", "CAU Mountain&Sea", "13:0", "UT Austin Villa", "07/18 12:15"],
+          ["Round robin 2", "Tsinghua Hephaestus", "16:0", "THMOS", "07/18 12:15"],
+          ["Round robin 2", "Tsinghua Hephaestus", "9:0", "UT Austin Villa", "07/18 14:00"],
+          ["Round robin 2", "THMOS", "0:20", "CAU Mountain&Sea", "07/18 14:00"],
+          ["Round robin 2", "THMOS", "2:2", "UT Austin Villa", "07/18 15:30"],
+          ["Round robin 2", "CAU Mountain&Sea", "3:6", "Tsinghua Hephaestus", "07/18 15:30"],
+          ["Semi-Final", "Tsinghua Hephaestus", "12:0", "THMOS", "07/19 11:30"],
+          ["Semi-Final", "CAU Mountain&Sea", "9:0", "UT Austin Villa", "07/19 13:00"],
+          ["Third", "THMOS", "0:10", "UT Austin Villa", "07/20 09:00"],
+          ["Final", "Tsinghua Hephaestus", "5:2", "CAU Mountain&Sea", "07/20 11:00"]
+        ]
+      }
+    },
+    "world-2024": {
+      "year": 2024,
+      "venue": ["埃因霍温", "Eindhoven"],
+      "country": ["荷兰", "Netherlands"],
+      "dates": ["7 月 18–21 日", "18–21 July"],
+      "reports": [
+        ["人形组官方赛程与比分", "Official Humanoid League scores", "https://humanoid.robocup.org/hl-2024/results-rc-hl-2024/kid-and-adult-sizes-games/"],
+        ["HERoEHS 季军赛赛报", "HERoEHS third-place report", "https://sites.google.com/site/heroehslab/robocup"]
+      ],
+      "games": {
+        "KidSize": [
+          ["Group B", "Barelang FC", "3:0", "ZJUDancer", "07/18 18:15"],
+          ["Group D", "THMOS", "8:0", "Blenders FC", "07/18 18:15"],
+          ["Group D", "THMOS", "4:0", "RoboFEI", "07/18 19:15"],
+          ["Group B", "ZJUDancer", "0:11", "KURA", "07/19 09:15"],
+          ["Group B", "ZJUDancer", "0:0", "UTRA Robosoccer", "07/19 10:15"],
+          ["Group D", "RO:BIT", "0:4", "THMOS", "07/19 11:45"],
+          ["Round of 16", "THMOS", "4:0", "UTRA Robosoccer", "07/19 18:00"],
+          ["Round of 16", "RO:BIT", "2:0", "ZJUDancer", "07/19 18:30"],
+          ["Quarter-Final", "NUbots", "2:0", "THMOS", "07/20 17:15"]
+        ],
+        "AdultSize": [
+          ["Round robin", "NimbRo AdultSize", "6:0", "THMOS", "07/18 16:30"],
+          ["Round robin", "HERoEHS", "1:2", "Tsinghua Hephaestus", "07/18 17:30"],
+          ["Round robin", "Tsinghua Hephaestus", "14:0", "THMOS", "07/18 19:30"],
+          ["Round robin", "Tsinghua Hephaestus", "6:2", "NimbRo AdultSize", "07/19 09:00"],
+          ["Round robin", "THMOS", "0:12", "RoMeLa UCLA", "07/19 10:00"],
+          ["Round robin", "THMOS", "0:9", "HERoEHS", "07/19 11:00"],
+          ["Round robin", "RoMeLa UCLA", "8:2", "Tsinghua Hephaestus", "07/19 13:00"],
+          ["Semi-Final", "Tsinghua Hephaestus", "3:6", "NimbRo AdultSize", "07/20 16:30"],
+          ["Third", "HERoEHS", "5:1", "Tsinghua Hephaestus", "07/21 11:00"]
+        ]
+      }
+    },
+    "world-2023": {
+      "year": 2023,
+      "venue": ["波尔多", "Bordeaux"],
+      "country": ["法国", "France"],
+      "dates": ["7 月 6–9 日", "6–9 July"],
+      "reports": [
+        ["人形组官方赛程与比分", "Official Humanoid League scores", "https://humanoid.robocup.org/previous-editions/hl-2023/results/kid-and-adult-sizes-games/"]
+      ],
+      "games": {
+        "KidSize": [
+          ["Round 1 · Group C", "Hamburg Bit-Bots", "0:0", "THMOS", "07/06 17:00"],
+          ["Round 1 · Group C", "THMOS", "0:4", "Barelang FC", "07/07 09:45"],
+          ["Round 1 · Group C", "THMOS", "1:1", "ITAndroids", "07/07 10:30"],
+          ["Round 2 · Group D", "THMOS", "0:0", "Hamburg Bit-Bots", "07/07 15:00"],
+          ["Round 2 · Group D", "NUbots", "0:1", "THMOS", "07/07 17:00"],
+          ["Quarter-Final", "THMOS", "1:0", "Bold Hearts", "07/08 11:00"],
+          ["Semi-Final", "Rhoban FC", "10:0", "THMOS", "07/08 16:00"],
+          ["Third", "THMOS", "0:7", "Barelang FC", "07/09 09:30"]
+        ]
+      }
     }
   }
 };

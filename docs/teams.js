@@ -1,5 +1,9 @@
 'use strict';
-const {clubs,rows:seed,sources,chinaArchive}=roster;
+const {clubs,rows:seed,sources,chinaArchive,worldArchive}=roster;
+const archives={...chinaArchive,...worldArchive};
+// Both calendars use a leading month number in the Chinese date.
+const archiveIds=Object.keys(archives).sort((a,b)=>archives[b].year-archives[a].year||
+ parseInt(archives[b].dates[0])-parseInt(archives[a].dates[0]));
 const stages={Small:0,Middle:1,Large:2};
 const esc=x=>String(x??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const trName=k=>en?clubs[k].en:clubs[k].cn;
@@ -31,9 +35,12 @@ const events2026={
 const is2026=event=>Object.hasOwn(events2026,event);
 const competitions={
  ...events2026,
- ...Object.fromEntries(Object.entries(chinaArchive).map(([key,{year,venue}])=>[key,[
-  year+' 中国赛 · '+venue[0],year+' China Open · '+venue[1],year+' 中国赛',year+' China Open'
- ]]))
+ ...Object.fromEntries(archiveIds.map(key=>{
+  const {year,venue}=archives[key];
+  const cn=year+(worldArchive[key]?' 世界杯':' 中国赛');
+  const en=year+(worldArchive[key]?' RoboCup':' China Open');
+  return [key,[cn+' · '+venue[0],en+' · '+venue[1],cn,en]]
+ }))
 };
 const chinaEvent=()=>{
  const id='china-'+routePieces()[1];
@@ -46,7 +53,11 @@ const eventSearch=Object.fromEntries(Object.entries(competitions).map(([ev,label
  const keywords=[ev,...labels];
  if(labels[0].includes('RCAP'))keywords.push('亚太','Asia Pacific',ev==='beijing'?'北京大师赛':'邀请赛');
  if(ev==='macao')keywords.push('Macau');
- if(ev==='incheon')keywords.push('World Cup','World Championship','2026仁川');
+ if(ev==='incheon'||worldArchive[ev]){
+  const year=worldArchive[ev]?.year||2026;
+  keywords.push(year+' World Cup',year+' World Championship',year+(worldArchive[ev]?.venue[0]||'仁川'));
+  if(worldArchive[ev])keywords.push(...worldArchive[ev].country)
+ }
  return [ev,norm(keywords.join('|'))]
 }));
 const configurations={Foundation:'3v3',Advanced:'5v5'};
@@ -59,14 +70,20 @@ function ordinal(n){const m=n%100;return n+((m>=11&&m<=13)?'th':({1:'st',2:'nd',
 const rank=x=>x==='Best TDP'?t('最佳技术文档奖','Best Team Description Paper'):({'1':t('冠军','1st'),'2':t('亚军','2nd'),'3':t('季军','3rd')})[Number(x)]||(/^\d+(–\d+)?$/.test(x)?t('第 '+x+' 名',x.includes('–')?x:ordinal(x)):x);
 const entryName=r=>en?r.entry:r.cn||r.entry;
 function resultCell(r){
- const place=r.result?rank(r.result):chinaArchive[r.event]?t('参赛','Participated'):'—';
+ const place=r.result?rank(r.result):archives[r.event]?t('参赛','Participated'):'—';
+ if(r.record){
+  const [w,d,l]=r.record;
+  const finish=({'Quarter-finals':t('八强','Quarter-finals'),'Round of 16':t('十六强','Round of 16'),'Group stage':t('未进四强','Group stage')})[r.result]||place;
+  return '<strong>'+esc(finish)+'</strong><small>'+esc(t(...r.pool))+'</small><small>'+
+    t(w+' 胜 '+d+' 平 '+l+' 负',w+' W · '+d+' D · '+l+' L')+'</small>'
+ }
  const text=r.swiss&&r.event==='changsha'&&r.result!=='3'?t('瑞士轮第 '+r.swiss+' 名','Swiss rank '+r.swiss):place;
  const notes=[];
  if(r.inferred)notes.push(t('推定','Inferred'));
  if(r.award==='Second Prize')notes.push(t('二等奖','Second prize'));
  return '<strong>'+esc(text)+'</strong>'+(notes.length?'<small>'+notes.join(' · ')+'</small>':'')
 }
-const order=x=>chinaArchive[x]?chinaArchive[x].year-2026:eventList().indexOf(x);
+const order=x=>is2026(x)?eventList().indexOf(x):-1-archiveIds.indexOf(x);
 const qs=(x,vals)=>vals.map(([v,n])=>'<option value="'+esc(v)+'"'+(v===x?' selected':'')+'>'+esc(n)+'</option>').join('');
 function pageKey(labels){
  const [top,slug]=routePieces();
@@ -179,8 +196,8 @@ function showDirectory(query,event,division){
    p(t('没有匹配的队伍，请更换关键词或清除筛选。','No matching teams. Try another keyword or clear the filters.'))
 }
 function sourceFor(event){
- if(Object.hasOwn(chinaArchive,event)){
-  return chinaArchive[event].reports.map(([cn,en,url])=>ext(esc(url),esc(t(cn,en)))).join(' · ')
+ if(Object.hasOwn(archives,event)){
+  return archives[event].reports.map(([cn,en,url])=>ext(esc(url),esc(t(cn,en)))).join(' · ')
  }
  const refs={
   china:link('china',t('中国赛赛事信息','China Open information')),
@@ -191,18 +208,30 @@ function sourceFor(event){
   changsha:ext(sources.changsha,t('长沙邀请赛赛事报道','Changsha tournament report'))};
  return Object.hasOwn(refs,event)?refs[event]:''
 }
-function byRank(a,b){return (parseInt(a.result)||999)-(parseInt(b.result)||999)}
+const placing=r=>parseInt(r.result)||({'Quarter-finals':8,'Round of 16':16})[r.result]||999;
+function byRank(a,b){return placing(a)-placing(b)}
+// THMOS competes in both World Cup divisions. Match the division before the team.
+function archiveGames(ev,division,rows){
+ const entries=new Set(rows.filter(r=>r.division===division).map(r=>r.entry));
+ const games=worldArchive[ev]?.games[division]||chinaArchive[ev]?.games||[];
+ return games.filter(([,a,,b])=>entries.has(a)||entries.has(b))
+}
+const matchCount=n=>t(n+' 场',n+(n===1?' match':' matches'));
+const matchStage=(stage,score)=>roundName(stage)+(score.includes('*')?t(' · 扩展点球',' · Extended penalties'):'');
 function archiveDetails(ev,rows){
- const archive=chinaArchive[ev];
- const entries=new Set(rows.map(r=>r.entry));
- const games=archive.games.filter(([,a,,b])=>entries.has(a)||entries.has(b));
- const matches=games.map(([stage,a,score,b])=>
-  '<li><span>'+esc(roundName(stage))+'</span><span>'+esc(a)+'</span><b>'+esc(score)+'</b><span>'+esc(b)+'</span></li>').join('');
- const note=rows.some(r=>r.inferred)?
+ const world=worldArchive[ev];
+ const matches=[...new Set(rows.map(r=>r.division))].map(division=>{
+  const games=archiveGames(ev,division,rows);
+  if(!games.length)return '';
+  const heading=t('逐场比分','Match scores')+(world?' · '+division+' · '+matchCount(games.length):'');
+  return '<h3>'+esc(heading)+'</h3><ul class="archive-games">'+games.map(([stage,a,score,b,time])=>
+   '<li><span>'+esc(matchStage(stage,score))+'</span><span>'+esc(a)+'</span><b>'+esc(score)+'</b><span>'+esc(b)+'</span>'+
+   (time?'<time datetime="'+world.year+'-'+esc(time.replace('/','-').replace(' ','T'))+'">'+esc(time)+'</time>':'')+'</li>').join('')+'</ul>'
+ }).join('');
+ const note=world?t('仅列中国队参加的正赛，时间为举办地当地时间。','Matches involving Chinese teams only. All times are local to the venue.'):rows.some(r=>r.inferred)?
   t('第三、第四名根据两校赛报中的淘汰赛结果推定。','Third and fourth places are inferred from the knockout results in the university reports.'):
   t('本页仅收录部分参赛记录和比分。','This page lists selected entries and match scores.');
- return '<p class="hint">'+note+'</p>'+
-   (matches?'<h3>'+t('逐场比分','Match scores')+'</h3><ul class="archive-games">'+matches+'</ul>':'')+
+ return '<p class="hint">'+note+'</p>'+matches+
    '<p class="hint">'+t('赛事资料','Sources')+' · '+sourceFor(ev)+'</p>'
 }
 function filterTeams(){
@@ -226,7 +255,7 @@ function filterTeams(){
  const rows=seed.filter(r=>r.event===ev&&matchesDivision(r,div)&&
    (r.guest?norm([r.entry,...r.guest].join('|')).includes(query):participants(r).some(id=>teamSearch.get(id).includes(query))));
  const count=new Set(rows.flatMap(r=>r.guest?[r.id]:participants(r))).size;
- const archive=Object.hasOwn(chinaArchive,ev);
+ const archive=Object.hasOwn(archives,ev);
  $('#total').textContent=archive?t('已收录 '+count+' 支队伍',count+(count===1?' team listed':' teams listed')):
    mode==='china'?t(count+' 支中国队伍 · '+rows.length+' 条中国赛参赛记录',count+' Chinese team'+(count===1?'':'s')+' · '+rows.length+' China Open '+(rows.length===1?'entry':'entries')):t(count+' 支队伍，'+rows.length+' 条成绩',count+' team'+(count===1?'':'s')+' · '+rows.length+' result'+(rows.length===1?'':'s'));
  let html='';
@@ -255,18 +284,22 @@ function filterTeams(){
  $('#listing').innerHTML=html
 }
 function roundName(v){
- if(en)return v;
+ if(en)return v==='Third'?'Third-place match':v;
+ if(v.includes(' · '))return v.split(' · ').map(roundName).join(' · ');
+ if(/^Group [A-Z]$/.test(v))return v.slice(-1)+' 组';
+ if(v==='Round of 16')return '八分之一决赛';
+ if(v.startsWith('Round robin'))return ({'Round robin':'循环赛','Round robin 1':'第一轮循环赛','Round robin 2':'第二轮循环赛'})[v]||v;
  if(v.startsWith('Round '))return '第 '+v.slice(6)+' 轮';
  return ({'Group stage':'小组赛','Play-In':'附加赛','Quarter-Final':'四分之一决赛','Semi-Final':'半决赛','Third':'季军赛','Final':'决赛','Final (a.e.t.)':'决赛（加时）'})[v]||v
 }
 function scores(r){
- const games=r.games||chinaArchive[r.event]?.games.filter(([,a,,b])=>a===r.entry||b===r.entry);
+ const games=r.games||archiveGames(r.event,r.division,[r]);
  if(!games?.length)return '';
  const list=games.map(([stage,a,score,b])=>{
     const reversed=b===r.entry,display=reversed?score.split(':').reverse().join(':'):score;
-    return [esc(roundName(stage)),esc(r.entry),'<b>'+esc(display)+'</b>',esc(reversed?a:b)]
+    return [esc(matchStage(stage,score)),esc(r.entry),'<b>'+esc(display)+'</b>',esc(reversed?a:b)]
  });
- return '<details class="fixtures"><summary>'+esc(eventName(r.event))+' · '+esc(entryLevel(r))+' · '+esc(r.entry)+' <span>'+t(games.length+' 场',games.length+(games.length===1?' match':' matches'))+'</span></summary>'+
+ return '<details class="fixtures"><summary>'+esc(eventName(r.event))+' · '+esc(entryLevel(r))+' · '+esc(r.entry)+' <span>'+matchCount(games.length)+'</span></summary>'+
  tabular(t(['阶段','本队','比分','对手'],['Stage','Team','Score','Opponent']),list)+p(sourceFor(r.event))+'</details>'
 }
 function profileRows(id){
