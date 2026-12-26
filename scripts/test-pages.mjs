@@ -3,10 +3,12 @@ import assert from 'node:assert/strict'
 import {runInNewContext} from 'node:vm'
 const read=p=>readFileSync(new URL('../docs/'+p,import.meta.url),'utf8')
 const html=read('index.html')
-const code=html.match(/<script>([\s\S]+?)<\/script>/)[1]+'\n'+read('roster.js')+'\n'+read('teams.js')
+const media=read('media.js')
+const code=html.match(/<script>([\s\S]+?)<\/script>/)[1]+'\n'+read('roster.js')+'\n'+read('teams.js')+'\n'+media
 const base='https://robocup-china-hsl.github.io/'
-const refs=[...html.matchAll(/(?:url\(|["'])(\.\/(?:fonts|photos)\/[\w.-]+|\.\/(?:teams\.(?:css|js)|roster\.js))/g)]
-assert.equal(refs.length,28)
+const refs=[...(html+media).matchAll(/(?:url\(|["'])(\.\/(?:fonts|photos)\/[\w.-]+|\.\/(?:teams\.(?:css|js)|(?:roster|media)\.js))/g)]
+assert.ok(html.includes('src="./media.js"'))
+assert.ok(refs.length>0)
 for(const [,path] of refs){
  assert.ok(new URL(path,base).href.startsWith(base))
  assert.ok(existsSync(new URL('../docs/'+path,import.meta.url)))
@@ -40,12 +42,38 @@ for(const lang of ['zh','en']){
  const run=expr=>runInNewContext(expr,context)
  run(code)
  const check=hash=>{context.location.hash='#'+hash;run('render()');assert.ok(dom['#main'].innerHTML.length>30,hash)}
+ const news=Array.from(run('stories()'))
+ assert.equal(news.length,15)
+ assert.deepEqual(news.map(s=>s[0]),news.map(s=>s[0]).sort().reverse())
+ assert.equal(new Set(news.map(s=>s[3])).size,news.length)
+ const photos=run('photos'),gallery=Array.from(run('galleryKeys'))
+ assert.equal(gallery.length,45)
+ assert.equal(new Set(gallery.map(k=>photos[k].file)).size,45)
+ for(const [date,cover,url,title,text] of news){
+  assert.match(date,/^20\d\d-\d\d-\d\d$/)
+  assert.ok(photos[cover] && title && text && url.startsWith('https://'))
+ }
+ const covers=new Set(news.map(s=>s[1]).filter(k=>!gallery.includes(k)))
+ assert.deepEqual([...covers].sort(),['changshaCSN','incheonInvic','tianjinGoal'])
+ const credits=run('photoCredits()')
+ for(const [key,{file,ratio,caption,preview,source}] of Object.entries(photos)){
+  assert.ok(gallery.includes(key)||covers.has(key))
+  assert.ok(caption[0]&&caption[1])
+  assert.match(ratio,/^\d+\/\d+$/)
+  for(const path of [file,preview].filter(Boolean)){
+   assert.match(path,/^\.\/photos\/[\w-]+\.(jpg|png|webp)$/)
+   assert.ok(existsSync(new URL('../docs/'+path,import.meta.url)),path)
+  }
+  if(source)assert.ok(credits.includes(source.url))
+ }
+ assert.equal(Object.values(photos).filter(p=>p.source?.license).length,8)
+ assert.ok(credits.includes('https://creativecommons.org/licenses/by-sa/4.0/'))
  const groupPhotos=['china103192','china100192']
  const incheonPhotos=['incheon104','incheon105','incheon106','incheon107']
  assert.deepEqual(Array.from(run('galleryKeys.slice(2,6)')),incheonPhotos)
  for(const key of incheonPhotos){
-  assert.equal(run("assets['"+key+"']"),'./photos/'+key+'.jpg')
-  assert.ok(run("captions()['"+key+"'][0]").includes(lang==='zh'?'仁川':'Incheon'))
+  assert.equal(run("photos['"+key+"'].file"),'./photos/'+key+'.jpg')
+  assert.ok(run("t(...photos['"+key+"'].caption)").includes(lang==='zh'?'仁川':'Incheon'))
  }
  for(const list of ['heroKeys','slideKeys','galleryKeys']){
   const keys=Array.from(run(list))
@@ -54,8 +82,8 @@ for(const lang of ['zh','en']){
   assert.ok(keys.every(key=>run(`galleryKeys.includes('${key}')`)))
  }
  for(const [i,key] of groupPhotos.entries()){
-  assert.equal(run(`assets['${key}']`),'./photos/'+key+'.jpg')
-  assert.equal(run(`ratio['${key}']`),i===0?'5000/3328':'5000/3330')
+  assert.equal(run(`photos['${key}'].file`),'./photos/'+key+'.jpg')
+  assert.equal(run(`photos['${key}'].ratio`),i===0?'5000/3328':'5000/3330')
  }
  for(const page of run("Object.keys(labels()).filter(k=>k!=='team'&&k!=='results')"))check(page)
  const menu=dom.header.innerHTML.match(/class="mega events-menu">([\s\S]*?)<\/li>/)[1]

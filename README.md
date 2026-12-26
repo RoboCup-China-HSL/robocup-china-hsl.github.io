@@ -25,7 +25,8 @@ npm start
 
 | 位置 | 内容 |
 | --- | --- |
-| [docs/index.html](./docs/index.html) | 中英文文案、赛历、新闻、导航和主样式 |
+| [docs/index.html](./docs/index.html) | 中英文文案、赛历、导航和主样式 |
+| [docs/media.js](./docs/media.js) | 新闻、画廊顺序、中英文图注、来源与许可 |
 | [docs/roster.js](./docs/roster.js) | 队伍、参赛用名、名次、比分及来源 |
 | [docs/teams.js](./docs/teams.js) | 队名归并、分组筛选、搜索、主页与成绩表 |
 | [docs/teams.css](./docs/teams.css) | 队伍及成绩页的桌面和手机样式 |
@@ -48,6 +49,8 @@ npm start
 选择赛事或输入赛事、组别关键词后，组别和赛事列都只展示符合条件的参赛记录。同队参加多个组别时合并到一行。组别菜单根据相关赛事的实际记录生成，只有一个选项时隐藏。切换赛事时清除不适用的组别，清除筛选后恢复默认名录。
 
 澳门的 Major 和 U19 中型组都归入 M。长沙的两种赛制都归入大型组（`division: "Large"`），名录可按 `configuration` 筛选 Foundation（3v3）与 Advanced（5v5），两种赛制分别列出成绩。新增赛事时，同时更新 `docs/teams.js` 中的 `competitions` 和 `sourceFor`。
+
+画廊按 `galleryPhotos` 中的顺序显示。仅用作新闻封面的图片放在 `photos` 中，新闻与画廊可共用同一张图。照片的 `file` 指向原始文件，`ratio` 使用原图宽高。可选的 `preview` 仅供列表和导航预览，点击画廊图片即可查看原图。新闻按日期从新到旧维护在 `stories()` 中。
 
 修改后运行 `npm test`，再提交到 `main`。照片来源见网页的“图片来源”栏目。
 

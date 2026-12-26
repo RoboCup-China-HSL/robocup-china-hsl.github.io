@@ -187,7 +187,9 @@ dialog img{margin:auto;max-height:76vh;max-width:90vw;object-fit:contain}
 dialog .close{position:absolute;top:10px;right:10px;background:#000a;border-radius:50%;color:white;width:44px;height:44px;font-size:1.65rem}
 .lightbar{display:flex;align-items:center;justify-content:space-between;padding:14px;gap:20px}
 .lightbar div{text-align:center}
-.lightbar a{display:block;color:#ffddd6;text-decoration:underline;font-size:.9375rem}
+.photo-links{font-size:.9375rem;margin-top:4px}
+.photo-links a{color:#ffddd6;text-decoration:underline}
+.photo-links a:hover{color:white}
 .lightbar button{color:white;padding:10px}
 .narrow-only{display:none}
 main:focus{outline:none}
@@ -291,11 +293,6 @@ dialog{max-width:100vw;width:100vw}dialog img{max-width:100%}.lightbar{gap:4px;p
 <script>
 'use strict';
 const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)];
-const assets={
- china103192:'./photos/china103192.jpg',china100192:'./photos/china100192.jpg',
- incheon104:'./photos/incheon104.jpg',incheon105:'./photos/incheon105.jpg',
- incheon106:'./photos/incheon106.jpg',incheon107:'./photos/incheon107.jpg',
- "hnu1": "./photos/hnu1.jpg", "game0": "./photos/game0.jpg", "china2": "./photos/china2.jpg", "china0": "./photos/china0.jpg", "china1": "./photos/china1.jpg", "match21": "./photos/match21.jpg", "match1": "./photos/match1.jpg", "game1": "./photos/game1.jpg", "hnu0": "./photos/hnu0.jpg", "logo0": "./photos/logo0.jpg", "hnu2": "./photos/hnu2.jpg"};
 const src={
   world:'https://hsl.robocup.org/robocup-2027/',
   cfp:'https://hsl.robocup.org/robocup-2027/call-for-participation/',
@@ -328,7 +325,7 @@ const link=(id,label,cl='')=>'<a class="'+cl+'" href="#'+id+'">'+label+'</a>';
 const route=()=>location.hash.slice(1)||'home';
 const ico=(path,width=20)=>'<svg aria-hidden="true" width="'+width+'" height="'+width+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+path+'</svg>';
 const chevron=i=>ico('<path d="'+(i>0?'M9 5l7 7-7 7':'M15 5l-7 7 7 7')+'"/>');
-const logo=()=>'<a class="logo" href="#home" aria-label="'+t('RoboCup China HSL 首页','RoboCup China HSL home')+'"><img alt="RoboCup" src="'+assets.logo0+'"><span class="country"><span>C</span>hina HSL</span></a>';
+const logo=()=>'<a class="logo" href="#home" aria-label="'+t('RoboCup China HSL 首页','RoboCup China HSL home')+'"><img alt="RoboCup" src="./photos/logo0.jpg"><span class="country"><span>C</span>hina HSL</span></a>';
 const flags=['<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#de2910"/><g fill="#ffde00"><path d="M5 2 6.8 7.43 2.14 4.08H7.86L3.2 7.43Z"/><path id="s" d="M0-1 .59.81-.95-.31H.95L-.59.81Z"/><use href="#s" transform="translate(10 2) rotate(24)"/><use href="#s" transform="translate(12 4) rotate(44)"/><use href="#s" transform="translate(12 7) rotate(65)"/><use href="#s" transform="translate(10 9) rotate(20)"/></g></svg>','<svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#012169"/><path d="m0 0 30 20m0-20L0 20" stroke="white" stroke-width="4"/><path d="m0 0 30 20m0-20L0 20" stroke="#c8102e" stroke-width="1.6"/><path d="M15 0v20M0 10h30" stroke="white" stroke-width="7"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="4"/></svg>'];
 function textures(type){
   let n=812,paths='',rnd=()=>((n=(n*16807)%2147483647)/2147483647);
@@ -341,34 +338,12 @@ function textures(type){
   const gradient='<linearGradient id="pale" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffcfb"/><stop offset="1" stop-color="#efd1ce"/></linearGradient><linearGradient id="wash"><stop offset=".29" stop-color="white"/><stop offset=".8" stop-color="white" stop-opacity=".06"/></linearGradient>';
   return '<svg class="lines" aria-hidden="true" viewBox="0 0 1360 310" preserveAspectRatio="none">'+(type===0?'<defs>'+gradient+'</defs><rect width="1360" height="310" fill="url(#pale)"/>':'')+'<g fill="none" stroke="'+(type===1?'#efaaa5':'white')+'" stroke-width="'+(type===1?6:3)+'">'+paths+'</g>'+(type===0?'<rect width="1360" height="310" fill="url(#wash)"/>':'')+'</svg>'
 }
-const captions=()=>({
-china103192:[t('中国赛 · 参赛队员与机器人合影','China Open · Participants with their robots')],
-china100192:[t('中国赛 · 参赛队员合影','China Open · Group photo of participants')],
-incheon104:[t('仁川 · 半决赛，双方 3 号机器人争球','Incheon · The two No. 3 robots contest the ball in the semifinals')],
-incheon105:[t('仁川 · 瑞士轮第二天，ZJUDancer 的 4 号机器人','Incheon · ZJUDancer’s No. 4 on day two of the Swiss stage')],
-incheon106:[t('仁川 · 红蓝双方在球门前争抢','Incheon · Red and blue robots battle for the ball in front of goal')],
-incheon107:[t('仁川 · 武汉大学与 Hamburg Bit-Bots 队员及机器人合影','Incheon · Wuhan University and Hamburg Bit-Bots with their robots')],
-match21:[t('仁川 · 人形机器人足球比赛','Incheon · Humanoid soccer match'),'Booster Robotics',src.booster],
-game0:[t('仁川 · 大型组比赛','Incheon · Large Division match'),t('清华大学自动化系','Tsinghua University'),src.thu],
-game1:[t('仁川 · 清华火神队场边调试','Incheon · Tsinghua Hephaestus at the touchline'),t('清华大学自动化系','Tsinghua University'),src.thu],
-match1:[t('仁川 · 大型组颁奖','Incheon · Large Division awards'),t('清华大学自动化系','Tsinghua University'),src.thu],
-china0:[t('北京 · 机器人世界杯中国赛','Beijing · RoboCup China Open'),t('北京联合大学机器人学院','Beijing Union University'),src.buu],
-china1:[t('北京 · 小型组比赛','Beijing · Small Division matches'),t('华中科技大学新闻网','HUST News'),src.hust],
-china2:[t('北京 · 中国赛场边准备','Beijing · Preparing for a match'),t('北京联合大学机器人学院','Beijing Union University'),src.buu],
-hnu0:[t('长沙 · 大型组 Advanced（5v5）','Changsha · Large Advanced (5v5)'),t('湖南大学新闻网','Hunan University'),src.changsha],
-hnu1:[t('长沙 · 参赛队伍入场','Changsha · Team parade'),t('湖南大学新闻网','Hunan University'),src.changsha],
-hnu2:[t('长沙 · 机器人列队入场','Changsha · Robots at the opening ceremony'),t('湖南大学新闻网','Hunan University'),src.changsha]
-});
 const groupPhotos=['china103192','china100192'];
-const galleryKeys=[...groupPhotos,'incheon104','incheon105','incheon106','incheon107',
- 'hnu0','game1','china0','hnu2','match21','china2','game0','hnu1','china1','match1'];
-const ratio={china103192:'5000/3328',china100192:'5000/3330',
- incheon104:'1264/1567',incheon105:'1264/1575',incheon106:'1264/933',incheon107:'1264/897',
- match21:"1656/972",game0:"1000/563",game1:"1000/668",match1:"1536/864",china0:"1000/666",china1:"1536/651",china2:"1000/750",hnu0:"1000/667",hnu1:"1000/665",hnu2:"1000/666"};
-function img(key,cl='',lazy=true){
+function img(key,{cl='',lazy=true,preview=false}={}){
+ const {file,ratio,caption,preview:small}=photos[key];
  const loading=cl==='on'?'fetchpriority="high" ':lazy?'loading="lazy" ':'';
  const classes=groupPhotos.includes(key)?('group-photo '+cl).trim():cl;
- return '<img style="--ratio:'+ratio[key]+'" '+loading+'decoding="async" class="'+classes+'" alt="'+captions()[key][0]+'" src="'+assets[key]+'">'
+ return '<img style="--ratio:'+ratio+'" '+loading+'decoding="async" class="'+classes+'" alt="'+esc(t(...caption))+'" src="'+(preview&&small||file)+'">'
 }
 
 const labels=()=>({
@@ -404,8 +379,8 @@ function header(){
  const item=m=>typeof m==='string'?link(m,l[m],m===photoLink?'compact-link':''):ext(...m);
  const list=groups.map(([title,...items])=>'<section><h3>'+title+'</h3>'+items.map(item).join('')+'</section>').join('');
  const photo=photoLink?
-  link(photoLink,img(key)+'<span>'+desc+ico('<path d="M3 12H21M14 5L21 12L14 19"/>',23)+'</span>','menu-photo'):
-  img(key)+'<figcaption>'+desc+'</figcaption>';
+  link(photoLink,img(key,{preview:true})+'<span>'+desc+ico('<path d="M3 12H21M14 5L21 12L14 19"/>',23)+'</span>','menu-photo'):
+  img(key,{preview:true})+'<figcaption>'+desc+'</figcaption>';
  return '<li><button class="nav-item" aria-expanded="false" aria-controls="menu-'+i+'">'+name+'</button><div hidden id="menu-'+i+'" class="mega'+(photoLink?' events-menu':'')+'"><div class="frame mega-inner"><figure>'+photo+'</figure><div class="grouping">'+list+'</div></div></div></li>'
  }).join('');
  $('header').innerHTML='<div class="frame mast">'+logo()+'<div class="header-right">'+lang+'<button class="burger" aria-controls="nav" aria-expanded="false" aria-label="'+t('导航菜单','Menu')+'">☰</button><nav id="nav" class="main-nav" aria-label="'+t('主导航','Main navigation')+'"><ul class="nav-list">'+nav+'</ul></nav></div></div>';
@@ -426,7 +401,7 @@ function notice(){
 return '<section class="notice">'+textures(0)+'<div class="frame feature-row"><div><h2>'+t('RoboCup 2027<span class="wide-only"> 机器人世界杯</span><br>人形机器人足球联赛<span class="wide-only">参赛通知</span>','RoboCup 2027 Humanoid Soccer<br class="optional"> League in Nuremberg')+'</h2><p>'+t('<span class="wide-only">比赛时间：2027 年 6 月 15 日至 21 日，德国纽伦堡。<br>预申请截止：2026 年 12 月 27 日（AoE）。<br>完整材料提交截止：2027 年 1 月 24 日（AoE）。</span><span class="narrow-only">德国纽伦堡 · 2027 年 6 月 15–21 日<br>预申请截止　2026.12.27（AoE）<br>材料截止　　2027.01.24（AoE）</span>','<span class="wide-only">15–21 June 2027, Nuremberg, Germany.<br>Pre-application deadline: 27 December 2026 (AoE).<br>Full application deadline: 24 January 2027 (AoE).</span><span class="narrow-only">Nuremberg · 15–21 June 2027<br>Pre-apply by 27 Dec 2026 (AoE)<br>Apply by 24 Jan 2027 (AoE)</span>')+'</p></div><div class="notice-acts">'+link('world',t('RoboCup 2027 赛事信息','RoboCup 2027 details'),'pill')+link('results',t('比赛成绩','Results'),'pill gold')+'</div></div></section>'
 }
 function film(){
- return '<section class="lead"><div class="film">'+heroKeys.map((k,i)=>img(k,hero===i?'on':'',false)).join('')+link('events',t('查看赛事日历','Event calendar'),'pill')+'<button class="pause"></button></div><div class="frame identity"><h1>RoboCup China HSL</h1><p>'+t('中国人形机器人足球联赛','Humanoid Soccer League in China')+'</p></div></section>'
+ return '<section class="lead"><div class="film">'+heroKeys.map((k,i)=>img(k,{cl:hero===i?'on':'',lazy:false})).join('')+link('events',t('查看赛事日历','Event calendar'),'pill')+'<button class="pause"></button></div><div class="frame identity"><h1>RoboCup China HSL</h1><p>'+t('中国人形机器人足球联赛','Humanoid Soccer League in China')+'</p></div></section>'
 }
 function play(){
  clearInterval(clock);const b=$('.pause');if(!b)return;
@@ -447,34 +422,45 @@ const btn=(cl,name,content)=>'<button class="'+cl+'" aria-label="'+name+'">'+con
 function carousel(){
 return '<section class="frame photo-show" aria-label="'+t('比赛照片轮播','Tournament photo carousel')+'"><button class="stage">'+img(slideKeys[slide])+'</button><div class="dots">'+btn('back',t('上一张','Previous image'),chevron(-1))+slideKeys.map((k,i)=>btn('dot',t('照片 ','Photo ')+(i+1),'')).join('')+btn('forward',t('下一张','Next image'),chevron(1))+'</div></section>'
 }
-function setSlide(i){slide=(i+slideKeys.length)%slideKeys.length;$('.stage').innerHTML=img(slideKeys[slide],'',false);all('.dot').forEach((b,j)=>b.setAttribute('aria-pressed',j===slide))}
+function setSlide(i){slide=(i+slideKeys.length)%slideKeys.length;$('.stage').innerHTML=img(slideKeys[slide],{lazy:false});all('.dot').forEach((b,j)=>b.setAttribute('aria-pressed',j===slide))}
 function promo(){return '<section class="promo">'+textures(1)+'<div class="frame"><div><h2>'+t('中国队伍<br>历年参赛记录','Chinese teams<br>and results')+'</h2>'+link('teams',t('查看队伍名录','Team directory'),'pill')+'</div>'+logo()+'</div></section>'}
-function stories(){return [
- ['2026-12-20','hnu0','closed',t('长沙邀请赛闭幕，HRT 获大型组 Foundation 季军','HRT takes third in Large Foundation at Changsha'),t('华中科技大学 HRT 在 Foundation（3v3）季军赛中以 3 比 2 获胜。湖南大学与吉林大学组成的 CSN 联队获 Advanced（5v5）季军。','HRT won the Foundation (3v3) third-place match 3–2. CSN, a joint team from Hunan University and Jilin University, took third in Advanced (5v5).')],
- ['2026-12-08','game0','cfp',t('2027 年机器人世界杯人形足球组发布参赛通知','RoboCup 2027 opens applications for humanoid soccer'),t('国际联赛公布小型组、中型组和大型组的申请条件，参赛队需按组别分别提交材料。','The league has published requirements for all three divisions. Teams entering multiple divisions must apply separately.')],
- ['2026-07-07','match1','thu',t('清华火神队夺得世界杯大型组冠军','Tsinghua Hephaestus takes the Large Division title'),t('在韩国仁川举行的决赛中，清华火神队以 6 比 2 战胜中国农业大学山海队。','Tsinghua Hephaestus beat CAU Mountain&Sea 6–2 in the final in Incheon, South Korea.')],
- ['2026-05-07','china1','hust',t('华中科技大学 HRT 队获中国赛小型组冠军','HUST HRT wins the Small Division in Beijing'),t('华中科技大学 HRT 队首次参加中国赛，在决赛中以 2 比 0 战胜浙江大学队。','HUST HRT beat Zhejiang University 2–0 in the final on its first appearance at the China Open.')],
- ['2026-05-07','china0','buu',t('北京联合大学赤宸队获中国赛中型组亚军','Beijing Union University takes second in the Middle Division'),t('北京联合大学两支队伍参加类人组比赛，赤宸队获中型组亚军，川熠队获大型组 3 对 3 第六名。','Beijing Union University finished second in the Middle Division and sixth in the Large Division 3-a-side competition.')],
- ['2026-04-21','china2','china',t('2026 中国赛赛程及报到须知发布','China Open publishes match schedules and check-in details'),t('中国自动化学会机器人竞赛与培训部发布各项目赛程、报到须知和安全承诺书。','The organizers released event schedules, team check-in instructions and safety documents for the 2026 competition.')]
-]}
 function newsBlock(){return '<section class="news"><div class="frame"><h2>'+t('新闻公告','News')+'</h2><p class="sub">'+t('最新赛事通知与比赛报道','Latest announcements and match reports')+'</p></div><div class="newsback">'+textures(2)+'<div class="frame"><div class="track">'+btn('circle prev',t('上一页','Previous page'),chevron(-1))+'<div class="news-row" aria-live="polite"></div>'+btn('circle next',t('下一页','Next page'),chevron(1))+'</div></div></div></section>'}
 function updateNews(page){
  let a=stories(),size=pageSize(),last=Math.ceil(a.length/size)-1;newsPage=Math.max(0,Math.min(page,last));
  $('.prev').disabled=!newsPage;$('.next').disabled=newsPage===last;
- $('.news-row').innerHTML=a.slice(newsPage*size,(newsPage+1)*size).map(([d,k,url,title,txt])=>ext(src[url],img(k,'',false)+'<div class="story-body"><time datetime="'+d+'">'+new Date(d+'T12:00:00Z').toLocaleDateString(t('zh-CN','en-GB'),{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'})+'</time><h3>'+title+'</h3><p>'+txt+'</p><b>'+t('阅读全文','Read more')+'</b></div>','story')).join('')
+ $('.news-row').innerHTML=a.slice(newsPage*size,(newsPage+1)*size).map(([d,k,url,title,txt])=>ext(url,img(k,{lazy:false,preview:true})+'<div class="story-body"><time datetime="'+d+'">'+new Date(d+'T12:00:00Z').toLocaleDateString(t('zh-CN','en-GB'),{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'})+'</time><h3>'+esc(title)+'</h3><p>'+esc(txt)+'</p><b>'+t('阅读全文','Read more')+'</b></div>','story')).join('')
 }
 function gallery(){
- return '<section class="frame gallery"><h2>'+t('2026 人形机器人足球赛场掠影','Humanoid soccer in 2026 – Impressions')+'</h2><div class="wall">'+galleryKeys.map((k,i)=>'<button data-view="'+i+'">'+img(k)+'</button>').join('')+'</div><div class="after-gallery">'+ext(src.yt,t('国际联赛比赛视频','HSL match videos'))+link('credits',labels().credits)+'</div></section>'
+ return '<section class="frame gallery"><h2>'+t('2026 人形机器人足球赛场掠影','Humanoid soccer in 2026 – Impressions')+'</h2><div class="wall">'+galleryKeys.map((k,i)=>'<button data-view="'+i+'">'+img(k,{preview:true})+'</button>').join('')+'</div><div class="after-gallery">'+ext(src.yt,t('国际联赛比赛视频','HSL match videos'))+link('credits',labels().credits)+'</div></section>'
 }
 const viewer=$('#viewer');
 function showPhoto(i){
  current=(i+galleryKeys.length)%galleryKeys.length;
- const key=galleryKeys[current],[title,by,url]=captions()[key];
- const source=by?ext(url,t('图片来源 · ','Photo · ')+by):ext(assets[key],t('查看原图','View original'));
- viewer.innerHTML=btn('close',t('关闭','Close'),'×')+img(key,'',false)+'<div class="lightbar">'+btn('lprev',t('上一张','Previous'),chevron(-1))+'<div id="caption">'+title+source+'</div>'+btn('lnext',t('下一张','Next'),chevron(1))+'</div>';
+ const key=galleryKeys[current],{file,caption,source}=photos[key];
+ const links=[ext(file,t('查看原图','View original'))];
+ if(source)links.push(photoCredit(source));
+ const label=esc(t(...caption))+'<div class="photo-links">'+links.join(' · ')+'</div>';
+ viewer.innerHTML=btn('close',t('关闭','Close'),'×')+img(key,{lazy:false})+'<div class="lightbar">'+btn('lprev',t('上一张','Previous'),chevron(-1))+'<div id="caption">'+label+'</div>'+btn('lnext',t('下一张','Next'),chevron(1))+'</div>';
  if(!viewer.open)viewer.showModal();document.body.classList.add('lock');viewer.querySelector('.close').focus({preventScroll:true})
 }
 viewer.addEventListener('close',()=>document.body.classList.remove('lock'));
+
+function photoCredit({url,by,license}){
+ return ext(url,esc(t(...by)))+(license?' · '+ext(license,'CC BY-SA 4.0'):'')
+}
+function photoCredits(){
+ const rows=[];
+ for(const event of Object.keys(events2026).reverse()){
+  const links=new Set();
+  for(const photo of Object.values(photos)){
+   if(photo.event!==event||!photo.source)continue;
+   links.add(photoCredit(photo.source))
+  }
+  if(links.size)rows.push([eventName(event),[...links].join('<br>')])
+ }
+ rows.push([t('RoboCup 标识','RoboCup mark'),ext(src.brand,'RoboCup Korea')]);
+ return tabular(t(['影像内容','图片来源'],['Images','Photo source']),rows)+p(t('各图片的版权归原作者或相应机构所有。','Images belong to their respective authors or institutions.'))
+}
 
 const divisions=()=>t(['小型组','中型组','大型组'],['Small','Middle','Large']);
 const eventData=()=>[
@@ -525,7 +511,7 @@ function content(key){
  case 'organization':return h(t('2027 世界杯国际联赛委员会','International league committees for 2027'))+p(t('国际联赛设执行委员会、技术委员会和组织委员会。','The international league has an Executive Committee, a Technical Committee and an Organizing Committee.'))+p(ext(src.org,t('国际联赛委员名单与分工','International committee membership')))+row(link('contact',l.contact,'pill'));
  case 'contact':return h(t('2027 世界杯国际联赛联系方式','International contacts for RoboCup 2027'))+p(t('技术委员会','Technical Committee')+' (TC)　'+ext('mailto:hsl_tc@lists.robocup.org','hsl_tc@lists.robocup.org'))+p(t('组织委员会','Organizing Committee')+' (OC)　'+ext('mailto:hsl_oc@lists.robocup.org','hsl_oc@lists.robocup.org'))+p(ext(src.org,t('联赛委员会','League committees'))+' · '+ext(src.list,t('公告邮件列表','Mailing list')))+social();
  case 'partners':return '<!-- Domestic partner names and logos are intentionally blank. -->';
- case 'credits':return tabular(t(['影像内容','图片来源'],['Images','Photo source']),[[t('长沙邀请赛','Changsha Invitational'),ext(src.changsha,t('湖南大学新闻网','Hunan University'))],[t('中国赛','China Open'),ext(src.buu,t('北京联合大学机器人学院','Beijing Union University'))+' · '+ext(src.hust,t('华中科技大学新闻网','HUST News'))],[t('仁川世界杯','Incheon World Championship'),ext(src.thu,t('清华大学自动化系','Tsinghua University'))+' · '+ext(src.booster,'Booster Robotics')],[t('RoboCup 标识','RoboCup mark'),ext(src.brand,'RoboCup Korea')]])+p(t('各图片的版权归原作者或相应机构所有。','Images belong to their respective authors or institutions.'));
+ case 'credits':return photoCredits();
  default:return ''
  }
 }
@@ -586,6 +572,7 @@ window.addEventListener('hashchange',()=>{newsPage=0;render();$('#main').focus({
 </script>
 <script src="./roster.js"></script>
 <script src="./teams.js"></script>
+<script src="./media.js"></script>
 <script>render();</script>
 </body>
 </html>

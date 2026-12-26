@@ -8,7 +8,8 @@ const prefix='/RoboCup_China_HSL_Website/'
 const types={
   '.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8',
   '.js':'text/javascript; charset=utf-8','.txt':'text/plain; charset=utf-8',
-  '.jpg':'image/jpeg','.woff':'font/woff','.woff2':'font/woff2'
+  '.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png',
+  '.woff':'font/woff','.woff2':'font/woff2'
 }
 const paths=new Map()
 for (const folder of ['', 'photos/', 'fonts/']){
