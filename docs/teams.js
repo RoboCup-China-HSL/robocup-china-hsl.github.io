@@ -183,7 +183,10 @@ function filterTeams(){
    }))+'</section>'
  }
  if(!rows.length)html=p(t('没有符合条件的记录。','No matching records.'));
- if(mode==='results')html+=p(sourceFor(ev))+(ev==='china'?externalDirectory():'');
+ if(mode==='results'){
+  const note=ev==='incheon'?t('。官网以区间列出的名次，本站按区间内的队伍顺序逐一列出。','. For grouped places, individual ranks follow the order of teams in the HSL standings.'):'';
+  html+=p(sourceFor(ev)+note)+(ev==='china'?externalDirectory():'')
+ }
  $('#listing').innerHTML=html
 }
 function roundName(v){

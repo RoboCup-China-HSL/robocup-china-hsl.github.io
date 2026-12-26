@@ -112,6 +112,22 @@ for(const lang of ['zh','en']){
  for(const ev of run('eventList()')){
   openList('results',ev)
   assert.equal(rowsShown(),run('seed.filter(r=>r.event==='+JSON.stringify(ev)+').length'))
+  if(ev==='incheon'){
+   // Positions include the teams outside China in each HSL ranking.
+   const places={
+    Small:{ZJUDancer:5,'HUST-HRT':6,'I-Kid':7,Mountain:8,THMOS:9},
+    Middle:{THMOS:5,Invic:6,'CAU Mountain&Sea':8},
+    Large:{'PCMS-HRG':6,'DUT Future':11,'WHU United':12}
+   }
+   const results=run("seed.filter(r=>r.event==='incheon')")
+   for(const row of results)assert.match(row.result,/^\d+$/)
+   for(const [division,teams] of Object.entries(places)){
+    for(const [name,place] of Object.entries(teams)){
+     const entry=results.find(r=>r.division===division&&r.entry===name)
+     assert.equal(entry?.result,String(place),division+' '+name)
+    }
+   }
+  }
   if(ev==='changsha'){
    assert.equal((dom['#listing'].innerHTML.match(/CSN/g)||[]).length,1)
    const headings=Array.from(dom['#listing'].innerHTML.matchAll(/<h3>([^<]+)<\/h3>/g),m=>m[1])

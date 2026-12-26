@@ -579,7 +579,7 @@ const roster = {
       "event": "incheon",
       "entry": "ZJUDancer",
       "division": "Small",
-      "result": "5–8",
+      "result": "5",
       "evidence": "https://hsl.robocup.org/robocup-2026/results/",
       "games": [
         [
@@ -632,7 +632,7 @@ const roster = {
       "event": "incheon",
       "entry": "HUST-HRT",
       "division": "Small",
-      "result": "5–8",
+      "result": "6",
       "evidence": "https://hsl.robocup.org/robocup-2026/results/",
       "games": [
         [
@@ -685,7 +685,7 @@ const roster = {
       "event": "incheon",
       "entry": "I-Kid",
       "division": "Small",
-      "result": "5–8",
+      "result": "7",
       "evidence": "https://hsl.robocup.org/robocup-2026/results/",
       "games": [
         [
@@ -738,7 +738,7 @@ const roster = {
       "event": "incheon",
       "entry": "THMOS",
       "division": "Small",
-      "result": "9–12",
+      "result": "9",
       "evidence": "https://hsl.robocup.org/robocup-2026/results/",
       "games": [
         [
@@ -785,7 +785,7 @@ const roster = {
       "event": "incheon",
       "entry": "THMOS",
       "division": "Middle",
-      "result": "5–8",
+      "result": "5",
       "evidence": "https://hsl.robocup.org/robocup-2026/results/",
       "games": [
         [
@@ -832,7 +832,7 @@ const roster = {
       "event": "incheon",
       "entry": "Invic",
       "division": "Middle",
-      "result": "5–8",
+      "result": "6",
       "evidence": "https://hsl.robocup.org/robocup-2026/results/",
       "games": [
         [
@@ -879,7 +879,7 @@ const roster = {
       "event": "incheon",
       "entry": "CAU Mountain&Sea",
       "division": "Middle",
-      "result": "5–8",
+      "result": "8",
       "evidence": "https://hsl.robocup.org/robocup-2026/results/",
       "games": [
         [
@@ -1097,7 +1097,7 @@ const roster = {
       "event": "incheon",
       "entry": "PCMS-HRG",
       "division": "Large",
-      "result": "5–8",
+      "result": "6",
       "evidence": "https://hsl.robocup.org/robocup-2026/results/",
       "games": [
         [
@@ -1572,7 +1572,7 @@ const roster = {
       "event": "incheon",
       "entry": "Mountain",
       "division": "Small",
-      "result": "5–8",
+      "result": "8",
       "evidence": "https://hsl.robocup.org/robocup-2026/results/",
       "games": [
         [
@@ -1625,7 +1625,7 @@ const roster = {
       "event": "incheon",
       "entry": "DUT Future",
       "division": "Large",
-      "result": "9–12",
+      "result": "11",
       "evidence": "https://hsl.robocup.org/robocup-2026/results/",
       "games": [
         [
@@ -1666,7 +1666,7 @@ const roster = {
       "event": "incheon",
       "entry": "WHU United",
       "division": "Large",
-      "result": "9–12",
+      "result": "12",
       "evidence": "https://hsl.robocup.org/robocup-2026/results/",
       "games": [
         [
