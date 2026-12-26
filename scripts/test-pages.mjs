@@ -41,6 +41,14 @@ for(const lang of ['zh','en']){
  run(code)
  const check=hash=>{context.location.hash='#'+hash;run('render()');assert.ok(dom['#main'].innerHTML.length>30,hash)}
  for(const page of run("Object.keys(labels()).filter(k=>k!=='team'&&k!=='results')"))check(page)
+ const menu=dom.header.innerHTML.match(/class="mega events-menu">([\s\S]*?)<\/li>/)[1]
+ const groups=Array.from(menu.matchAll(/<section><h3>(.*?)<\/h3>(.*?)<\/section>/g))
+ assert.deepEqual(groups.map(m=>m[1]),lang==='zh'?['赛事系列','快速查询']:['Competitions','Quick links'])
+ assert.deepEqual(groups.map(m=>Array.from(m[2].matchAll(/href="#([^"]+)"/g),a=>a[1])),
+  [['china','regional','world'],['events','teams','results','media']])
+ assert.match(groups[0][2],/RCAP/)
+ assert.match(menu,/<a class="menu-photo" href="#media"><img[^>]*><span>(查看赛事影像|Photos and video)/)
+ assert.match(groups[1][2],/class="compact-link" href="#media"/)
  for(const slug of ['desk','review','registration','desk/hrt/file']){
   check(slug)
   assert.equal(run('pageKey(labels())'),'home')
