@@ -141,7 +141,11 @@ for(const lang of ['zh','en']){
   assert.doesNotMatch(dom['#division-note'].textContent,/2026/)
  }
  assert.deepEqual(listed('Starkit'),[])
- assert.deepEqual(listed('German Open'),['zjudancer'])
+ assert.deepEqual(listed('German Open'),['thu-hephaestus','zjudancer'])
+ assert.deepEqual(choices(),['Small','AdultSize'])
+ assert.deepEqual(listed('German Open 2026'),['zjudancer'])
+ assert.deepEqual(listed('2025 德国公开赛 AdultSize'),['thu-hephaestus'])
+ assert.deepEqual(listed('German Open 2025 L'),[])
  assert.deepEqual(listed('German Open M'),[])
  assert.deepEqual(listed('Italian Open L'),['cau-mountain-sea'])
  assert.deepEqual(listed('China Agricultural University Italian Open'),['cau-mountain-sea'])
@@ -155,6 +159,7 @@ for(const lang of ['zh','en']){
   m=>[m[1],m[2].replace(/<[^>]*>/g,'')]))
  const allBadges=badges(listing)
  assert.equal(Object.keys(allBadges).length,27)
+ assert.equal(allBadges['thu-hephaestus'],'L')
  assert.deepEqual(listed('','china-2025'),teams25)
  assert.deepEqual(badges(dom['#listing'].innerHTML),Object.fromEntries(teams25.map(id=>[id,'KidSize'])))
  assert.deepEqual(choices(),['KidSize'])
@@ -300,6 +305,16 @@ for(const lang of ['zh','en']){
  for(const ev of run('eventList()')){
   openList('results',ev)
   assert.equal(rowsShown(),run('seed.filter(r=>r.event==='+JSON.stringify(ev)+').length'))
+  if(ev==='germany-2025'){
+   assert.equal(rowsShown(),1)
+   assert.equal(matchRows(),1)
+   const content=dom['#listing'].innerHTML
+   assert.match(content,/<h3>AdultSize<\/h3>.*href="#team\/thu-hephaestus">Hephaestus<\/a>.*<strong>(冠军|1st)<\/strong>/)
+   assert.match(content,/(决赛|Final)<\/span><span>Hephaestus<\/span><b>9:0<\/b><span>Sweaty<\/span><time datetime="2025-03-16">/)
+   assert.match(content,/仅收录决赛比分|Only the final is listed/)
+   assert.match(content,/robocup\.de\/news\/.*tsinghua\.edu\.cn\/info\/1182\/119130\.htm/)
+   assert.doesNotMatch(content,/胜| W · |循环赛|round robin/)
+  }
   if(ev==='germany'||ev==='italy'){
    assert.equal(rowsShown(),1)
    assert.equal(matchRows(),ev==='germany'?6:5)
@@ -421,7 +436,13 @@ for(const lang of ['zh','en']){
  assert.match(dom['#main'].innerHTML,/CAU Mountain&amp;Sea<\/td><td><b>2:5<\/b><\/td><td>Tsinghua Hephaestus/)
  check('team/sdu-robocat')
  assert.match(dom['#main'].innerHTML,/7:7 · (加时|ET) 2:3.*SDU RoboCat<\/td><td><b>9:10<\/b><\/td><td>THMOS/)
+ check('team/thu-hephaestus')
+ assert.match(dom['#main'].innerHTML,/#results\/world-2025.*#results\/germany-2025.*#results\/world-2024/)
+ assert.match(dom['#main'].innerHTML,/Hephaestus<\/td><td><b>9:0<\/b><\/td><td>Sweaty/)
+ assert.match(dom['#main'].innerHTML,/仅收录决赛比分|Only the final is listed/)
  check('events')
+ const germanOpen=lang==='zh'?'2025 德国公开赛':'RoboCup German Open 2025'
+ assert.ok(dom['#main'].innerHTML.includes('href="https://www.robocup.org/events/63" target="_blank" rel="noopener noreferrer">'+germanOpen+'</a>'))
  for(const [ev,path] of [['germany','2026-robocup-german-open'],['italy','robocup-italian-open-2026']]){
   const url='https://hsl.robocup.org/'+path+'/'
   const name=run("eventShort('"+ev+"')")
@@ -430,6 +451,7 @@ for(const lang of ['zh','en']){
  for(const year of [2023,2024,2025])assert.match(dom['#main'].innerHTML,new RegExp('href="#china/'+year+'"'))
  for(const page of ['world','events']){
   check(page)
+  if(page==='world')assert.doesNotMatch(dom['#main'].innerHTML,/germany-2025/)
   for(const year of [2023,2024,2025])assert.ok(dom['#main'].innerHTML.includes('href="#results/world-'+year+'"'))
  }
  for(const id of ['jlu-aim','bigherox']){

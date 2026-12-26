@@ -1629,6 +1629,15 @@ const roster = {
       "record": [3, 1, 1]
     },
     {
+      "id": "germany-2025-thu-hephaestus-adultsize",
+      "event": "germany-2025",
+      "team": "thu-hephaestus",
+      "entry": "Hephaestus",
+      "division": "AdultSize",
+      "result": "1",
+      "evidence": "https://oldmajor.robocup.de/results/"
+    },
+    {
       "id": "china-2023-starkit",
       "event": "china-2023",
       "division": "KidSize",
@@ -1839,6 +1848,7 @@ const roster = {
   ],
   "sources": {
     "germany": "https://hsl.robocup.org/2026-robocup-german-open/",
+    "germany-2025": "https://www.robocup.org/events/63",
     "italy": "https://hsl.robocup.org/robocup-italian-open-2026/",
     "italySchedule": "https://docs.google.com/spreadsheets/d/13QM6R06m5AvFZDtoj1Y0Qox9Xd7D7B-SM7rGav2oUGo/edit?gid=0#gid=0",
     "chinaScores": {
@@ -1961,6 +1971,24 @@ const roster = {
         ["Semi-Final", "TEAM BRAZIL", "6:1", "CSN", "12/19 18:30"],
         ["Third", "BART LAB", "1:3", "CSN", "12/19 19:30"]
       ]
+    }
+  },
+  "openArchive": {
+    "germany-2025": {
+      "year": 2025,
+      "venue": ["纽伦堡", "Nuremberg"],
+      "country": ["德国", "Germany"],
+      "dates": ["3 月 12–16 日", "12–16 Mar"],
+      "note": ["目前仅收录决赛比分。", "Only the final is listed."],
+      "reports": [
+        ["德国组委会获奖名单", "RoboCup Germany results", "https://robocup.de/news/detail/robocup-german-open-2025-erfolgreicher-abschluss"],
+        ["清华大学决赛报道", "Tsinghua University match report", "https://www.tsinghua.edu.cn/info/1182/119130.htm"]
+      ],
+      "games": {
+        "AdultSize": [
+          ["Final", "Hephaestus", "9:0", "Sweaty", "03/16"]
+        ]
+      }
     }
   },
   "chinaArchive": {

@@ -480,7 +480,8 @@ const eventData=()=>[
  ['2026',t('3 月 10–14 日','10–14 Mar'),eventShort('germany'),t('德国科隆','Cologne, Germany'),'germany'],
  ...archiveIds.map(id=>{
    const {year,dates,venue,country=['中国','China']}=archives[id];
-   return [String(year),t(...dates),eventShort(id),t(country[0]+venue[0],venue[1]+', '+country[1]),worldArchive[id]?'results/'+id:'china/'+year]
+   const target=chinaArchive[id]?'china/'+year:worldArchive[id]?'results/'+id:id;
+   return [String(year),t(...dates),eventShort(id),t(country[0]+venue[0],venue[1]+', '+country[1]),target]
  })
 ];
 function tabular(head,rows){return '<div class="scrolltable"><table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(val=>'<td>'+val+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}

@@ -1,7 +1,7 @@
 'use strict';
-const {clubs,rows:seed,sources,chinaArchive,worldArchive,games2026}=roster;
-const archives={...chinaArchive,...worldArchive};
-// Both calendars use a leading month number in the Chinese date.
+const {clubs,rows:seed,sources,chinaArchive,worldArchive,openArchive,games2026}=roster;
+const archives={...chinaArchive,...worldArchive,...openArchive};
+// Archived events use a leading month number in the Chinese date.
 const archiveIds=Object.keys(archives).sort((a,b)=>archives[b].year-archives[a].year||
  parseInt(archives[b].dates[0])-parseInt(archives[a].dates[0]));
 const stages={Small:0,Middle:1,Large:2};
@@ -24,8 +24,12 @@ for(const n of ['梧渊队','jlu-phoenix'])aliases.set(norm(n),'jlu-aim');
 for(const n of ['数字山海','sjtu-szsh-1','sjtu-shanhai'])aliases.set(norm(n),'sjtu-szsh');
 for(const n of ['农大青禾','农大云川','农大山海','cau-mountain-and-sea'])aliases.set(norm(n),'cau-mountain-sea');
 // Full labels retain the venue or tournament subtitle. The last two are the directory names.
-const chinaOpen=['中国赛','RoboCup China Open'],worldCup=['世界杯','RoboCup'];
-function hostedLabels(year,venue,[cnName,enName]){
+const seriesNames={
+ china:['中国赛','RoboCup China Open'],world:['世界杯','RoboCup'],
+ germany:['德国公开赛','RoboCup German Open'],italy:['意大利公开赛','RoboCup Italian Open']
+};
+function hostedLabels(year,venue,series){
+ const [cnName,enName]=seriesNames[series];
  const cn=year+' '+cnName,english=enName+' '+year;
  return [cn+' · '+venue[0],english+' · '+venue[1],cn,english]
 }
@@ -34,12 +38,12 @@ function rcapLabels(year,city,name,cnSuffix='',enSuffix=''){
  return [cn+cnSuffix,english+enSuffix+' '+year,cn,english+' '+year]
 }
 const events2026={
- germany:hostedLabels(2026,['科隆','Cologne'],['德国公开赛','RoboCup German Open']),
- china:hostedLabels(2026,['北京','Beijing'],chinaOpen),
+ germany:hostedLabels(2026,['科隆','Cologne'],'germany'),
+ china:hostedLabels(2026,['北京','Beijing'],'china'),
  tianjin:rcapLabels(2026,'天津','Tianjin'),
- incheon:hostedLabels(2026,['仁川','Incheon'],worldCup),
+ incheon:hostedLabels(2026,['仁川','Incheon'],'world'),
  beijing:rcapLabels(2026,'北京','Beijing','大师赛',' Masters'),
- italy:hostedLabels(2026,['罗马','Rome'],['意大利公开赛','RoboCup Italian Open']),
+ italy:hostedLabels(2026,['罗马','Rome'],'italy'),
  macao:rcapLabels(2026,'澳门','Macao'),
  changsha:rcapLabels(2026,'长沙','Changsha')
 };
@@ -48,7 +52,7 @@ const competitions={
  ...events2026,
  ...Object.fromEntries(archiveIds.map(key=>{
   const {year,venue}=archives[key];
-  return [key,hostedLabels(year,venue,Object.hasOwn(worldArchive,key)?worldCup:chinaOpen)]
+  return [key,hostedLabels(year,venue,key.split('-')[0])]
  }))
 };
 const chinaEvent=()=>{
@@ -263,7 +267,7 @@ function byRank(a,b){return placing(a)-placing(b)}
 const fixtureGroup=r=>r.configuration||r.division;
 function archiveGames(ev,group,rows){
  const entries=new Set(rows.filter(r=>fixtureGroup(r)===group).map(r=>r.entry));
- const games=games2026[ev]?.[group]||worldArchive[ev]?.games[group]||chinaArchive[ev]?.games||[];
+ const games=games2026[ev]?.[group]||chinaArchive[ev]?.games||archives[ev]?.games[group]||[];
  return games.filter(([,a,,b])=>entries.has(a)||entries.has(b))
 }
 const matchCount=n=>t(n+' 场',n+(n===1?' match':' matches'));
@@ -288,7 +292,8 @@ function matchDetails(ev,rows){
     (time?'<time datetime="'+year+'-'+esc(time.replace('/','-').replace(' ','T'))+'">'+esc(time)+'</time>':'')+'</li>'
   }).join('')+'</ul>'
  }).join('');
- let note=t('仅列中国队参加的正赛，时间为举办地当地时间。','Matches involving Chinese teams only. All times are local to the venue.');
+ let note=archives[ev]?.note?esc(t(...archives[ev].note)):
+   t('仅列中国队参加的正赛，时间为举办地当地时间。','Matches involving Chinese teams only. All times are local to the venue.');
  if(ev==='china')note=t('比分含加时进球，时间为北京时间。','Scores include extra time. All times are Beijing time.');
  if(chinaArchive[ev])note=rows.some(r=>r.inferred)?
    t('第三、第四名根据两校赛报中的淘汰赛结果推定。','Third and fourth places are inferred from the knockout results in the university reports.'):
@@ -367,12 +372,14 @@ function roundName(v){
 function scores(r){
  const games=r.games||archiveGames(r.event,fixtureGroup(r),[r]);
  if(!games?.length)return '';
+ const note=archives[r.event]?.note;
  const list=games.map(game=>{
     const [,a,score,b]=game,reversed=b===r.entry;
     return [stageLabel(game,reversed),esc(r.entry),'<b>'+esc(oriented(score,reversed))+'</b>',esc(reversed?a:b)]
  });
  return '<details class="fixtures"><summary>'+esc(eventName(r.event))+' · '+esc(entryLevel(r))+' · '+esc(r.entry)+' <span>'+matchCount(games.length)+'</span></summary>'+
- tabular(t(['阶段','本队','比分','对手'],['Stage','Team','Score','Opponent']),list)+p(sourceFor(r.event,r.division))+'</details>'
+ tabular(t(['阶段','本队','比分','对手'],['Stage','Team','Score','Opponent']),list)+
+ (note?p(esc(t(...note))):'')+p(sourceFor(r.event,r.division))+'</details>'
 }
 function entrySource(r){
  const url=r.evidence||(r.event==='china'?sources.chinaScores[r.division]:r.event==='changsha'?sources.changshaScores:sources[r.event]);
