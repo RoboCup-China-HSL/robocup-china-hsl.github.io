@@ -472,11 +472,12 @@ const eventData=()=>[
  ['2027',t('6 月 15–21 日','15–21 June'),t('2027 世界杯','RoboCup 2027'),t('德国纽伦堡','Nuremberg, Germany'),'world'],
  ['2026',t('12 月 17–20 日','17–20 Dec'),eventShort('changsha'),t('中国长沙','Changsha, China'),'changsha'],
  ['2026',t('11 月 27–29 日','27–29 Nov'),eventShort('macao'),t('中国澳门','Macao, China'),'macao'],
+ ['2026',t('10 月 23–25 日','23–25 Oct'),eventShort('italy'),t('意大利罗马','Rome, Italy'),'italy'],
  ['2026',t('8 月 22–26 日','22–26 Aug'),eventShort('beijing'),t('中国北京','Beijing, China'),'beijing'],
  ['2026',t('6 月 30 日至 7 月 6 日','30 June – 6 July'),eventShort('incheon'),t('韩国仁川','Incheon, Korea'),'results'],
  ['2026',t('5 月 28–31 日','28–31 May'),eventShort('tianjin'),t('中国天津','Tianjin, China'),'calendar'],
  ['2026',t('5 月','May'),eventShort('china'),t('中国北京','Beijing, China'),'china'],
- ['2026',t('3 月 10–14 日','10–14 Mar'),t('2026 德国公开赛','RoboCup German Open 2026'),t('德国科隆','Cologne, Germany'),'calendar'],
+ ['2026',t('3 月 10–14 日','10–14 Mar'),eventShort('germany'),t('德国科隆','Cologne, Germany'),'germany'],
  ...archiveIds.map(id=>{
    const {year,dates,venue,country=['中国','China']}=archives[id];
    return [String(year),t(...dates),eventShort(id),t(country[0]+venue[0],venue[1]+', '+country[1]),worldArchive[id]?'results/'+id:'china/'+year]
@@ -484,7 +485,7 @@ const eventData=()=>[
 ];
 function tabular(head,rows){return '<div class="scrolltable"><table><thead><tr>'+head.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(val=>'<td>'+val+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
 const h=s=>'<h2>'+s+'</h2>',p=s=>'<p>'+s+'</p>',row=(...items)=>'<div class="ctas">'+items.join('')+'</div>';
-function eventTable(arr){return tabular(t(['年份','日期','赛事','举办地'],['Year','Date','Competition','Venue']),arr.map(([year,date,name,city,k])=>[year,date,k==='world'||k==='china'||k.startsWith('china/')||k.startsWith('results/')?link(k,name):ext(src[k],name),city]))}
+function eventTable(arr){return tabular(t(['年份','日期','赛事','举办地'],['Year','Date','Competition','Venue']),arr.map(([year,date,name,city,k])=>[year,date,k==='world'||k==='china'||k.startsWith('china/')||k.startsWith('results/')?link(k,name):ext(src[k]||sources[k],name),city]))}
 function resources(){
 const list=[
  ['rules',t('HSL 竞赛规则','HSL rulebook'),t('竞赛规则、场地尺寸与机器人要求。','Game rules, pitch dimensions and robot specifications.')],

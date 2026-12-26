@@ -1609,6 +1609,26 @@ const roster = {
       "points": 4
     },
     {
+      "id": "germany-zjudancer-small",
+      "event": "germany",
+      "team": "zjudancer",
+      "entry": "ZJUDancer",
+      "division": "Small",
+      "result": "1",
+      "pool": ["循环赛第 1 · 10 分", "1st in round robin · 10 pts"],
+      "record": [5, 1, 0]
+    },
+    {
+      "id": "italy-cau-mountain-sea-large",
+      "event": "italy",
+      "team": "cau-mountain-sea",
+      "entry": "CAU Mountain&Sea",
+      "division": "Large",
+      "result": "1",
+      "pool": ["双循环赛第 2 · 7 分", "2nd in double round robin · 7 pts"],
+      "record": [3, 1, 1]
+    },
+    {
       "id": "china-2023-starkit",
       "event": "china-2023",
       "division": "KidSize",
@@ -1818,6 +1838,9 @@ const roster = {
     }
   ],
   "sources": {
+    "germany": "https://hsl.robocup.org/2026-robocup-german-open/",
+    "italy": "https://hsl.robocup.org/robocup-italian-open-2026/",
+    "italySchedule": "https://docs.google.com/spreadsheets/d/13QM6R06m5AvFZDtoj1Y0Qox9Xd7D7B-SM7rGav2oUGo/edit?gid=0#gid=0",
     "chinaScores": {
       "Small": "https://docs.qq.com/sheet/DU1NyZ0RuSWNDVWVG?tab=altmul",
       "Middle": "https://docs.qq.com/sheet/DU1NyZ0RuSWNDVWVG?tab=rvh8q2",
@@ -1833,6 +1856,16 @@ const roster = {
     "beijing": "https://bjm2026.robocupap.org/wp-content/2026/2A1.%20RCAP-BJM_Award_Major_Humanoid.pdf"
   },
   "games2026": {
+    "germany": {
+      "Small": [
+        ["Round robin", "WF Wolves", "0:1", "ZJUDancer", "03/11 11:00"],
+        ["Round robin", "R-ZWEI KICKERS", "0:2", "ZJUDancer", "03/11 14:50"],
+        ["Round robin", "ZJUDancer", "1:1", "Hamburg Bit-Bots", "03/12 09:40"],
+        ["Round robin", "Berlin United", "0:4", "ZJUDancer", "03/13 11:50"],
+        ["Semi-Final", "ZJUDancer", "1:0", "Berlin United", "03/14 09:10"],
+        ["Final", "ZJUDancer", "4:1", "Hamburg Bit-Bots", "03/14 14:40"]
+      ]
+    },
     "china": {
       "Small": [
         ["Quarter-Final", "ZJUDancer", "4:0", "BISTU", "05/02 10:00"],
@@ -1875,6 +1908,15 @@ const roster = {
         ["Fifth", "BUU-SSLLGD", "1:7", "CAU GreenCrop", "05/03 16:30"],
         ["Third", "HBEU CHIPS", "2:1", "SJTU SZSH", "05/04 09:00"],
         ["Final", "I-Kid", "2:8", "THU Hephaestus", "05/04 10:30"]
+      ]
+    },
+    "italy": {
+      "Large": [
+        ["Round robin 1", "CAU Mountain&Sea", "2:0", "FC Isar", "10/23 11:30"],
+        ["Round robin 1", "SPQR Team", "2:1", "CAU Mountain&Sea", "10/23 15:50"],
+        ["Round robin 2", "FC Isar", "1:3", "CAU Mountain&Sea", "10/24 14:40"],
+        ["Round robin 2", "CAU Mountain&Sea", "3:3", "SPQR Team", "10/24 17:00"],
+        ["Final", "SPQR Team", "1:2", "CAU Mountain&Sea", "10/25 17:00"]
       ]
     },
     "macao": {

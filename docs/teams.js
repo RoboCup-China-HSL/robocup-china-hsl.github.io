@@ -24,9 +24,9 @@ for(const n of ['梧渊队','jlu-phoenix'])aliases.set(norm(n),'jlu-aim');
 for(const n of ['数字山海','sjtu-szsh-1','sjtu-shanhai'])aliases.set(norm(n),'sjtu-szsh');
 for(const n of ['农大青禾','农大云川','农大山海','cau-mountain-and-sea'])aliases.set(norm(n),'cau-mountain-sea');
 // Full labels retain the venue or tournament subtitle. The last two are the directory names.
-function hostedLabels(year,venue,world){
- const cn=year+(world?' 世界杯':' 中国赛');
- const english=(world?'RoboCup ':'RoboCup China Open ')+year;
+const chinaOpen=['中国赛','RoboCup China Open'],worldCup=['世界杯','RoboCup'];
+function hostedLabels(year,venue,[cnName,enName]){
+ const cn=year+' '+cnName,english=enName+' '+year;
  return [cn+' · '+venue[0],english+' · '+venue[1],cn,english]
 }
 function rcapLabels(year,city,name,cnSuffix='',enSuffix=''){
@@ -34,10 +34,12 @@ function rcapLabels(year,city,name,cnSuffix='',enSuffix=''){
  return [cn+cnSuffix,english+enSuffix+' '+year,cn,english+' '+year]
 }
 const events2026={
- china:hostedLabels(2026,['北京','Beijing'],false),
+ germany:hostedLabels(2026,['科隆','Cologne'],['德国公开赛','RoboCup German Open']),
+ china:hostedLabels(2026,['北京','Beijing'],chinaOpen),
  tianjin:rcapLabels(2026,'天津','Tianjin'),
- incheon:hostedLabels(2026,['仁川','Incheon'],true),
+ incheon:hostedLabels(2026,['仁川','Incheon'],worldCup),
  beijing:rcapLabels(2026,'北京','Beijing','大师赛',' Masters'),
+ italy:hostedLabels(2026,['罗马','Rome'],['意大利公开赛','RoboCup Italian Open']),
  macao:rcapLabels(2026,'澳门','Macao'),
  changsha:rcapLabels(2026,'长沙','Changsha')
 };
@@ -46,7 +48,7 @@ const competitions={
  ...events2026,
  ...Object.fromEntries(archiveIds.map(key=>{
   const {year,venue}=archives[key];
-  return [key,hostedLabels(year,venue,Object.hasOwn(worldArchive,key))]
+  return [key,hostedLabels(year,venue,Object.hasOwn(worldArchive,key)?worldCup:chinaOpen)]
  }))
 };
 const chinaEvent=()=>{
@@ -176,9 +178,9 @@ function matchingTeams(query,event){
  const sizes=words.filter(w=>sizeTerms.has(w)).map(w=>sizeTerms.get(w));
  const terms=words.filter(w=>!sizeTerms.has(w));
  // Resolve event words before looking up teams so an empty result keeps the event's menu.
- // A city next to RCAP names the venue even if it also occurs in a school name.
- const eventWords=terms.filter(w=>Object.values(eventSearch).some(text=>text.includes(w))&&
-   (terms.includes('rcap')||!teamIds.some(id=>teamSearch.get(id).includes(w))));
+ // A location in an event name (e.g. China Open) can also occur in a school name.
+ const eventWords=terms.filter((w,i)=>Object.values(eventSearch).some(text=>text.includes(w))&&
+   (terms.includes('rcap')||terms[i+1]==='open'||!teamIds.some(id=>teamSearch.get(id).includes(w))));
  const events=new Set(event?[event]:eventWords.length?eventList().filter(ev=>eventWords.every(w=>eventSearch[ev].includes(w))):[]);
  const teams=[];
  for(const id of teamIds){
@@ -244,8 +246,11 @@ function sourceFor(event,division){
  if(Object.hasOwn(archives,event)){
   return archives[event].reports.map(([cn,en,url])=>ext(esc(url),esc(t(cn,en)))).join(' · ')
  }
+ if(['incheon','germany','italy'].includes(event)){
+  const results=ext(sources[event],t('HSL 官方排名及比分','HSL standings and scores'));
+  return event==='italy'?results+' · '+ext(sources.italySchedule,t('官方赛程','Official schedule')):results
+ }
  const refs={
-  incheon:ext(sources.incheon,t('HSL 官方排名及比分','HSL standings and scores')),
   tianjin:ext(sources.tianjin,t('天津邀请赛获奖名单（PDF）','Tianjin award list (PDF)')),
   beijing:ext(sources.beijing,t('北京大师赛获奖名单（PDF）','Beijing Masters awards (PDF)'))+' · '+ext(src.beijing,t('国际队比赛记录','International tournament results')),
   macao:ext(sources.mo,t('澳门赛完整比分','Macao scores'))+' · '+ext(sources.pcms,t('培正中学获奖记录','Pui Ching awards')),
@@ -370,7 +375,7 @@ function scores(r){
  tabular(t(['阶段','本队','比分','对手'],['Stage','Team','Score','Opponent']),list)+p(sourceFor(r.event,r.division))+'</details>'
 }
 function entrySource(r){
- const url=r.evidence||(r.event==='china'?sources.chinaScores[r.division]:r.event==='changsha'?sources.changshaScores:null);
+ const url=r.evidence||(r.event==='china'?sources.chinaScores[r.division]:r.event==='changsha'?sources.changshaScores:sources[r.event]);
  return url?ext(esc(url),t('来源','Source')):link('china',t('中国赛名单','China Open'))
 }
 function profileRows(id){
