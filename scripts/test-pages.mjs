@@ -23,9 +23,9 @@ const withHistory=runInNewContext(read('roster.js')+`
  )
 `+read('teams.js')+`
  const en=true,t=(cn,en)=>en,divisions=()=>Object.keys(stages),link=(id,name)=>name
- const badges=id=>teamSummary(id,'','')[2]
+ const badges=id=>teamSummary(matchingTeams(id,'').teams[0])[2]
  ;[teamIds.length,teamIds.includes('past'),badges('water'),badges('seu-unirobot'),
-   matchingTeams('water','','Small').length,matchingTeams('seu-unirobot','','Large').length]
+   matchingTeams('water S','').teams.length,matchingTeams('seu-unirobot L','').teams.length]
 `)
 assert.equal(withHistory[0],27)
 assert.equal(withHistory[1],false)
@@ -80,7 +80,7 @@ for(const lang of ['zh','en']){
   assert.equal(context.location.hash,'#team/'+canon)
  }
  function openList(mode,ev=''){
-  Object.assign(dom,{'.directory':{dataset:{scope:mode}},'#query':{value:''},'#division':{value:''},'#total':{},'#listing':{},'#region':{value:ev},'#clear':{}})
+  Object.assign(dom,{'.directory':{dataset:{scope:mode}},'#query':{value:''},'#division':{value:''},'#division-note':{},'#total':{},'#listing':{},'#region':{value:ev},'#clear':{}})
   check(ev?'results/'+ev:mode)
  }
  function listed(query='',event='',division=''){
@@ -99,13 +99,24 @@ for(const lang of ['zh','en']){
  assert.doesNotMatch(listing,/roster-block|线上赛排名|比赛名次|Online rank|Place/)
  assert.deepEqual(new Set(allTeams),new Set(run('Object.keys(clubs)')))
  assert.doesNotMatch(listing,/Starkit|KidSize|AdultSize/)
- const dancerEvents=run("teamSummary('zjudancer','','')[3]").replace(/<[^>]*>/g,'')
+ const dancerEvents=run("teamSummary(matchingTeams('zjudancer','').teams[0])[3]").replace(/<[^>]*>/g,'')
  assert.equal(dancerEvents,lang==='zh'?
   '2026 中国赛 · 2026 世界杯 · 2026 RCAP 澳门 · 2025 世界杯 · 2025 中国赛 · 2024 世界杯 · 2023 中国赛':
   'RoboCup China Open 2026 · RoboCup 2026 · RCAP Macao 2026 · RoboCup 2025 · RoboCup China Open 2025 · RoboCup 2024 · RoboCup China Open 2023')
+ const choices=()=>Array.from(dom['#division'].innerHTML.matchAll(/<option value="([^"]+)"/g),m=>m[1])
+ const current=['Small','Middle','Large']
+ const overviewNote=dom['#division-note'].textContent
+ assert.match(overviewNote,/2026/)
+ assert.deepEqual(choices(),current)
  for(const ev of run('eventList()')){
   const short=run(`eventShort('${ev}')`)
-  assert.deepEqual(listed(short),listed('',ev),short)
+  listed(short)
+  const byKeyword=dom['#listing'].innerHTML
+  const options=choices()
+  listed('',ev)
+  assert.equal(dom['#listing'].innerHTML,byKeyword,short)
+  assert.deepEqual(choices(),options,short)
+  assert.doesNotMatch(dom['#division-note'].textContent,/2026/)
  }
  assert.deepEqual(listed('Starkit'),[])
  assert.deepEqual(listed('2023 晋江 S'),[])
@@ -114,23 +125,52 @@ for(const lang of ['zh','en']){
  const teams25=['i-kid','seu-unirobot','thmos','zjudancer']
  assert.deepEqual(listed('2025 KidSize'),teams25)
  const badges=html=>Object.fromEntries(Array.from(html.matchAll(/<tr><td><a [^>]*href="#team\/([^"]+)"[\s\S]*?<div class="team-sizes">(.*?)<\/div>/g),
-  m=>[m[1],Array.from(m[2].matchAll(/>([SML])<\/abbr>/g),b=>b[1]).join('')]))
+  m=>[m[1],m[2].replace(/<[^>]*>/g,'')]))
  const allBadges=badges(listing)
  assert.equal(Object.keys(allBadges).length,27)
  assert.deepEqual(listed('','china-2025'),teams25)
- assert.deepEqual(badges(dom['#listing'].innerHTML),{'i-kid':'SML','seu-unirobot':'S',thmos:'SM',zjudancer:'SM'})
- assert.ok(dom['#division'].disabled)
+ assert.deepEqual(badges(dom['#listing'].innerHTML),Object.fromEntries(teams25.map(id=>[id,'KidSize'])))
+ assert.deepEqual(choices(),['KidSize'])
  assert.deepEqual(listed('2023 世界杯'),['thmos'])
  assert.deepEqual(listed('2024 World Cup KidSize'),['thmos','zjudancer'])
- assert.deepEqual(listed('2025 世界杯 AdultSize'),['cau-mountain-sea','thmos','thu-hephaestus'])
+ const adults=['cau-mountain-sea','thmos','thu-hephaestus']
+ assert.deepEqual(listed('2025 世界杯 AdultSize'),adults)
+ const adultListing=dom['#listing'].innerHTML
+ assert.deepEqual(badges(adultListing),Object.fromEntries(adults.map(id=>[id,'AdultSize'])))
+ assert.doesNotMatch(adultListing,/2026|KidSize|2024|2023/)
+ assert.deepEqual(listed('','world-2025','AdultSize'),adults)
+ assert.equal(dom['#listing'].innerHTML,adultListing)
+ assert.deepEqual(listed('','world-2025','KidSize'),['thmos','zjudancer'])
+ assert.doesNotMatch(dom['#listing'].innerHTML,/AdultSize/)
  assert.deepEqual(listed('','world-2025'),['cau-mountain-sea','thmos','thu-hephaestus','zjudancer'])
+ assert.deepEqual(badges(dom['#listing'].innerHTML),{'cau-mountain-sea':'AdultSize',thmos:'KidSizeAdultSize','thu-hephaestus':'AdultSize',zjudancer:'KidSize'})
  for(const ev of run('archiveIds')){
   const ids=listed('',ev)
-  assert.deepEqual(badges(dom['#listing'].innerHTML),Object.fromEntries(ids.map(id=>[id,allBadges[id]])))
-  for(const size of ['Small','Middle','Large'])assert.equal(run(`matchingTeams('', '${ev}', '${size}').length`),0)
+  const records=run(`seed.filter(r=>r.event==='${ev}'&&!r.guest)`)
+  const sizes=Array.from(new Set(records.map(r=>r.division)))
+  assert.deepEqual(choices(),sizes)
+  const expected=ids.map(id=>[id,sizes.filter(d=>records.some(r=>r.team===id&&r.division===d)).join('')])
+  assert.deepEqual(badges(dom['#listing'].innerHTML),Object.fromEntries(expected))
+  assert.doesNotMatch(dom['#listing'].innerHTML,/<abbr|2026/)
+  for(const size of current)assert.deepEqual(listed(size,ev),[])
  }
+ assert.deepEqual(listed('2025 中国赛 M'),[])
+ assert.deepEqual(choices(),['KidSize'])
+ assert.doesNotMatch(dom['#division-note'].textContent,/2026/)
+ assert.deepEqual(listed('2025 世界杯 unmatched'),[])
+ assert.deepEqual(choices(),['KidSize','AdultSize'])
+ assert.deepEqual(listed('ZJUDancer'),['zjudancer'])
+ assert.equal(badges(dom['#listing'].innerHTML).zjudancer,'SM')
+ assert.ok(dom['#listing'].innerHTML.includes('2023'))
+ assert.equal(dom['#division-note'].textContent,overviewNote)
+ listed('','world-2025','AdultSize')
+ dom['#region'].value='china-2023'
+ run('filterTeams()')
+ assert.equal(dom['#division'].value,'')
+ assert.deepEqual(badges(dom['#listing'].innerHTML),{'seu-unirobot':'KidSize',thmos:'KidSize',zjudancer:'KidSize'})
  dom['#clear'].onclick()
- assert.ok(!dom['#division'].disabled)
+ assert.deepEqual(choices(),current)
+ assert.equal(dom['#division-note'].textContent,overviewNote)
  assert.equal(dom['#listing'].innerHTML,listing)
  assert.equal(allTeams.length,new Set(allTeams).size)
  const names=allTeams.map(id=>run('clubs['+JSON.stringify(id)+'].en'))
@@ -140,33 +180,38 @@ for(const lang of ['zh','en']){
  for(const id of ['dut-future','pcms-hrg','seu-unirobot','geohbots','mountain','bigherox'])assert.ok(allTeams.includes(id))
  assert.ok(!allTeams.includes('csn'))
  assert.ok(!listed('','china').includes('pcms-hrg'))
- assert.deepEqual(listed('','macao','Middle'),['pcms-hrg','zjudancer'])
- assert.deepEqual(listed('','macao','Large'),[])
+ assert.deepEqual(listed('','macao'),['pcms-hrg','zjudancer'])
+ assert.deepEqual(choices(),['Middle'])
+ assert.deepEqual(listed('Large','macao'),[])
  assert.deepEqual(listed('仁川 S'),listed('','incheon','Small'))
  assert.deepEqual(listed('2026 RCAP 天津 中型组'),['cau-mountain-sea','thmos'])
  assert.deepEqual(listed('RCAP Beijing 2026'),['cau-mountain-sea','vector-x','thu-hephaestus'])
  assert.deepEqual(listed('北京大师赛 M'),['vector-x'])
  assert.deepEqual(listed('中型组'),listed('','','Middle'))
+ assert.ok(Object.values(badges(dom['#listing'].innerHTML)).every(d=>d==='M'))
+ assert.doesNotMatch(dom['#listing'].innerHTML,/2025|2024|2023/)
  const changsha=['bigherox','hrt','jlu-aim','water']
  const advanced=['bigherox','jlu-aim']
  assert.ok(run("seed.filter(r=>r.event==='changsha').every(r=>r.division==='Large' && Object.hasOwn(configurations,r.configuration))"))
- assert.deepEqual(listed('','changsha','Large'),changsha)
+ assert.deepEqual(listed('','changsha'),changsha)
+ assert.deepEqual(choices(),['Foundation','Advanced'])
  assert.equal((dom['#listing'].innerHTML.match(/>L<\/abbr>/g)||[]).length,4)
  assert.match(dom['#listing'].innerHTML,/Foundation \/ Advanced/)
- assert.deepEqual(listed('','changsha','Middle'),[])
+ assert.deepEqual(listed('Middle','changsha'),[])
  assert.deepEqual(listed('','changsha','Foundation'),changsha)
  assert.deepEqual(listed('','changsha','Advanced'),advanced)
+ assert.doesNotMatch(dom['#listing'].innerHTML,/Foundation/)
  assert.deepEqual(listed('长沙 L Foundation'),changsha)
- assert.deepEqual(listed('Advanced','changsha','Large'),advanced)
+ assert.deepEqual(listed('Advanced L','changsha'),advanced)
  assert.deepEqual(listed('3v3'),changsha)
  assert.deepEqual(listed('5v5'),advanced)
  assert.deepEqual(listed('5对5'),advanced)
  assert.deepEqual(listed('Advanced','changsha','Foundation'),[])
  assert.deepEqual(listed('CSN'),['bigherox','jlu-aim'])
- assert.deepEqual(listed('浙江大学','macao','Middle'),['zjudancer'])
+ assert.deepEqual(listed('浙江大学 M','macao'),['zjudancer'])
  assert.deepEqual(listed('ZJUDancer','incheon','Middle'),[])
- assert.deepEqual(listed('Water','changsha','Large'),['water'])
- assert.deepEqual(listed('澳门','macao','Middle'),['pcms-hrg','zjudancer'])
+ assert.deepEqual(listed('Water L','changsha'),['water'])
+ assert.deepEqual(listed('澳门 M','macao'),['pcms-hrg','zjudancer'])
  assert.deepEqual(listed('WHU United','incheon','Large'),['whuai-invic'])
  assert.deepEqual(listed('Invic'),['whuai-invic'])
  assert.deepEqual(Array.from(dom['#listing'].innerHTML.matchAll(/<abbr [^>]*>([SML])<\/abbr>/g),m=>m[1]),['S','M','L'])

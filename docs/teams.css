@@ -13,7 +13,7 @@
 .china-years{display:flex;border-bottom:1px solid #ccc;gap:clamp(4px,2vw,24px)}
 .china-years a{padding:10px clamp(6px,1.6vw,20px);border-bottom:3px solid transparent;color:#494949;font-size:1.125rem;font-weight:600}
 .china-years :is(a:hover,[aria-current]){color:var(--primary);border-color:currentColor;text-decoration:none}
-.teamfilter label:has(#division:disabled,#division>option:nth-child(2):last-child){display:none}
+.teamfilter label:has(#division>option:nth-child(2):last-child){display:none}
 .directory #listing>h3{font-size:1.5rem;font-weight:600}
 .archive-games{margin:10px 0 24px;border-top:2px solid var(--primary)}
 .archive-games li{display:grid;grid-template-columns:21% 1fr 74px 1fr 21%;align-items:center;gap:6px;border-bottom:1px solid #ddd;padding:12px 10px;font-size:1.125rem}
@@ -55,10 +55,14 @@
 .directory[data-scope=teams] :is(td,th):first-child{width:24%}
 .directory[data-scope=teams] :is(td,th):nth-child(2){width:29%}
 .directory[data-scope=teams] :is(td,th):nth-child(3){width:148px}
+@media(min-width:1080px){
+.directory[data-scope=teams] table:has(.team-sizes span) :is(td,th):nth-child(3){width:194px}
+}
 .directory[data-scope=teams] td:first-child a{font-weight:600}
 .directory[data-scope=teams] td:first-child small{font-size:1rem}
-.team-sizes{display:flex;align-items:center;gap:6px}
-.team-sizes abbr{display:inline-grid;place-items:center;font:600 1rem/1 var(--mono);color:var(--wine);background:#f8e7e5;border-radius:4px;width:31px;height:30px;text-decoration:none}
+.team-sizes{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.team-sizes>*{display:inline-grid;place-items:center;font:600 1rem/1 var(--mono);color:var(--wine);background:#f8e7e5;border-radius:4px;min-width:31px;height:30px;text-decoration:none}
+.team-sizes span{padding-inline:8px;font-family:var(--sans)}
 .team-events{color:#9a746f;font-size:1.0625rem;line-height:1.65}
 .team-events span{display:inline-block;color:#444;vertical-align:top}
 @media(max-width:920px){
@@ -81,8 +85,8 @@
 .directory[data-scope=teams] td:nth-child(2),.directory[data-scope=teams] td:last-child{grid-column:1/-1}
 .directory[data-scope=teams] td:empty{display:none}
 .team-events{font-size:.9375rem}
-.team-sizes{gap:4px}
-.team-sizes abbr{font-size:.938rem;width:25px;height:25px}
+.team-sizes{gap:4px;justify-content:flex-end}
+.team-sizes>*{font-size:.938rem;min-width:25px;height:25px}
 }
 @media(max-width:760px){
 .china-years{justify-content:space-around}
@@ -131,4 +135,5 @@ html:lang(en) .directory .roster-block td:nth-child(4):before{content:"Group "}
 }
 @media(max-width:480px){
 .directory[data-scope=teams] .teamfilter label:not(.find){flex-basis:100%}
+.team-sizes:has(abbr+span){max-width:100px}
 }
