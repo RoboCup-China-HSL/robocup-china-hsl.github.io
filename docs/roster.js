@@ -1837,7 +1837,7 @@ const roster = {
       "id": "china-2023-starkit",
       "event": "china-2023",
       "division": "KidSize",
-      "entry": "STARKIT",
+      "entry": "Starkit",
       "guest": [
         "俄罗斯",
         "Russia"
@@ -2066,7 +2066,7 @@ const roster = {
       "games": [
         [
           "Group stage",
-          "STARKIT",
+          "Starkit",
           "4:0",
           "TH-MOS"
         ],
@@ -2084,7 +2084,7 @@ const roster = {
         ],
         [
           "Final",
-          "STARKIT",
+          "Starkit",
           "8:0",
           "TH-MOS"
         ]

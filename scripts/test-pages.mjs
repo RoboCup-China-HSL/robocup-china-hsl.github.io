@@ -29,7 +29,7 @@ for(const lang of ['zh','en']){
  assert.equal(run('new Set(seed.map(r=>r.id)).size'),run('seed.length'))
  assert.equal(run('new Set(Object.values(clubs).map(c=>c.en.toLowerCase())).size'),run('Object.keys(clubs).length'))
  assert.ok(run('seed.every(r=>Object.hasOwn(competitions,r.event)&&participants(r).every(id=>Object.hasOwn(clubs,id)))'))
- assert.equal(run('seed.filter(r=>r.guest).map(r=>r.entry).join()'),'STARKIT')
+ assert.equal(run('seed.filter(r=>r.guest).map(r=>r.entry).join()'),'Starkit')
  assert.equal(run('Object.keys(clubs).length'),27)
  assert.equal(run("sizeOf('KidSize')"),'Small')
  assert.equal(run("sizeOf('AdultSize')"),'Large')
@@ -63,8 +63,8 @@ for(const lang of ['zh','en']){
  assert.equal((listing.match(/<table>/g)||[]).length,1)
  assert.doesNotMatch(listing,/roster-block|线上赛排名|比赛名次|Online rank|Place/)
  assert.deepEqual(new Set(allTeams),new Set(run('Object.keys(clubs)')))
- assert.doesNotMatch(listing,/STARKIT|KidSize|AdultSize/)
- assert.deepEqual(listed('STARKIT'),[])
+ assert.doesNotMatch(listing,/Starkit|KidSize|AdultSize/)
+ assert.deepEqual(listed('Starkit'),[])
  assert.deepEqual(listed('2023 晋江 S'),['seu-unirobot','thmos','zjudancer'])
  assert.deepEqual(listed('2024中国赛'),['seu-unirobot','thmos'])
  const teams25=['i-kid','seu-unirobot','thmos','zjudancer']
@@ -127,7 +127,7 @@ for(const lang of ['zh','en']){
  assert.equal(rowsShown(),24)
  assert.ok(!dom['#listing'].innerHTML.includes('pcms-hrg'))
  for(const [year,entries,places] of [
-  [2023,['STARKIT','TH-MOS','SEU-Unirobot','ZJUDancer'],['1','2','4',null]],
+  [2023,['Starkit','TH-MOS','SEU-Unirobot','ZJUDancer'],['1','2','4',null]],
   [2024,['TH-MOS','SEU-Unirobot'],['1','2']],
   [2025,['TH-MOS','ZJUDancer','SEU-Unirobot','I-Kid'],['1','2','3','4']]
  ]){
@@ -155,7 +155,7 @@ for(const lang of ['zh','en']){
    if(ev==='china-2023'){
     listed('Russia',ev,'KidSize')
     assert.equal(rowsShown(),1)
-    assert.match(dom['#listing'].innerHTML,/STARKIT/)
+    assert.match(dom['#listing'].innerHTML,/Starkit/)
    }
   }
   if(ev==='incheon'){
