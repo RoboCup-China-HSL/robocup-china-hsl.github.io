@@ -1,0 +1,13 @@
+**
+!site/
+!site/lib/
+!site/lib/**
+!site/public/
+!site/public/**
+!site/drizzle/
+!site/drizzle/**
+!snapshot/
+!snapshot/**
+!standalone/
+!standalone/**
+

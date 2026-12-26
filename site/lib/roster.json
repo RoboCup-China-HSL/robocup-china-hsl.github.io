@@ -1,0 +1,1441 @@
+{
+  "clubs": {
+    "zjudancer": {
+      "cn": "ZJUDancer",
+      "en": "ZJUDancer",
+      "school": "浙江大学",
+      "uni": "Zhejiang University"
+    },
+    "hrt": {
+      "cn": "HRT",
+      "en": "HRT",
+      "school": "华中科技大学",
+      "uni": "Huazhong University of Science and Technology"
+    },
+    "thmos": {
+      "cn": "THMOS",
+      "en": "THMOS",
+      "school": "清华大学",
+      "uni": "Tsinghua University"
+    },
+    "namish1": {
+      "cn": "自定义名称1",
+      "en": "Namish1",
+      "school": "天津理工大学",
+      "uni": "Tianjin University of Technology"
+    },
+    "wise-mentor": {
+      "cn": "智竞师者",
+      "en": "Wise Mentor",
+      "school": "北京联合大学",
+      "uni": "Beijing Union University"
+    },
+    "bistu": {
+      "cn": "扭动比斯兔",
+      "en": "BISTU",
+      "school": "北京信息科技大学",
+      "uni": "Beijing Information Science and Technology University"
+    },
+    "vector-x": {
+      "cn": "未知维度",
+      "en": "Vector X",
+      "school": "北京石油化工学院",
+      "uni": "Beijing Institute of Petrochemical Technology"
+    },
+    "bjpc-warriors": {
+      "cn": "机械勇士足球队",
+      "en": "BJPC Warriors",
+      "school": "北京警察学院",
+      "uni": "Beijing Police College"
+    },
+    "i-kid": {
+      "cn": "I-Kid",
+      "en": "I-Kid",
+      "school": "北京信息科技大学",
+      "uni": "Beijing Information Science and Technology University"
+    },
+    "whuai-invic": {
+      "cn": "WHUAI-Invic",
+      "en": "WHUAI-Invic",
+      "school": "武汉大学",
+      "uni": "Wuhan University"
+    },
+    "cau-mountain-sea": {
+      "cn": "农大山海队",
+      "en": "CAU Mountain&Sea",
+      "school": "中国农业大学",
+      "uni": "China Agricultural University"
+    },
+    "ignis": {
+      "cn": "北联大-赤宸",
+      "en": "Ignis",
+      "school": "北京联合大学",
+      "uni": "Beijing Union University"
+    },
+    "sdu-robocat": {
+      "cn": "稷下先锋队",
+      "en": "SDU RoboCat",
+      "school": "山东大学",
+      "uni": "Shandong University"
+    },
+    "hello-world": {
+      "cn": "机甲旋风",
+      "en": "hello world",
+      "school": "重庆大学",
+      "uni": "Chongqing University"
+    },
+    "eit": {
+      "cn": "EI踢",
+      "en": "EIT",
+      "school": "宁波东方理工大学",
+      "uni": "Eastern Institute of Technology, Ningbo"
+    },
+    "hbeu-chips": {
+      "cn": "芯智",
+      "en": "HBEU CHIPS",
+      "school": "湖北工程学院",
+      "uni": "Hubei Engineering University"
+    },
+    "thu-hephaestus": {
+      "cn": "清华火神队",
+      "en": "THU Hephaestus",
+      "school": "清华大学",
+      "uni": "Tsinghua University"
+    },
+    "water": {
+      "cn": "Water",
+      "en": "Water",
+      "school": "北京信息科技大学",
+      "uni": "Beijing Information Science and Technology University"
+    },
+    "buu-ssllgd": {
+      "cn": "Buu-川熠",
+      "en": "BUU-SSLLGD",
+      "school": "北京联合大学",
+      "uni": "Beijing Union University"
+    },
+    "sjtu-szsh": {
+      "cn": "数字山海队",
+      "en": "SJTU SZSH",
+      "school": "上海交通大学",
+      "uni": "Shanghai Jiao Tong University"
+    },
+    "pcms-hrg": {
+      "cn": "PCMS-HRG",
+      "en": "PCMS-HRG",
+      "school": "澳门培正中学",
+      "uni": "Pui Ching Middle School, Macao"
+    },
+    "jlu-aim": {
+      "cn": "JLU AIM",
+      "en": "JLU AIM",
+      "school": "吉林大学",
+      "uni": "Jilin University"
+    }
+  },
+  "rows": [
+    {
+      "id": "cn-A1",
+      "team": "zjudancer",
+      "event": "china",
+      "division": "Small",
+      "cn": "ZJUDancer",
+      "entry": "ZJUDancer",
+      "online": "1",
+      "code": "A1",
+      "result": "2"
+    },
+    {
+      "id": "cn-A2",
+      "team": "hrt",
+      "event": "china",
+      "division": "Small",
+      "cn": "HRT",
+      "entry": "HRT",
+      "online": "1",
+      "code": "A2",
+      "result": "1"
+    },
+    {
+      "id": "cn-A3",
+      "team": "thmos",
+      "event": "china",
+      "division": "Small",
+      "cn": "THMOS",
+      "entry": "THMOS",
+      "online": "3",
+      "code": "A3",
+      "result": "3"
+    },
+    {
+      "id": "cn-A4",
+      "team": "namish1",
+      "event": "china",
+      "division": "Small",
+      "cn": "自定义名称1",
+      "entry": "Namish1",
+      "online": "4",
+      "code": "A4",
+      "result": "4"
+    },
+    {
+      "id": "cn-A5",
+      "team": "wise-mentor",
+      "event": "china",
+      "division": "Small",
+      "cn": "智竞师者",
+      "entry": "Wise Mentor",
+      "online": "5",
+      "code": "A5",
+      "result": "8"
+    },
+    {
+      "id": "cn-A8",
+      "team": "bistu",
+      "event": "china",
+      "division": "Small",
+      "cn": "扭动比斯兔",
+      "entry": "BISTU",
+      "online": "6",
+      "code": "A8",
+      "result": "5"
+    },
+    {
+      "id": "cn-A7",
+      "team": "vector-x",
+      "event": "china",
+      "division": "Small",
+      "cn": "未知维度",
+      "entry": "Vector X",
+      "online": "6",
+      "code": "A7",
+      "result": "6"
+    },
+    {
+      "id": "cn-A6",
+      "team": "bjpc-warriors",
+      "event": "china",
+      "division": "Small",
+      "cn": "机械勇士足球队",
+      "entry": "BJPC Warriors",
+      "online": "6",
+      "code": "A6",
+      "result": "7"
+    },
+    {
+      "id": "cn-B2",
+      "team": "i-kid",
+      "event": "china",
+      "division": "Middle",
+      "cn": "I-Kid",
+      "entry": "I-Kid",
+      "online": "1",
+      "code": "B2",
+      "result": "3"
+    },
+    {
+      "id": "cn-B1",
+      "team": "whuai-invic",
+      "event": "china",
+      "division": "Middle",
+      "cn": "WHUAI-Invic",
+      "entry": "WHUAI-Invic",
+      "online": "1",
+      "code": "B1",
+      "result": "4"
+    },
+    {
+      "id": "cn-B3",
+      "team": "cau-mountain-sea",
+      "event": "china",
+      "division": "Middle",
+      "cn": "农大云川队",
+      "entry": "CAU Oceanus",
+      "online": "3",
+      "code": "B3",
+      "result": "1"
+    },
+    {
+      "id": "cn-B4",
+      "team": "ignis",
+      "event": "china",
+      "division": "Middle",
+      "cn": "北联大-赤宸",
+      "entry": "Ignis",
+      "online": "4",
+      "code": "B4",
+      "result": "2"
+    },
+    {
+      "id": "cn-B5",
+      "team": "thmos",
+      "event": "china",
+      "division": "Middle",
+      "cn": "THMOS",
+      "entry": "THMOS",
+      "online": "4",
+      "code": "B5",
+      "result": "7"
+    },
+    {
+      "id": "cn-B6",
+      "team": "sdu-robocat",
+      "event": "china",
+      "division": "Middle",
+      "cn": "稷下先锋队",
+      "entry": "SDU RoboCat",
+      "online": "6",
+      "code": "B6",
+      "result": "8"
+    },
+    {
+      "id": "cn-B7",
+      "team": "hello-world",
+      "event": "china",
+      "division": "Middle",
+      "cn": "机甲旋风",
+      "entry": "hello world",
+      "online": "7",
+      "code": "B7",
+      "result": "5"
+    },
+    {
+      "id": "cn-B8",
+      "team": "eit",
+      "event": "china",
+      "division": "Middle",
+      "cn": "EI踢",
+      "entry": "EIT",
+      "online": "8",
+      "code": "B8",
+      "result": "6"
+    },
+    {
+      "id": "cn-C1",
+      "team": "hbeu-chips",
+      "event": "china",
+      "division": "Large",
+      "cn": "芯智",
+      "entry": "HBEU CHIPS",
+      "online": "1",
+      "code": "C1",
+      "result": "3"
+    },
+    {
+      "id": "cn-C2",
+      "team": "thu-hephaestus",
+      "event": "china",
+      "division": "Large",
+      "cn": "清华火神队",
+      "entry": "THU Hephaestus",
+      "online": "2",
+      "code": "C2",
+      "result": "1"
+    },
+    {
+      "id": "cn-C3",
+      "team": "water",
+      "event": "china",
+      "division": "Large",
+      "cn": "Water",
+      "entry": "Water",
+      "online": "3",
+      "code": "C3",
+      "result": "7"
+    },
+    {
+      "id": "cn-C4",
+      "team": "i-kid",
+      "event": "china",
+      "division": "Large",
+      "cn": "I-Kid",
+      "entry": "I-Kid",
+      "online": "4",
+      "code": "C4",
+      "result": "2"
+    },
+    {
+      "id": "cn-C5",
+      "team": "buu-ssllgd",
+      "event": "china",
+      "division": "Large",
+      "cn": "Buu-川熠",
+      "entry": "BUU-SSLLGD",
+      "online": "4",
+      "code": "C5",
+      "result": "6"
+    },
+    {
+      "id": "cn-C6",
+      "team": "sjtu-szsh",
+      "event": "china",
+      "division": "Large",
+      "cn": "数字山海1队",
+      "entry": "SJTU SZSH",
+      "online": "6",
+      "code": "C6",
+      "result": "4"
+    },
+    {
+      "id": "cn-C7",
+      "team": "cau-mountain-sea",
+      "event": "china",
+      "division": "Large",
+      "cn": "农大青禾队",
+      "entry": "CAU GreenCrop",
+      "online": "7",
+      "code": "C7",
+      "result": "5"
+    },
+    {
+      "id": "cn-C8",
+      "team": "jlu-aim",
+      "event": "china",
+      "division": "Large",
+      "cn": "梧渊",
+      "entry": "JLU Phoenix",
+      "online": "7",
+      "code": "C8",
+      "result": "8"
+    },
+    {
+      "id": "tianjin-hrt-small-HRT",
+      "team": "hrt",
+      "event": "tianjin",
+      "entry": "HRT",
+      "division": "Small",
+      "result": "1",
+      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf"
+    },
+    {
+      "id": "tianjin-cau-mountain-sea-middle-CAUMountainSea",
+      "team": "cau-mountain-sea",
+      "event": "tianjin",
+      "entry": "CAU Mountain&Sea",
+      "division": "Middle",
+      "result": "3",
+      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf"
+    },
+    {
+      "id": "tianjin-cau-mountain-sea-large-CAUMountainSea",
+      "team": "cau-mountain-sea",
+      "event": "tianjin",
+      "entry": "CAU Mountain&Sea",
+      "division": "Large",
+      "result": "1",
+      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf"
+    },
+    {
+      "id": "incheon-whuai-invic-small-Invic",
+      "team": "whuai-invic",
+      "event": "incheon",
+      "entry": "Invic",
+      "division": "Small",
+      "result": "1",
+      "evidence": "https://hsl.robocup.org/robocup-2026/results/",
+      "games": [
+        [
+          "Round 1",
+          "Colmillos ITAM",
+          "0:9",
+          "Invic"
+        ],
+        [
+          "Round 2",
+          "Hamburg Bit-Bots",
+          "2:1",
+          "Invic"
+        ],
+        [
+          "Round 3",
+          "Invic",
+          "5:0",
+          "ICHIRO ITS"
+        ],
+        [
+          "Round 4",
+          "Invic",
+          "2:2",
+          "HUST-HRT"
+        ],
+        [
+          "Round 5",
+          "Invic",
+          "7:2",
+          "Mountain"
+        ],
+        [
+          "Quarter-Final",
+          "Invic",
+          "7:2",
+          "ZJUDancer"
+        ],
+        [
+          "Semi-Final",
+          "GeoHBots",
+          "0:6",
+          "Invic"
+        ],
+        [
+          "Final",
+          "Hamburg Bit-Bots",
+          "3:6",
+          "Invic"
+        ]
+      ]
+    },
+    {
+      "id": "incheon-cau-mountain-sea-small-CAUMountainSea",
+      "team": "cau-mountain-sea",
+      "event": "incheon",
+      "entry": "CAU Mountain&Sea",
+      "division": "Small",
+      "result": "4",
+      "evidence": "https://hsl.robocup.org/robocup-2026/results/",
+      "games": [
+        [
+          "Round 1",
+          "CAU Mountain&Sea",
+          "6:0",
+          "SABANA Herons"
+        ],
+        [
+          "Round 2",
+          "CAU Mountain&Sea",
+          "1:0",
+          "ICHIRO ITS"
+        ],
+        [
+          "Round 3",
+          "GeoHBots",
+          "1:7",
+          "CAU Mountain&Sea"
+        ],
+        [
+          "Round 4",
+          "CAU Mountain&Sea",
+          "2:0",
+          "I-Kid"
+        ],
+        [
+          "Round 5",
+          "CAU Mountain&Sea",
+          "5:2",
+          "Hamburg Bit-Bots"
+        ],
+        [
+          "Quarter-Final",
+          "CAU Mountain&Sea",
+          "4:0",
+          "I-Kid"
+        ],
+        [
+          "Semi-Final",
+          "CAU Mountain&Sea",
+          "0:3",
+          "Hamburg Bit-Bots"
+        ],
+        [
+          "Third",
+          "CAU Mountain&Sea",
+          "5:6",
+          "GeoHBots"
+        ]
+      ]
+    },
+    {
+      "id": "incheon-zjudancer-small-ZJUDancer",
+      "team": "zjudancer",
+      "event": "incheon",
+      "entry": "ZJUDancer",
+      "division": "Small",
+      "result": "5–8",
+      "evidence": "https://hsl.robocup.org/robocup-2026/results/",
+      "games": [
+        [
+          "Round 1",
+          "ZJUDancer",
+          "2:2",
+          "I-Kid"
+        ],
+        [
+          "Round 2",
+          "ZJUDancer",
+          "4:1",
+          "Barelang FC"
+        ],
+        [
+          "Round 3",
+          "ZJUDancer",
+          "2:0",
+          "Berlin United"
+        ],
+        [
+          "Round 4",
+          "ZJUDancer",
+          "2:3",
+          "Hamburg Bit-Bots"
+        ],
+        [
+          "Round 5",
+          "ZJUDancer",
+          "1:1",
+          "HUST-HRT"
+        ],
+        [
+          "Play-In",
+          "ZJUDancer",
+          "4:1",
+          "ICHIRO ITS"
+        ],
+        [
+          "Quarter-Final",
+          "Invic",
+          "7:2",
+          "ZJUDancer"
+        ]
+      ]
+    },
+    {
+      "id": "incheon-hrt-small-HRT",
+      "team": "hrt",
+      "event": "incheon",
+      "entry": "HUST-HRT",
+      "division": "Small",
+      "result": "5–8",
+      "evidence": "https://hsl.robocup.org/robocup-2026/results/",
+      "games": [
+        [
+          "Round 1",
+          "HUST-HRT",
+          "0:4",
+          "Hamburg Bit-Bots"
+        ],
+        [
+          "Round 2",
+          "HUST-HRT",
+          "2:0",
+          "Colmillos ITAM"
+        ],
+        [
+          "Round 3",
+          "THMOS",
+          "0:7",
+          "HUST-HRT"
+        ],
+        [
+          "Round 4",
+          "Invic",
+          "2:2",
+          "HUST-HRT"
+        ],
+        [
+          "Round 5",
+          "ZJUDancer",
+          "1:1",
+          "HUST-HRT"
+        ],
+        [
+          "Play-In",
+          "HUST-HRT",
+          "3:0",
+          "SABANA Herons"
+        ],
+        [
+          "Quarter-Final",
+          "GeoHBots",
+          "5:2",
+          "HUST-HRT"
+        ]
+      ]
+    },
+    {
+      "id": "incheon-i-kid-small-Kid",
+      "team": "i-kid",
+      "event": "incheon",
+      "entry": "I-Kid",
+      "division": "Small",
+      "result": "5–8",
+      "evidence": "https://hsl.robocup.org/robocup-2026/results/",
+      "games": [
+        [
+          "Round 1",
+          "ZJUDancer",
+          "2:2",
+          "I-Kid"
+        ],
+        [
+          "Round 2",
+          "I-Kid",
+          "3:0",
+          "RO:BIT"
+        ],
+        [
+          "Round 3",
+          "Hamburg Bit-Bots",
+          "0:3",
+          "I-Kid"
+        ],
+        [
+          "Round 4",
+          "CAU Mountain&Sea",
+          "2:0",
+          "I-Kid"
+        ],
+        [
+          "Round 5",
+          "GeoHBots",
+          "3:1",
+          "I-Kid"
+        ],
+        [
+          "Play-In",
+          "Barelang FC",
+          "0:6",
+          "I-Kid"
+        ],
+        [
+          "Quarter-Final",
+          "CAU Mountain&Sea",
+          "4:0",
+          "I-Kid"
+        ]
+      ]
+    },
+    {
+      "id": "incheon-thmos-small-THMOS",
+      "team": "thmos",
+      "event": "incheon",
+      "entry": "THMOS",
+      "division": "Small",
+      "result": "9–12",
+      "evidence": "https://hsl.robocup.org/robocup-2026/results/",
+      "games": [
+        [
+          "Round 1",
+          "THMOS",
+          "1:7",
+          "GeoHBots"
+        ],
+        [
+          "Round 2",
+          "THMOS",
+          "4:0",
+          "KHUBER"
+        ],
+        [
+          "Round 3",
+          "THMOS",
+          "0:7",
+          "HUST-HRT"
+        ],
+        [
+          "Round 4",
+          "THMOS",
+          "3:0",
+          "RO:BIT"
+        ],
+        [
+          "Round 5",
+          "THMOS",
+          "3:0",
+          "Berlin United"
+        ],
+        [
+          "Play-In",
+          "THMOS",
+          "1:2",
+          "Mountain"
+        ]
+      ]
+    },
+    {
+      "id": "incheon-thmos-middle-THMOS",
+      "team": "thmos",
+      "event": "incheon",
+      "entry": "THMOS",
+      "division": "Middle",
+      "result": "5–8",
+      "evidence": "https://hsl.robocup.org/robocup-2026/results/",
+      "games": [
+        [
+          "Round 1",
+          "Ruhrbot Devils",
+          "1:7",
+          "THMOS"
+        ],
+        [
+          "Round 2",
+          "THMOS",
+          "3:4",
+          "Invic"
+        ],
+        [
+          "Round 3",
+          "THMOS",
+          "6:0",
+          "RFC-Tsudanuma"
+        ],
+        [
+          "Round 4",
+          "THMOS",
+          "2:1",
+          "Inha-United"
+        ],
+        [
+          "Round 5",
+          "THMOS",
+          "5:4",
+          "RoboRoos"
+        ],
+        [
+          "Quarter-Final",
+          "THMOS",
+          "2:3",
+          "Rhoban"
+        ]
+      ]
+    },
+    {
+      "id": "incheon-whuai-invic-middle-Invic",
+      "team": "whuai-invic",
+      "event": "incheon",
+      "entry": "Invic",
+      "division": "Middle",
+      "result": "5–8",
+      "evidence": "https://hsl.robocup.org/robocup-2026/results/",
+      "games": [
+        [
+          "Round 1",
+          "Inha-United",
+          "0:0",
+          "Invic"
+        ],
+        [
+          "Round 2",
+          "THMOS",
+          "3:4",
+          "Invic"
+        ],
+        [
+          "Round 3",
+          "HTWK Robots",
+          "9:2",
+          "Invic"
+        ],
+        [
+          "Round 4",
+          "Invic",
+          "8:2",
+          "RedbackBots"
+        ],
+        [
+          "Round 5",
+          "Invic",
+          "2:1",
+          "CAU Mountain&Sea"
+        ],
+        [
+          "Quarter-Final",
+          "Invic",
+          "0:2",
+          "whIRLwind Amsterdam"
+        ]
+      ]
+    },
+    {
+      "id": "incheon-cau-mountain-sea-middle-CAUMountainSea",
+      "team": "cau-mountain-sea",
+      "event": "incheon",
+      "entry": "CAU Mountain&Sea",
+      "division": "Middle",
+      "result": "5–8",
+      "evidence": "https://hsl.robocup.org/robocup-2026/results/",
+      "games": [
+        [
+          "Round 1",
+          "Berlin United",
+          "0:8",
+          "CAU Mountain&Sea"
+        ],
+        [
+          "Round 2",
+          "CAU Mountain&Sea",
+          "0:9",
+          "B-Human"
+        ],
+        [
+          "Round 3",
+          "CAU Mountain&Sea",
+          "4:1",
+          "RoboEireann"
+        ],
+        [
+          "Round 4",
+          "Rhoban",
+          "10:0",
+          "CAU Mountain&Sea"
+        ],
+        [
+          "Round 5",
+          "Invic",
+          "2:1",
+          "CAU Mountain&Sea"
+        ],
+        [
+          "Play-In",
+          "Inha-United",
+          "2:5",
+          "CAU Mountain&Sea"
+        ],
+        [
+          "Quarter-Final",
+          "HTWK Robots",
+          "5:2",
+          "CAU Mountain&Sea"
+        ]
+      ]
+    },
+    {
+      "id": "incheon-thu-hephaestus-large-TsinghuaHephaestus",
+      "team": "thu-hephaestus",
+      "event": "incheon",
+      "entry": "Tsinghua Hephaestus",
+      "division": "Large",
+      "result": "1",
+      "evidence": "https://hsl.robocup.org/robocup-2026/results/",
+      "games": [
+        [
+          "Round 1",
+          "Water",
+          "1:4",
+          "Tsinghua Hephaestus"
+        ],
+        [
+          "Round 2",
+          "HTWK Robots",
+          "1:8",
+          "Tsinghua Hephaestus"
+        ],
+        [
+          "Round 3",
+          "CAU Mountain&Sea",
+          "2:6",
+          "Tsinghua Hephaestus"
+        ],
+        [
+          "Round 4",
+          "Tsinghua Hephaestus",
+          "9:1",
+          "PCMS-HRG"
+        ],
+        [
+          "Quarter-Final",
+          "Tsinghua Hephaestus",
+          "8:0",
+          "Bahia Robotics Team"
+        ],
+        [
+          "Semi-Final",
+          "Tsinghua Hephaestus",
+          "5:0",
+          "Water"
+        ],
+        [
+          "Final",
+          "Tsinghua Hephaestus",
+          "6:2",
+          "CAU Mountain&Sea"
+        ]
+      ]
+    },
+    {
+      "id": "incheon-cau-mountain-sea-large-CAUMountainSea",
+      "team": "cau-mountain-sea",
+      "event": "incheon",
+      "entry": "CAU Mountain&Sea",
+      "division": "Large",
+      "result": "2",
+      "evidence": "https://hsl.robocup.org/robocup-2026/results/",
+      "games": [
+        [
+          "Round 1",
+          "UT AustinVilla",
+          "0:1",
+          "CAU Mountain&Sea"
+        ],
+        [
+          "Round 2",
+          "CAU Mountain&Sea",
+          "6:1",
+          "KURA"
+        ],
+        [
+          "Round 3",
+          "CAU Mountain&Sea",
+          "2:6",
+          "Tsinghua Hephaestus"
+        ],
+        [
+          "Round 4",
+          "Robo-Erectus",
+          "1:8",
+          "CAU Mountain&Sea"
+        ],
+        [
+          "Quarter-Final",
+          "CAU Mountain&Sea",
+          "3:1",
+          "KURA"
+        ],
+        [
+          "Semi-Final",
+          "CAU Mountain&Sea",
+          "3:1",
+          "UT AustinVilla"
+        ],
+        [
+          "Final",
+          "Tsinghua Hephaestus",
+          "6:2",
+          "CAU Mountain&Sea"
+        ]
+      ]
+    },
+    {
+      "id": "incheon-water-large-Water",
+      "team": "water",
+      "event": "incheon",
+      "entry": "Water",
+      "division": "Large",
+      "result": "3",
+      "evidence": "https://hsl.robocup.org/robocup-2026/results/",
+      "games": [
+        [
+          "Round 1",
+          "Water",
+          "1:4",
+          "Tsinghua Hephaestus"
+        ],
+        [
+          "Round 2",
+          "I-Teen",
+          "2:2",
+          "Water"
+        ],
+        [
+          "Round 3",
+          "ZETIN",
+          "0:10",
+          "Water"
+        ],
+        [
+          "Round 4",
+          "SPQR Team",
+          "1:7",
+          "Water"
+        ],
+        [
+          "Play-In",
+          "Water",
+          "10:0",
+          "WHU United"
+        ],
+        [
+          "Quarter-Final",
+          "PCMS-HRG",
+          "2:3",
+          "Water"
+        ],
+        [
+          "Semi-Final",
+          "Tsinghua Hephaestus",
+          "5:0",
+          "Water"
+        ],
+        [
+          "Third",
+          "UT AustinVilla",
+          "1:2",
+          "Water"
+        ]
+      ]
+    },
+    {
+      "id": "incheon-pcms-hrg-large-HRG",
+      "team": "pcms-hrg",
+      "event": "incheon",
+      "entry": "PCMS-HRG",
+      "division": "Large",
+      "result": "5–8",
+      "evidence": "https://hsl.robocup.org/robocup-2026/results/",
+      "games": [
+        [
+          "Round 1",
+          "BigHeroX",
+          "0:7",
+          "PCMS-HRG"
+        ],
+        [
+          "Round 2",
+          "PCMS-HRG",
+          "2:2",
+          "SPQR Team"
+        ],
+        [
+          "Round 3",
+          "PCMS-HRG",
+          "4:0",
+          "WarthogRobotics"
+        ],
+        [
+          "Round 4",
+          "Tsinghua Hephaestus",
+          "9:1",
+          "PCMS-HRG"
+        ],
+        [
+          "Quarter-Final",
+          "PCMS-HRG",
+          "2:3",
+          "Water"
+        ]
+      ]
+    },
+    {
+      "id": "incheon-thu-hephaestus-open-research-challenge-TsinghuaHephaestus",
+      "team": "thu-hephaestus",
+      "event": "incheon",
+      "entry": "Tsinghua Hephaestus",
+      "division": "Open Research Challenge",
+      "result": "10",
+      "evidence": "https://hsl.robocup.org/robocup-2026/results/"
+    },
+    {
+      "id": "macao-pcms-hrg-major-·-middle-Alpha",
+      "team": "pcms-hrg",
+      "event": "macao",
+      "entry": "PCMS-HRG-Alpha",
+      "division": "Major · Middle",
+      "result": "2",
+      "evidence": "https://hsl.robocup.org/rcap-macao-invitational-2026/",
+      "games": [
+        [
+          "Round 1",
+          "RFC-Tsudanuma",
+          "1:11",
+          "PCMS-HRG-Alpha"
+        ],
+        [
+          "Round 2",
+          "Starkit",
+          "4:10",
+          "PCMS-HRG-Alpha"
+        ],
+        [
+          "Round 3",
+          "HCL-Dancer",
+          "7:4",
+          "PCMS-HRG-Alpha"
+        ],
+        [
+          "Semi-Final",
+          "PCMS-HRG-Alpha",
+          "6:2",
+          "RFC-Tsudanuma"
+        ],
+        [
+          "Final",
+          "HCL-Dancer",
+          "10:6",
+          "PCMS-HRG-Alpha"
+        ]
+      ]
+    },
+    {
+      "id": "macao-pcms-hrg-u19-·-middle-Gamma",
+      "team": "pcms-hrg",
+      "event": "macao",
+      "entry": "PCMS-HRG-Gamma",
+      "division": "U19 · Middle",
+      "result": "1",
+      "evidence": "https://puiching-fablab.github.io/humanoid/pages/activities.html",
+      "games": [
+        [
+          "Round 1",
+          "PCMS-HRG-Gamma",
+          "3:12",
+          "PCMS-HRG-Beta"
+        ],
+        [
+          "Round 3",
+          "PCMS-HRG-Gamma",
+          "9:5",
+          "PCMS-HRG-Delta"
+        ],
+        [
+          "Final",
+          "PCMS-HRG-Beta",
+          "8:9",
+          "PCMS-HRG-Gamma"
+        ]
+      ]
+    },
+    {
+      "id": "macao-pcms-hrg-u19-·-middle-Beta",
+      "team": "pcms-hrg",
+      "event": "macao",
+      "entry": "PCMS-HRG-Beta",
+      "division": "U19 · Middle",
+      "result": "2",
+      "evidence": "https://puiching-fablab.github.io/humanoid/pages/activities.html",
+      "games": [
+        [
+          "Round 1",
+          "PCMS-HRG-Gamma",
+          "3:12",
+          "PCMS-HRG-Beta"
+        ],
+        [
+          "Round 2",
+          "PCMS-HRG-Delta",
+          "4:7",
+          "PCMS-HRG-Beta"
+        ],
+        [
+          "Final",
+          "PCMS-HRG-Beta",
+          "8:9",
+          "PCMS-HRG-Gamma"
+        ]
+      ]
+    },
+    {
+      "id": "macao-pcms-hrg-u19-·-middle-Delta",
+      "team": "pcms-hrg",
+      "event": "macao",
+      "entry": "PCMS-HRG-Delta",
+      "division": "U19 · Middle",
+      "result": "Best TDP",
+      "evidence": "https://puiching-fablab.github.io/humanoid/pages/activities.html",
+      "games": [
+        [
+          "Round 2",
+          "PCMS-HRG-Delta",
+          "4:7",
+          "PCMS-HRG-Beta"
+        ],
+        [
+          "Round 3",
+          "PCMS-HRG-Gamma",
+          "9:5",
+          "PCMS-HRG-Delta"
+        ]
+      ],
+      "swiss": "3"
+    },
+    {
+      "id": "changsha-hrt-3v3-HRT",
+      "team": "hrt",
+      "event": "changsha",
+      "entry": "HRT",
+      "division": "3v3",
+      "result": "3",
+      "games": [
+        [
+          "Round 1",
+          "HRT",
+          "7:1",
+          "Water"
+        ],
+        [
+          "Round 2",
+          "HRT",
+          "0:3",
+          "Robotedge"
+        ],
+        [
+          "Round 3",
+          "JLU AIM",
+          "2:5",
+          "HRT"
+        ],
+        [
+          "Round 4",
+          "BART LAB",
+          "2:7",
+          "HRT"
+        ],
+        [
+          "Round 5",
+          "TEAM BRAZIL",
+          "2:0",
+          "HRT"
+        ],
+        [
+          "Semi-Final",
+          "TEAM BRAZIL",
+          "3:1",
+          "HRT"
+        ],
+        [
+          "Third",
+          "BART LAB",
+          "2:3",
+          "HRT"
+        ]
+      ],
+      "swiss": "3",
+      "evidence": "https://hn.rednet.cn/content/646056/64/16589994.html"
+    },
+    {
+      "id": "tianjin-SJTU-SZSH",
+      "team": "sjtu-szsh",
+      "division": "Large",
+      "entry": "SJTU-SZSH",
+      "result": "2",
+      "event": "tianjin",
+      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf"
+    },
+    {
+      "id": "tianjin-SJTU-SZSH1",
+      "team": "sjtu-szsh",
+      "division": "Large",
+      "entry": "SJTU-SZSH1",
+      "result": "4",
+      "event": "tianjin",
+      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf"
+    },
+    {
+      "id": "macao-hcl",
+      "team": "zjudancer",
+      "event": "macao",
+      "division": "Major · Middle",
+      "entry": "HCL-Dancer",
+      "result": "1",
+      "evidence": "https://hsl.robocup.org/rcap-macao-invitational-2026/",
+      "games": [
+        [
+          "Round 1",
+          "Starkit",
+          "0:10",
+          "HCL-Dancer"
+        ],
+        [
+          "Round 2",
+          "RFC-Tsudanuma",
+          "1:10",
+          "HCL-Dancer"
+        ],
+        [
+          "Round 3",
+          "HCL-Dancer",
+          "7:4",
+          "PCMS-HRG-Alpha"
+        ],
+        [
+          "Semi-Final",
+          "HCL-Dancer",
+          "10:3",
+          "Starkit"
+        ],
+        [
+          "Final",
+          "HCL-Dancer",
+          "10:6",
+          "PCMS-HRG-Alpha"
+        ]
+      ]
+    },
+    {
+      "id": "cs-water",
+      "team": "water",
+      "event": "changsha",
+      "division": "3v3",
+      "result": "8",
+      "entry": "Water",
+      "games": [
+        [
+          "Round 1",
+          "HRT",
+          "7:1",
+          "Water"
+        ],
+        [
+          "Round 2",
+          "JLU AIM",
+          "7:2",
+          "Water"
+        ],
+        [
+          "Round 3",
+          "BigHeroX",
+          "2:1",
+          "Water"
+        ],
+        [
+          "Round 4",
+          "LAR@Humanoid",
+          "2:1",
+          "Water"
+        ],
+        [
+          "Round 5",
+          "BART LAB",
+          "6:0",
+          "Water"
+        ]
+      ],
+      "swiss": "8"
+    },
+    {
+      "id": "cs-jlu-aim",
+      "team": "jlu-aim",
+      "event": "changsha",
+      "division": "3v3",
+      "result": "5",
+      "entry": "JLU AIM",
+      "games": [
+        [
+          "Round 1",
+          "JLU AIM",
+          "0:1",
+          "LAR@Humanoid"
+        ],
+        [
+          "Round 2",
+          "JLU AIM",
+          "7:2",
+          "Water"
+        ],
+        [
+          "Round 3",
+          "JLU AIM",
+          "2:5",
+          "HRT"
+        ],
+        [
+          "Round 4",
+          "Robotedge",
+          "6:1",
+          "JLU AIM"
+        ],
+        [
+          "Round 5",
+          "JLU AIM",
+          "2:1",
+          "BigHeroX"
+        ]
+      ],
+      "swiss": "5"
+    }
+  ],
+  "sources": {
+    "incheon": "https://hsl.robocup.org/robocup-2026/results/",
+    "tianjin": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf",
+    "macao": "https://hsl.robocup.org/rcap-macao-invitational-2026/",
+    "pcms": "https://puiching-fablab.github.io/humanoid/pages/activities.html",
+    "changsha": "https://hn.rednet.cn/content/646056/64/16589994.html",
+    "mo": "https://hsl.app.workbuddy.host/?sharecode=BNWLB4CTKX"
+  }
+}
