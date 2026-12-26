@@ -4,12 +4,6 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:3000:3000"
-    environment:
-      PUBLIC_ORIGIN: "${PUBLIC_ORIGIN:-}"
-    volumes:
-      - hsl-data:/data
-      - hsl-backups:/backups
-volumes:
-  hsl-data:
-  hsl-backups:
-
+    read_only: true
+    cap_drop:
+      - ALL
