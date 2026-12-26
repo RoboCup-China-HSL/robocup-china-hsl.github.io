@@ -33,7 +33,9 @@ npm start
 
 队伍名录按 `clubs` 中的英文名排序，每队只显示一次。添加参赛记录时，在 `rows` 中保留原始参赛名，用 `team` 指向固定的队伍 ID。联队用 `teams` 存放各成员队的 ID。例如，长沙的 CSN 在成绩表中占一行，BigHeroX 和 JLU AIM 的详情页都能查到这条记录。
 
-中国赛页按年份切换，旧届赛事可直接访问 `#china/2025` 或 `#results/china-2025`。2023–2025 年中国赛均为 `KidSize`，赛事和队伍详情使用当年组别。仅在队伍名录中将 `KidSize` 归入 S、`AdultSize` 归入 L。历史赛历、报道链接和双方共享的比分维护在 `roster.chinaArchive`。外籍队伍用 `guest` 记录国别，仅列入比赛成绩。没有确切名次时留空，按赛报推定的名次标记 `inferred`。
+中国赛页按年份切换，旧届赛事可直接访问 `#china/2025` 或 `#results/china-2025`。2023–2025 年中国赛均为 `KidSize`，赛事和队伍详情使用当年组别。历史赛历、报道链接和双方共享的比分维护在 `roster.chinaArchive`。外籍队伍用 `guest` 记录国别，仅列入比赛成绩。没有确切名次时留空，按赛报推定的名次标记 `inferred`。
+
+中国队伍名录暂以 2026 年参赛的 27 支队伍为范围。2025 年及以前的比赛只补充这些队伍的历史成绩，保留 `KidSize` 和 `AdultSize` 原组别。名录的 Divisions 列及 S、M、L 筛选仅使用 `events2026` 中的实际参赛记录。选择历史赛事时，Divisions 列仍展示每队在 2026 年参加过的全部组别。
 
 赛事和组别筛选会匹配同一条参赛记录。澳门的 Major 和 U19 中型组都归入 M。长沙的两种赛制都归入大型组（`division: "Large"`）。用 `configuration` 区分 Foundation（3v3）与 Advanced（5v5），两种赛制分别列出成绩。新增赛事时，同时更新 `docs/teams.js` 中的 `competitions` 和 `sourceFor`。
 

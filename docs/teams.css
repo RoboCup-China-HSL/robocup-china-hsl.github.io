@@ -13,7 +13,7 @@
 .china-years{display:flex;border-bottom:1px solid #ccc;gap:clamp(4px,2vw,24px)}
 .china-years a{padding:10px clamp(6px,1.6vw,20px);border-bottom:3px solid transparent;color:#494949;font-size:1.125rem;font-weight:600}
 .china-years :is(a:hover,[aria-current]){color:var(--primary);border-color:currentColor;text-decoration:none}
-.teamfilter label:has(#division>option:nth-child(2):last-child){display:none}
+.teamfilter label:has(#division:disabled,#division>option:nth-child(2):last-child){display:none}
 .directory #listing>h3{font-size:1.5rem;font-weight:600}
 .archive-games{margin:10px 0 24px;border-top:2px solid var(--primary)}
 .archive-games li{display:grid;grid-template-columns:21% 1fr 74px 1fr 21%;align-items:center;gap:6px;border-bottom:1px solid #ddd;padding:12px 10px;font-size:1.125rem}

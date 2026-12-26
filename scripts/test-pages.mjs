@@ -13,6 +13,25 @@ for(const [,path] of refs){
 }
 assert.doesNotMatch(html+code, /\/api\/portal|fetch\(|(?:src|href)="\/|url\(\/|["']\/photos\//)
 assert.doesNotMatch(html+code,/chatgpt\.|#desk|#review|registration|signin-with|signout-with|提交报名|资料上传|审核|登录|<form\b|\/api\//i)
+// Add historical entries that would change the roster or badges under the old mapping.
+const withHistory=runInNewContext(read('roster.js')+`
+ roster.clubs.past={en:'Past team',cn:'历史队'}
+ roster.rows.push(
+  {event:'china-2025',team:'past',division:'KidSize'},
+  {event:'china-2025',team:'water',division:'KidSize'},
+  {event:'china-2025',team:'seu-unirobot',division:'AdultSize'}
+ )
+`+read('teams.js')+`
+ const en=true,t=(cn,en)=>en,divisions=()=>Object.keys(stages),link=(id,name)=>name
+ const badges=id=>teamSummary(id,'','')[2]
+ ;[teamIds.length,teamIds.includes('past'),badges('water'),badges('seu-unirobot'),
+   matchingTeams('water','','Small').length,matchingTeams('seu-unirobot','','Large').length]
+`)
+assert.equal(withHistory[0],27)
+assert.equal(withHistory[1],false)
+assert.doesNotMatch(withHistory[2],/>S<\/abbr>/)
+assert.doesNotMatch(withHistory[3],/>L<\/abbr>/)
+assert.equal(withHistory[4]+withHistory[5],0)
 for(const lang of ['zh','en']){
  const dom={'#viewer':{addEventListener(){}},header:{},'.skip':{},footer:{},'#main':{},'meta[name=description]':{}}
  const context={innerWidth:lang==='zh'?1280:390,localStorage:{getItem:()=>lang},clearInterval(){},
@@ -31,8 +50,8 @@ for(const lang of ['zh','en']){
  assert.ok(run('seed.every(r=>Object.hasOwn(competitions,r.event)&&participants(r).every(id=>Object.hasOwn(clubs,id)))'))
  assert.equal(run('seed.filter(r=>r.guest).map(r=>r.entry).join()'),'Starkit')
  assert.equal(run('Object.keys(clubs).length'),27)
- assert.equal(run("sizeOf('KidSize')"),'Small')
- assert.equal(run("sizeOf('AdultSize')"),'Large')
+ assert.equal(run("records2026.size"),27)
+ assert.ok(run("Array.from(records2026.values()).flat().every(r=>competitions[r.event][0].startsWith('2026 '))"))
  assert.ok(run("seed.filter(r=>r.event.startsWith('china-')).every(r=>r.division==='KidSize'&&r.evidence)"))
  assert.ok(run(`Object.entries(chinaArchive).every(([event,archive])=>archive.games.every(([,a,score,b])=>
   /^\\d+:\\d+$/.test(score)&&[a,b].every(entry=>seed.some(r=>r.event===event&&r.entry===entry))))`))
@@ -65,14 +84,26 @@ for(const lang of ['zh','en']){
  assert.deepEqual(new Set(allTeams),new Set(run('Object.keys(clubs)')))
  assert.doesNotMatch(listing,/Starkit|KidSize|AdultSize/)
  assert.deepEqual(listed('Starkit'),[])
- assert.deepEqual(listed('2023 晋江 S'),['seu-unirobot','thmos','zjudancer'])
+ assert.deepEqual(listed('2023 晋江 S'),[])
+ assert.deepEqual(listed('2023 晋江 KidSize'),['seu-unirobot','thmos','zjudancer'])
  assert.deepEqual(listed('2024中国赛'),['seu-unirobot','thmos'])
  const teams25=['i-kid','seu-unirobot','thmos','zjudancer']
  assert.deepEqual(listed('2025 KidSize'),teams25)
- assert.deepEqual(listed('','china-2025','Small'),teams25)
- assert.equal((dom['#listing'].innerHTML.match(/>S<\/abbr>/g)||[]).length,4)
- assert.doesNotMatch(dom['#listing'].innerHTML,/KidSize|AdultSize|>M<\/abbr>|>L<\/abbr>/)
- assert.deepEqual(listed('','china-2025','Middle'),[])
+ const badges=html=>Object.fromEntries(Array.from(html.matchAll(/<tr><td><a [^>]*href="#team\/([^"]+)"[\s\S]*?<div class="team-sizes">(.*?)<\/div>/g),
+  m=>[m[1],Array.from(m[2].matchAll(/>([SML])<\/abbr>/g),b=>b[1]).join('')]))
+ const allBadges=badges(listing)
+ assert.equal(Object.keys(allBadges).length,27)
+ assert.deepEqual(listed('','china-2025'),teams25)
+ assert.deepEqual(badges(dom['#listing'].innerHTML),{'i-kid':'SML','seu-unirobot':'S',thmos:'SM',zjudancer:'SM'})
+ assert.ok(dom['#division'].disabled)
+ for(const ev of ['china-2023','china-2024','china-2025']){
+  const ids=listed('',ev)
+  assert.deepEqual(badges(dom['#listing'].innerHTML),Object.fromEntries(ids.map(id=>[id,allBadges[id]])))
+  for(const size of ['Small','Middle','Large'])assert.equal(run(`matchingTeams('', '${ev}', '${size}').length`),0)
+ }
+ dom['#clear'].onclick()
+ assert.ok(!dom['#division'].disabled)
+ assert.equal(dom['#listing'].innerHTML,listing)
  assert.equal(allTeams.length,new Set(allTeams).size)
  const names=allTeams.map(id=>run('clubs['+JSON.stringify(id)+'].en'))
  assert.deepEqual(names,names.toSorted((a,b)=>a.localeCompare(b,'en',{sensitivity:'base',ignorePunctuation:true})))

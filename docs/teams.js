@@ -20,13 +20,17 @@ for(const n of ['梧渊队','jlu-phoenix'])aliases.set(norm(n),'jlu-aim');
 for(const n of ['数字山海','sjtu-szsh-1','sjtu-shanhai'])aliases.set(norm(n),'sjtu-szsh');
 for(const n of ['农大青禾','农大云川','农大山海','cau-mountain-and-sea'])aliases.set(norm(n),'cau-mountain-sea');
 // Full event labels for the filters and short labels for the directory.
-const competitions={
+const events2026={
  china:['2026 中国赛 · 北京','2026 China Open · Beijing','2026 中国赛','2026 China Open'],
  tianjin:['2026 RCAP 天津','2026 RCAP Tianjin','RCAP 天津','RCAP Tianjin'],
  incheon:['2026 世界杯 · 仁川','2026 RoboCup · Incheon','仁川世界杯','Incheon'],
  beijing:['2026 RCAP 北京大师赛','2026 RCAP Beijing Masters','RCAP 北京','RCAP Beijing'],
  macao:['2026 RCAP 澳门','2026 RCAP Macao','RCAP 澳门','RCAP Macao'],
- changsha:['2026 RCAP 长沙','2026 RCAP Changsha','RCAP 长沙','RCAP Changsha'],
+ changsha:['2026 RCAP 长沙','2026 RCAP Changsha','RCAP 长沙','RCAP Changsha']
+};
+const is2026=event=>Object.hasOwn(events2026,event);
+const competitions={
+ ...events2026,
  ...Object.fromEntries(Object.entries(chinaArchive).map(([key,{year,venue}])=>[key,[
   year+' 中国赛 · '+venue[0],year+' China Open · '+venue[1],year+' 中国赛',year+' China Open'
  ]]))
@@ -100,7 +104,7 @@ function findControls(mode){
    '<div class="table-meta"><div id="total" aria-live="polite"></div><button class="bare" id="clear" hidden>'+t('清除筛选','Clear filters')+'</button></div><div id="listing"></div>'
 }
 function teamsPanel(){
- const intro='<div class="directory-intro">'+t('按英文队名 A–Z 排列','English team name, A–Z')+link('results',t('查询各项赛事成绩','Browse results'))+'</div>';
+ const intro='<div class="directory-intro">'+t('按英文队名 A–Z 排列 · 组别仅统计 2026 年参赛记录','Teams A–Z · Divisions reflect 2026 participation only')+link('results',t('查询各项赛事成绩','Browse results'))+'</div>';
  return '<div class="directory" data-scope="teams">'+intro+findControls('teams')+externalDirectory()+'</div>'
 }
 function chinaPanel(){
@@ -116,12 +120,15 @@ function results(){
  return '<div class="directory" data-scope="results">'+p(t('点击队名查看参赛记录及逐场比分。','Open a team to view its history and match scores.'))+findControls('results')+'</div>'
 }
 const school=id=>esc(en?clubs[id].uni:clubs[id].school);
-// Only the directory normalizes historical divisions to today's S/M/L badges.
-const directorySize={KidSize:'Small',AdultSize:'Large'};
 const eventSize=d=>d==='Major · Middle'||d==='U19 · Middle'?'Middle':d;
-const sizeOf=d=>directorySize[d]||eventSize(d);
 const matchesDivision=(r,filter)=>!filter||r.division===filter||eventSize(r.division)===filter||r.configuration===filter;
-const teamIds=Object.keys(clubs).sort((a,b)=>clubs[a].en.localeCompare(clubs[b].en,'en',{sensitivity:'base',ignorePunctuation:true}));
+// Historical results supplement the 2026 roster without adding teams or divisions.
+const records2026=new Map();
+for(const [id,records] of teamRecords){
+ const current=records.filter(r=>is2026(r.event));
+ if(current.length)records2026.set(id,current)
+}
+const teamIds=[...records2026.keys()].sort((a,b)=>clubs[a].en.localeCompare(clubs[b].en,'en',{sensitivity:'base',ignorePunctuation:true}));
 const teamSearch=new Map(teamIds.map(id=>[id,norm([
  id,...Object.values(clubs[id]),...teamRecords.get(id).flatMap(r=>[r.cn,r.entry]),
  ...Array.from(aliases).filter(([,team])=>team===id).map(([name])=>name)
@@ -136,11 +143,11 @@ function matchingTeams(query,event,division){
   // When a city follows RCAP, match the venue even if the school is in that city.
   const keywords=terms.filter(w=>venues.includes(w)||!teamSearch.get(id).includes(w));
   if(!event&&!division&&!keywords.length&&!sizes.length)return true;
-  // Both filters refer to the same entry, even for multi-division teams.
-  return teamRecords.get(id).some(r=>{
-   const size=sizeOf(r.division);
+  // A division filter must match a 2026 competition on the same entry.
+  const records=division||sizes.length?records2026.get(id):teamRecords.get(id);
+  return records.some(r=>{
    if(event&&event!==r.event)return false;
-   if((size!==division&&!matchesDivision(r,division))||sizes.some(d=>d!==size))return false;
+   if(!matchesDivision(r,division)||sizes.some(d=>d!==eventSize(r.division)))return false;
    const tags=eventSearch[r.event]+'|'+norm(r.division)+(r.configuration?
      '|'+norm(r.configuration)+'|'+configurations[r.configuration]+'|'+configurations[r.configuration].replace('v','对'):'');
    return keywords.every(w=>tags.includes(w))
@@ -150,7 +157,8 @@ function matchingTeams(query,event,division){
 function teamSummary(id,event,division){
  const club=clubs[id],entries=teamRecords.get(id).filter(r=>!event||r.event===event);
  const name=clubLink(id,club.en)+(!en&&club.cn!==club.en?'<small>'+esc(club.cn)+'</small>':'');
- const sizes=new Set(entries.map(r=>sizeOf(r.division)));
+ const badgeRows=is2026(event)?entries:records2026.get(id);
+ const sizes=new Set(badgeRows.map(r=>eventSize(r.division)));
  const badges=Object.keys(stages).filter(d=>sizes.has(d)).map(d=>
    '<abbr title="'+level(d)+'">'+d[0]+'</abbr>').join('');
  const events=eventList().map(ev=>{
@@ -198,8 +206,14 @@ function archiveDetails(ev,rows){
    '<p class="hint">'+t('赛事资料','Sources')+' · '+sourceFor(ev)+'</p>'
 }
 function filterTeams(){
- const mode=$('.directory').dataset.scope,raw=$('#query').value,div=$('#division').value;
+ const mode=$('.directory').dataset.scope,raw=$('#query').value;
  const ev=mode==='china'?chinaEvent():$('#region').value;
+ if(mode==='teams'){
+  const filter=$('#division');
+  filter.disabled=!!ev&&!is2026(ev);
+  if(filter.disabled)filter.value=''
+ }
+ const div=$('#division').value;
  $('#clear').hidden=!raw&&!div&&!(mode==='teams'&&ev);
  $('#clear').onclick=()=>{
   $('#query').value='';$('#division').value='';
