@@ -1149,38 +1149,8 @@ const roster = {
       "division": "Major · Middle",
       "result": "2",
       "evidence": "https://hsl.robocup.org/rcap-macao-invitational-2026/",
-      "games": [
-        [
-          "Round 1",
-          "RFC-Tsudanuma",
-          "1:11",
-          "PCMS-HRG-Alpha"
-        ],
-        [
-          "Round 2",
-          "Starkit",
-          "4:10",
-          "PCMS-HRG-Alpha"
-        ],
-        [
-          "Round 3",
-          "HCL-Dancer",
-          "7:4",
-          "PCMS-HRG-Alpha"
-        ],
-        [
-          "Semi-Final",
-          "PCMS-HRG-Alpha",
-          "6:2",
-          "RFC-Tsudanuma"
-        ],
-        [
-          "Final",
-          "HCL-Dancer",
-          "10:6",
-          "PCMS-HRG-Alpha"
-        ]
-      ]
+      "groupRank": 2,
+      "points": 6
     },
     {
       "id": "macao-pcms-hrg-u19-·-middle-Gamma",
@@ -1190,26 +1160,8 @@ const roster = {
       "division": "U19 · Middle",
       "result": "1",
       "evidence": "https://puiching-fablab.github.io/humanoid/pages/activities.html",
-      "games": [
-        [
-          "Round 1",
-          "PCMS-HRG-Gamma",
-          "3:12",
-          "PCMS-HRG-Beta"
-        ],
-        [
-          "Round 3",
-          "PCMS-HRG-Gamma",
-          "9:5",
-          "PCMS-HRG-Delta"
-        ],
-        [
-          "Final",
-          "PCMS-HRG-Beta",
-          "8:9",
-          "PCMS-HRG-Gamma"
-        ]
-      ]
+      "groupRank": 2,
+      "points": 3
     },
     {
       "id": "macao-pcms-hrg-u19-·-middle-Beta",
@@ -1219,26 +1171,8 @@ const roster = {
       "division": "U19 · Middle",
       "result": "2",
       "evidence": "https://puiching-fablab.github.io/humanoid/pages/activities.html",
-      "games": [
-        [
-          "Round 1",
-          "PCMS-HRG-Gamma",
-          "3:12",
-          "PCMS-HRG-Beta"
-        ],
-        [
-          "Round 2",
-          "PCMS-HRG-Delta",
-          "4:7",
-          "PCMS-HRG-Beta"
-        ],
-        [
-          "Final",
-          "PCMS-HRG-Beta",
-          "8:9",
-          "PCMS-HRG-Gamma"
-        ]
-      ]
+      "groupRank": 1,
+      "points": 6
     },
     {
       "id": "macao-pcms-hrg-u19-·-middle-Delta",
@@ -1248,21 +1182,8 @@ const roster = {
       "division": "U19 · Middle",
       "result": "Best TDP",
       "evidence": "https://puiching-fablab.github.io/humanoid/pages/activities.html",
-      "games": [
-        [
-          "Round 2",
-          "PCMS-HRG-Delta",
-          "4:7",
-          "PCMS-HRG-Beta"
-        ],
-        [
-          "Round 3",
-          "PCMS-HRG-Gamma",
-          "9:5",
-          "PCMS-HRG-Delta"
-        ]
-      ],
-      "swiss": "3"
+      "groupRank": 3,
+      "points": 0
     },
     {
       "id": "changsha-hrt-3v3-HRT",
@@ -1272,52 +1193,9 @@ const roster = {
       "division": "Large",
       "configuration": "Foundation",
       "result": "3",
-      "games": [
-        [
-          "Round 1",
-          "HRT",
-          "7:1",
-          "Water"
-        ],
-        [
-          "Round 2",
-          "HRT",
-          "0:3",
-          "Robotedge"
-        ],
-        [
-          "Round 3",
-          "JLU AIM",
-          "2:5",
-          "HRT"
-        ],
-        [
-          "Round 4",
-          "BART LAB",
-          "2:7",
-          "HRT"
-        ],
-        [
-          "Round 5",
-          "TEAM BRAZIL",
-          "2:0",
-          "HRT"
-        ],
-        [
-          "Semi-Final",
-          "TEAM BRAZIL",
-          "3:1",
-          "HRT"
-        ],
-        [
-          "Third",
-          "BART LAB",
-          "2:3",
-          "HRT"
-        ]
-      ],
       "swiss": "3",
-      "evidence": "https://hn.rednet.cn/content/646056/64/16589994.html"
+      "evidence": "https://hn.rednet.cn/content/646056/64/16589994.html",
+      "points": 9
     },
     {
       "id": "tianjin-SJTU-SZSH",
@@ -1345,38 +1223,8 @@ const roster = {
       "entry": "HCL-Dancer",
       "result": "1",
       "evidence": "https://hsl.robocup.org/rcap-macao-invitational-2026/",
-      "games": [
-        [
-          "Round 1",
-          "Starkit",
-          "0:10",
-          "HCL-Dancer"
-        ],
-        [
-          "Round 2",
-          "RFC-Tsudanuma",
-          "1:10",
-          "HCL-Dancer"
-        ],
-        [
-          "Round 3",
-          "HCL-Dancer",
-          "7:4",
-          "PCMS-HRG-Alpha"
-        ],
-        [
-          "Semi-Final",
-          "HCL-Dancer",
-          "10:3",
-          "Starkit"
-        ],
-        [
-          "Final",
-          "HCL-Dancer",
-          "10:6",
-          "PCMS-HRG-Alpha"
-        ]
-      ]
+      "groupRank": 1,
+      "points": 9
     },
     {
       "id": "cs-water",
@@ -1386,39 +1234,8 @@ const roster = {
       "configuration": "Foundation",
       "result": "8",
       "entry": "Water",
-      "games": [
-        [
-          "Round 1",
-          "HRT",
-          "7:1",
-          "Water"
-        ],
-        [
-          "Round 2",
-          "JLU AIM",
-          "7:2",
-          "Water"
-        ],
-        [
-          "Round 3",
-          "BigHeroX",
-          "2:1",
-          "Water"
-        ],
-        [
-          "Round 4",
-          "LAR@Humanoid",
-          "2:1",
-          "Water"
-        ],
-        [
-          "Round 5",
-          "BART LAB",
-          "6:0",
-          "Water"
-        ]
-      ],
-      "swiss": "8"
+      "swiss": "8",
+      "points": 0
     },
     {
       "id": "cs-jlu-aim",
@@ -1428,39 +1245,8 @@ const roster = {
       "configuration": "Foundation",
       "result": "5",
       "entry": "JLU AIM",
-      "games": [
-        [
-          "Round 1",
-          "JLU AIM",
-          "0:1",
-          "LAR@Humanoid"
-        ],
-        [
-          "Round 2",
-          "JLU AIM",
-          "7:2",
-          "Water"
-        ],
-        [
-          "Round 3",
-          "JLU AIM",
-          "2:5",
-          "HRT"
-        ],
-        [
-          "Round 4",
-          "Robotedge",
-          "6:1",
-          "JLU AIM"
-        ],
-        [
-          "Round 5",
-          "JLU AIM",
-          "2:1",
-          "BigHeroX"
-        ]
-      ],
-      "swiss": "5"
+      "swiss": "5",
+      "points": 6
     },
     {
       "id": "tianjin-jinnan-vitality-small",
@@ -1818,20 +1604,9 @@ const roster = {
       "entry": "BigHeroX",
       "division": "Large",
       "configuration": "Foundation",
-      "games": [
-        [
-          "Round 3",
-          "BigHeroX",
-          "2:1",
-          "Water"
-        ],
-        [
-          "Round 5",
-          "JLU AIM",
-          "2:1",
-          "BigHeroX"
-        ]
-      ]
+      "swiss": "7",
+      "result": "7",
+      "points": 4
     },
     {
       "id": "china-2023-starkit",
@@ -2043,6 +1818,12 @@ const roster = {
     }
   ],
   "sources": {
+    "chinaScores": {
+      "Small": "https://docs.qq.com/sheet/DU1NyZ0RuSWNDVWVG?tab=altmul",
+      "Middle": "https://docs.qq.com/sheet/DU1NyZ0RuSWNDVWVG?tab=rvh8q2",
+      "Large": "https://docs.qq.com/sheet/DU1NyZ0RuSWNDVWVG?tab=ngxnvs"
+    },
+    "changshaScores": "https://robot-soccer.app.workbuddy.host/?sharecode=MF3EMCW74E&e=2026rcap",
     "incheon": "https://hsl.robocup.org/robocup-2026/results/",
     "tianjin": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf",
     "macao": "https://hsl.robocup.org/rcap-macao-invitational-2026/",
@@ -2050,6 +1831,95 @@ const roster = {
     "changsha": "https://hn.rednet.cn/content/646056/64/16589994.html",
     "mo": "https://hsl.app.workbuddy.host/?sharecode=BNWLB4CTKX",
     "beijing": "https://bjm2026.robocupap.org/wp-content/2026/2A1.%20RCAP-BJM_Award_Major_Humanoid.pdf"
+  },
+  "games2026": {
+    "china": {
+      "Small": [
+        ["Quarter-Final", "ZJUDancer", "4:0", "BISTU", "05/02 10:00"],
+        ["Quarter-Final", "HRT", "3:2", "Vector X", "05/02 12:30"],
+        ["Quarter-Final", "THMOS", "3:1", "BJPC Warriors", "05/02 14:00", "1:1", "2:0"],
+        ["Quarter-Final", "Namish1", "2:0", "Wise Mentor", "05/02 15:30"],
+        ["5th–8th semi-final", "BISTU", "4:0", "Wise Mentor", "05/02 17:00"],
+        ["5th–8th semi-final", "Vector X", "2:1", "BJPC Warriors", "05/03 09:00"],
+        ["Semi-Final", "ZJUDancer", "3:1", "Namish1", "05/03 10:30"],
+        ["Semi-Final", "HRT", "2:1", "THMOS", "05/03 12:30"],
+        ["Seventh", "Wise Mentor", "0:4", "BJPC Warriors", "05/03 14:00"],
+        ["Fifth", "BISTU", "2:0", "Vector X", "05/03 15:30"],
+        ["Third", "Namish1", "0:1", "THMOS", "05/04 09:00"],
+        ["Final", "ZJUDancer", "0:2", "HRT", "05/04 10:30"]
+      ],
+      "Middle": [
+        ["Quarter-Final", "WHUAI-Invic", "10:0", "EIT", "05/02 10:30"],
+        ["Quarter-Final", "I-Kid", "4:2", "hello world", "05/02 13:00"],
+        ["Quarter-Final", "CAU Oceanus", "7:4", "SDU RoboCat", "05/02 14:30"],
+        ["Quarter-Final", "Ignis", "10:0", "THMOS", "05/02 16:00"],
+        ["5th–8th semi-final", "EIT", "10:0", "THMOS", "05/02 17:30"],
+        ["5th–8th semi-final", "hello world", "9:8", "SDU RoboCat", "05/03 09:30", "6:6", "3:2"],
+        ["Semi-Final", "WHUAI-Invic", "3:5", "Ignis", "05/03 11:00"],
+        ["Semi-Final", "I-Kid", "4:7", "CAU Oceanus", "05/03 13:00"],
+        ["Seventh", "THMOS", "10:9", "SDU RoboCat", "05/03 14:30", "7:7", "3:2"],
+        ["Fifth", "EIT", "5:6", "hello world", "05/03 16:00"],
+        ["Third", "WHUAI-Invic", "1:2", "I-Kid", "05/04 09:00"],
+        ["Final", "Ignis", "3:5", "CAU Oceanus", "05/04 10:30"]
+      ],
+      "Large": [
+        ["Quarter-Final", "HBEU CHIPS", "10:0", "JLU Phoenix", "05/02 11:00"],
+        ["Quarter-Final", "THU Hephaestus", "4:1", "CAU GreenCrop", "05/02 13:30"],
+        ["Quarter-Final", "Water", "0:3", "SJTU SZSH", "05/02 15:00"],
+        ["Quarter-Final", "I-Kid", "3:1", "BUU-SSLLGD", "05/02 16:30"],
+        ["5th–8th semi-final", "JLU Phoenix", "0:10", "BUU-SSLLGD", "05/02 18:00"],
+        ["5th–8th semi-final", "CAU GreenCrop", "6:4", "Water", "05/03 10:00"],
+        ["Semi-Final", "HBEU CHIPS", "2:4", "I-Kid", "05/03 11:30"],
+        ["Semi-Final", "THU Hephaestus", "7:2", "SJTU SZSH", "05/03 13:30"],
+        ["Seventh", "JLU Phoenix", "4:5", "Water", "05/03 15:00"],
+        ["Fifth", "BUU-SSLLGD", "1:7", "CAU GreenCrop", "05/03 16:30"],
+        ["Third", "HBEU CHIPS", "2:1", "SJTU SZSH", "05/04 09:00"],
+        ["Final", "I-Kid", "2:8", "THU Hephaestus", "05/04 10:30"]
+      ]
+    },
+    "macao": {
+      "Major · Middle": [
+        ["Round 1", "RFC-Tsudanuma", "1:11", "PCMS-HRG-Alpha", "11/27 15:30"],
+        ["Round 1", "Starkit", "0:10", "HCL-Dancer", "11/27 16:30"],
+        ["Round 2", "RFC-Tsudanuma", "1:10", "HCL-Dancer", "11/28 09:00"],
+        ["Round 2", "Starkit", "4:10", "PCMS-HRG-Alpha", "11/28 10:00"],
+        ["Round 3", "HCL-Dancer", "7:4", "PCMS-HRG-Alpha", "11/28 14:00"],
+        ["Semi-Final", "HCL-Dancer", "10:3", "Starkit", "11/28 16:00"],
+        ["Semi-Final", "PCMS-HRG-Alpha", "6:2", "RFC-Tsudanuma", "11/28 17:00"],
+        ["Final", "HCL-Dancer", "10:6", "PCMS-HRG-Alpha", "11/29 11:00"]
+      ],
+      "U19 · Middle": [
+        ["Round 1", "PCMS-HRG-Gamma", "3:12", "PCMS-HRG-Beta", "11/27 17:30"],
+        ["Round 2", "PCMS-HRG-Delta", "4:7", "PCMS-HRG-Beta", "11/28 11:00"],
+        ["Round 3", "PCMS-HRG-Gamma", "9:5", "PCMS-HRG-Delta", "11/28 15:00"],
+        ["Final", "PCMS-HRG-Beta", "8:9", "PCMS-HRG-Gamma", "11/29 10:00"]
+      ]
+    },
+    "changsha": {
+      "Foundation": [
+        ["Round 1", "HRT", "7:1", "Water", "12/17 10:30"],
+        ["Round 1", "JLU AIM", "0:1", "LAR@Humanoid", "12/17 13:30"],
+        ["Round 1", "BigHeroX", "0:5", "Robotedge", "12/17 14:30"],
+        ["Round 2", "HRT", "0:3", "Robotedge", "12/18 09:00"],
+        ["Round 2", "BART LAB", "0:0", "BigHeroX", "12/18 10:30"],
+        ["Round 2", "JLU AIM", "7:2", "Water", "12/18 11:00"],
+        ["Round 3", "JLU AIM", "2:5", "HRT", "12/18 13:30"],
+        ["Round 3", "BigHeroX", "2:1", "Water", "12/18 15:00"],
+        ["Round 4", "Robotedge", "6:1", "JLU AIM", "12/18 16:00"],
+        ["Round 4", "BART LAB", "2:7", "HRT", "12/18 16:30"],
+        ["Round 4", "BigHeroX", "0:4", "TEAM BRAZIL", "12/18 17:30"],
+        ["Round 4", "LAR@Humanoid", "2:1", "Water", "12/18 18:00"],
+        ["Round 5", "TEAM BRAZIL", "2:0", "HRT", "12/19 09:30"],
+        ["Round 5", "BART LAB", "6:0", "Water", "12/19 10:30"],
+        ["Round 5", "JLU AIM", "2:1", "BigHeroX", "12/19 11:00"],
+        ["Semi-Final", "TEAM BRAZIL", "3:1", "HRT", "12/19 13:00"],
+        ["Third", "BART LAB", "2:3", "HRT", "12/19 15:30"]
+      ],
+      "Advanced": [
+        ["Semi-Final", "TEAM BRAZIL", "6:1", "CSN", "12/19 18:30"],
+        ["Third", "BART LAB", "1:3", "CSN", "12/19 19:30"]
+      ]
+    }
   },
   "chinaArchive": {
     "china-2025": {

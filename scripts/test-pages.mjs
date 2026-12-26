@@ -91,6 +91,7 @@ for(const lang of ['zh','en']){
   return Array.from(dom['#listing'].innerHTML.matchAll(/href="#team\/([^"]+)"/g),m=>m[1])
  }
  const rowsShown=()=> (dom['#listing'].innerHTML.match(/<tr><td>/g)||[]).length
+ const matchRows=()=> (dom['#listing'].innerHTML.match(/<li>/g)||[]).length
  openList('teams')
  const allTeams=listed()
  const listing=dom['#listing'].innerHTML
@@ -175,6 +176,27 @@ for(const lang of ['zh','en']){
  }
  openList('china')
  assert.equal(rowsShown(),24)
+ assert.equal(matchRows(),36)
+ const chinaGames=run('games2026.china')
+ for(const [division,games] of Object.entries(chinaGames)){
+  const teams=run(`seed.filter(r=>r.event==='china'&&r.division==='${division}')`)
+  assert.equal(games.length,12)
+  for(const r of teams)assert.equal(games.filter(([,a,,b])=>[a,b].includes(r.entry)).length,3)
+  for(const [stage,a,score,b,,regular,extra] of games){
+   const [x,y]=score.split(':').map(Number)
+   if(extra){
+    const [l,r]=regular.split(':').map(Number)
+    const [u,v]=extra.split(':').map(Number)
+    assert.equal(l,r)
+    assert.deepEqual([x,y],[l+u,r+v])
+   }
+   const place={Final:1,Third:3,Fifth:5,Seventh:7}[stage]
+   if(place){
+    const ranked=teams.slice().sort((a,b)=>a.result-b.result)
+    assert.deepEqual(Array.from(ranked.slice(place-1,place+1),r=>r.entry),x>y?[a,b]:[b,a])
+   }
+  }
+ }
  assert.ok(!dom['#listing'].innerHTML.includes('pcms-hrg'))
  for(const [year,entries,places] of [
   [2023,['Starkit','TH-MOS','SEU-Unirobot','ZJUDancer'],['1','2','4','5']],
@@ -210,7 +232,6 @@ for(const lang of ['zh','en']){
   }
   if(ev.startsWith('world-')){
    const listing=()=>dom['#listing'].innerHTML
-   const matchRows=()=> (listing().match(/<li>/g)||[]).length
    const [kid,adult]={'world-2023':[8,0],'world-2024':[9,9],'world-2025':[11,16]}[ev]
    assert.equal(matchRows(),kid+adult)
    assert.match(listing(),/humanoid\.robocup\.org/)
@@ -255,15 +276,48 @@ for(const lang of ['zh','en']){
     }
    }
   }
+  if(ev==='china'){
+   assert.equal(matchRows(),36)
+   assert.equal((dom['#listing'].innerHTML.match(/class="extra-time"/g)||[]).length,3)
+   for(const [size,tab] of [['Small','altmul'],['Middle','rvh8q2'],['Large','ngxnvs']]){
+    listed('',ev,size)
+    assert.equal(matchRows(),12)
+    assert.ok(dom['#listing'].innerHTML.includes('DU1NyZ0RuSWNDVWVG?tab='+tab))
+   }
+   listed('THMOS',ev,'Middle')
+   assert.equal(matchRows(),3)
+   assert.match(dom['#listing'].innerHTML,/THMOS<\/span><b>10:9<\/b><span>SDU RoboCat/)
+   assert.doesNotMatch(dom['#listing'].innerHTML,/BJPC Warriors/)
+   listed('I-Kid',ev)
+   assert.equal(matchRows(),6)
+  }
+  if(ev==='macao'){
+   assert.equal(matchRows(),12)
+   listed('',ev,'U19 · Middle')
+   assert.equal(matchRows(),4)
+   assert.match(dom['#listing'].innerHTML,/PCMS-HRG-Beta<\/span><b>8:9<\/b><span>PCMS-HRG-Gamma/)
+   assert.match(dom['#listing'].innerHTML,/小组第 3 名|3rd in group/)
+   assert.match(dom['#listing'].innerHTML,/最佳技术文档奖|Best Team Description Paper/)
+   listed('',ev,'Major · Middle')
+   assert.equal(matchRows(),8)
+   assert.match(dom['#listing'].innerHTML,/HCL-Dancer<\/span><b>10:6<\/b><span>PCMS-HRG-Alpha/)
+  }
   if(ev==='changsha'){
-   assert.equal((dom['#listing'].innerHTML.match(/CSN/g)||[]).length,1)
+   assert.equal((dom['#listing'].innerHTML.match(/<td>CSN<small>/g)||[]).length,1)
+   assert.equal(matchRows(),19)
+   assert.match(dom['#listing'].innerHTML,/瑞士轮第 7 名|Swiss rank 7/)
+   assert.match(dom['#listing'].innerHTML,/MF3EMCW74E&amp;e=2026rcap/)
    const headings=Array.from(dom['#listing'].innerHTML.matchAll(/<h3>([^<]+)<\/h3>/g),m=>m[1])
    const large=lang==='zh'?'大型组':'Large'
    assert.deepEqual(headings,[large+' · Foundation (3v3)',large+' · Advanced (5v5)'])
-   for(const [division,count] of [['Large',5],['Foundation',4],['Advanced',1],['Small',0]]){
+   for(const [division,count,played] of [['Large',5,19],['Foundation',4,17],['Advanced',1,2],['Small',0,0]]){
     listed('',ev,division)
     assert.equal(rowsShown(),count)
+    assert.equal(matchRows(),played)
    }
+   listed('BigHeroX',ev,'Foundation')
+   assert.equal(matchRows(),5)
+   assert.match(dom['#listing'].innerHTML,/BART LAB<\/span><b>0:0<\/b><span>BigHeroX/)
   }
  }
  for(const key of ['#query','#division','#region','.directory'])delete dom[key]
@@ -276,6 +330,8 @@ for(const lang of ['zh','en']){
  assert.match(dom['#main'].innerHTML,/THMOS<\/td><td><b>0:11<\/b><\/td><td>Boosted HTWK/)
  check('team/cau-mountain-sea')
  assert.match(dom['#main'].innerHTML,/CAU Mountain&amp;Sea<\/td><td><b>2:5<\/b><\/td><td>Tsinghua Hephaestus/)
+ check('team/sdu-robocat')
+ assert.match(dom['#main'].innerHTML,/7:7 · (加时|ET) 2:3.*SDU RoboCat<\/td><td><b>9:10<\/b><\/td><td>THMOS/)
  check('events')
  for(const year of [2023,2024,2025])assert.match(dom['#main'].innerHTML,new RegExp('href="#china/'+year+'"'))
  for(const page of ['world','events']){
@@ -284,7 +340,8 @@ for(const lang of ['zh','en']){
  }
  for(const id of ['jlu-aim','bigherox']){
   check('team/'+id)
-  assert.match(dom['#main'].innerHTML,/CSN/)
+  assert.match(dom['#main'].innerHTML,/CSN<\/td><td><b>1:6<\/b><\/td><td>TEAM BRAZIL/)
+  assert.match(dom['#main'].innerHTML,/CSN<\/td><td><b>3:1<\/b><\/td><td>BART LAB/)
   assert.match(dom['#main'].innerHTML,/Advanced \(5v5\)/)
   assert.match(dom['#main'].innerHTML,/Foundation \(3v3\)/)
  }
