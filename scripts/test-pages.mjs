@@ -57,7 +57,7 @@ const withHistory = runInNewContext(
   location: { hash: '#teams' },
   document: { querySelector: () => null, querySelectorAll: () => [] }
 })
-assert.equal(withHistory[0], 27)
+assert.equal(withHistory[0], 33)
 assert.equal(withHistory[1], false)
 assert.doesNotMatch(withHistory[2], />S<\/abbr>/)
 assert.doesNotMatch(withHistory[3], />L<\/abbr>/)
@@ -156,8 +156,8 @@ for (const lang of ['zh', 'en']) {
   assert.equal(run('new Set(Object.values(HSL.roster.clubs).map(c=>c.en.toLowerCase())).size'), run('Object.keys(HSL.roster.clubs).length'))
   assert.ok(run('HSL.roster.rows.every(r=>Object.hasOwn(HSL.roster.events,r.event)&&HSL.teams.participants(r).every(id=>Object.hasOwn(HSL.roster.clubs,id)))'))
   assert.equal(run('HSL.roster.rows.filter(r=>r.guest).map(r=>r.entry).join()'), 'Starkit')
-  assert.equal(run('Object.keys(HSL.roster.clubs).length'), 27)
-  assert.equal(run('HSL.teams.currentSeasonRecords.size'), 27)
+  assert.equal(run('Object.keys(HSL.roster.clubs).length'), 34)
+  assert.equal(run('HSL.teams.currentSeasonRecords.size'), 33)
   assert.ok(run("Array.from(HSL.teams.currentSeasonRecords.values()).flat().every(r=>HSL.roster.events[r.event].season===HSL.roster.currentSeason)"))
   assert.ok(run("HSL.roster.rows.filter(r=>r.event.startsWith('china-')).every(r=>r.division==='KidSize'&&r.evidence)"))
   assert.ok(run(`HSL.teams.chinaArchiveIds.every(event=>(HSL.roster.events[event].games.KidSize||[]).every(([,a,score,b])=>
@@ -171,7 +171,8 @@ for (const lang of ['zh', 'en']) {
     assert.ok(r.record)
   }
   for (const r of run('HSL.roster.rows.filter(r=>r.record)')) {
-    const games = run(`HSL.teams.archiveGames('${r.event}','${r.division}',[HSL.roster.rows.find(r=>r.id==='${r.id}')])`)
+    const group = r.configuration || r.division
+    const games = run(`HSL.teams.archiveGames('${r.event}','${group}',[HSL.roster.rows.find(r=>r.id==='${r.id}')])`)
     const record = [0, 0, 0]
     for (const [, a, score, b] of games) {
       assert.ok(a === r.entry || b === r.entry)
@@ -187,7 +188,7 @@ for (const lang of ['zh', 'en']) {
     assert.doesNotMatch(dom['#main'].innerHTML, /#desk|#review|<form|Upload documents|补充成绩|更正/)
     assert.ok(dom['#main'].innerHTML.includes('id="team-records"'))
   }
-  for (const [alias, canon] of Object.entries({ '梧渊队': 'jlu-aim', '农大云川队': 'cau-mountain-sea', '数字山海1队': 'sjtu-szsh', 'HCL-Dancer': 'zjudancer' })) {
+  for (const [alias, canon] of Object.entries({ '梧渊队': 'jlu-aim', '农大云川队': 'cau-mountain-sea', 'CAU_COE': 'cau-mountain-sea', 'i-Know Team': 'vector-x', '数字山海1队': 'sjtu-szsh', 'HCL-Dancer': 'zjudancer' })) {
     check('team/' + alias)
     assert.equal(context.location.hash, '#team/' + canon)
   }
@@ -211,7 +212,7 @@ for (const lang of ['zh', 'en']) {
   const listing = dom['#listing'].innerHTML
   assert.equal((listing.match(/<table>/g) || []).length, 1)
   assert.doesNotMatch(listing, /roster-block|线上赛排名|比赛名次|Online rank|Place/)
-  assert.deepEqual(new Set(allTeams), new Set(run('Object.keys(HSL.roster.clubs)')))
+  assert.deepEqual(new Set(allTeams), new Set(run('HSL.teams.teamIds')))
   assert.doesNotMatch(listing, /Starkit|KidSize|AdultSize/)
   const dancerEvents = run("HSL.teams.teamSummary(HSL.teams.matchingTeams('zjudancer','').teams[0])[3]").replace(/<[^>]*>/g, '')
   assert.equal(dancerEvents, lang === 'zh'
@@ -251,7 +252,7 @@ for (const lang of ['zh', 'en']) {
   const badges = h => Object.fromEntries(Array.from(h.matchAll(/<tr><td><a [^>]*href="#team\/([^"]+)"[\s\S]*?<div class="team-sizes">(.*?)<\/div>/g),
     m => [m[1], m[2].replace(/<[^>]*>/g, '')]))
   const allBadges = badges(listing)
-  assert.equal(Object.keys(allBadges).length, 27)
+  assert.equal(Object.keys(allBadges).length, 33)
   assert.equal(allBadges['thu-hephaestus'], 'L')
   assert.deepEqual(listed('', 'china-2025'), teams25)
   assert.deepEqual(badges(dom['#listing'].innerHTML), Object.fromEntries(teams25.map(id => [id, 'KidSize'])))
@@ -273,9 +274,13 @@ for (const lang of ['zh', 'en']) {
   for (const ev of run('HSL.teams.archiveIds')) {
     const ids = listed('', ev)
     const records = run(`HSL.roster.rows.filter(r=>r.event==='${ev}'&&!r.guest)`)
+    const hasConfigs = records.every(r => r.configuration)
     const sizes = Array.from(new Set(records.map(r => r.division)))
-    assert.deepEqual(choices(), sizes)
-    const expected = ids.map(id => [id, sizes.filter(d => records.some(r => r.team === id && r.division === d)).join('')])
+    const expectedChoices = hasConfigs
+      ? Array.from(run('Object.keys(HSL.teams.configurations)')).filter(k => records.some(r => r.configuration === k))
+      : sizes
+    assert.deepEqual(choices(), expectedChoices)
+    const expected = ids.map(id => [id, sizes.filter(d => records.some(r => (r.teams || [r.team]).includes(id) && r.division === d)).join('')])
     assert.deepEqual(badges(dom['#listing'].innerHTML), Object.fromEntries(expected))
     assert.doesNotMatch(dom['#listing'].innerHTML, /<abbr|2026/)
     for (const size of current) assert.deepEqual(listed(size, ev), [])
@@ -313,8 +318,11 @@ for (const lang of ['zh', 'en']) {
   assert.deepEqual(listed('Large', 'macao'), [])
   assert.deepEqual(listed('仁川 S'), listed('', 'incheon', 'Small'))
   assert.deepEqual(listed('2026 RCAP 天津 中型组'), ['cau-mountain-sea', 'thmos'])
-  assert.deepEqual(listed('RCAP Beijing 2026'), ['cau-mountain-sea', 'vector-x', 'thu-hephaestus'])
-  assert.deepEqual(listed('北京大师赛 M'), ['vector-x'])
+  assert.deepEqual(listed('RCAP Beijing 2026'), ['aurora', 'cau-mountain-sea', 'dd-fantasy', 'haoye', 'vector-x', 'i-kid', 'sc-rob-x', 'thmos', 'thu-hephaestus', 'water', 'yuxin-zhanqing'])
+  assert.deepEqual(listed('北京大师赛 M'), ['aurora', 'cau-mountain-sea', 'haoye', 'vector-x', 'i-kid', 'sc-rob-x', 'thmos', 'yuxin-zhanqing'])
+  assert.deepEqual(listed('Power Intelligence'), ['power-intelligence'])
+  assert.deepEqual(listed('普瓦智能'), ['power-intelligence'])
+  assert.deepEqual(listed('', 'beijing-2025'), ['cau-mountain-sea', 'geohbots', 'vector-x', 'i-kid', 'power-intelligence', 'thu-hephaestus', 'water'])
   assert.deepEqual(listed('中型组'), listed('', '', 'Middle'))
   assert.ok(Object.values(badges(dom['#listing'].innerHTML)).every(d => d === 'M'))
   assert.doesNotMatch(dom['#listing'].innerHTML, /2025|2024|2023/)
@@ -332,9 +340,9 @@ for (const lang of ['zh', 'en']) {
   assert.doesNotMatch(dom['#listing'].innerHTML, /Foundation/)
   assert.deepEqual(listed('长沙 L Foundation'), changsha)
   assert.deepEqual(listed('Advanced L', 'changsha'), advanced)
-  assert.deepEqual(listed('3v3'), changsha)
-  assert.deepEqual(listed('5v5'), advanced)
-  assert.deepEqual(listed('5对5'), advanced)
+  assert.deepEqual(listed('3v3'), ['bigherox', 'cau-mountain-sea', 'geohbots', 'hrt', 'vector-x', 'i-kid', 'jlu-aim', 'water'])
+  assert.deepEqual(listed('5v5'), ['bigherox', 'cau-mountain-sea', 'i-kid', 'jlu-aim', 'power-intelligence', 'thu-hephaestus', 'water'])
+  assert.deepEqual(listed('5对5'), ['bigherox', 'cau-mountain-sea', 'i-kid', 'jlu-aim', 'power-intelligence', 'thu-hephaestus', 'water'])
   assert.deepEqual(listed('Advanced', 'changsha', 'Foundation'), [])
   assert.deepEqual(listed('CSN'), ['bigherox', 'jlu-aim'])
   assert.deepEqual(listed('浙江大学 M', 'macao'), ['zjudancer'])
@@ -479,6 +487,33 @@ for (const lang of ['zh', 'en']) {
         }
       }
     }
+    if (ev === 'tianjin') {
+      assert.equal(matchRows(), 32)
+      assert.equal((dom['#listing'].innerHTML.match(/class="extra-time"/g) || []).length, 1)
+      assert.match(dom['#listing'].innerHTML, /TJArk/)
+      assert.match(dom['#listing'].innerHTML, /CAU Mountain&amp;Sea<\/span><b>3:2<\/b><span>KURA/)
+    }
+    if (ev === 'beijing') {
+      assert.equal(matchRows(), 22)
+      assert.match(dom['#listing'].innerHTML, /Nongda Qinghe/)
+      assert.match(dom['#listing'].innerHTML, /D\.D\.fantasy/)
+      assert.match(dom['#listing'].innerHTML, /Aurora/)
+    }
+    if (ev === 'beijing-2025') {
+      assert.equal(rowsShown(), 8)
+      assert.equal(matchRows(), 39)
+      const headings = Array.from(dom['#listing'].innerHTML.matchAll(/<h3>([^<]+)<\/h3>/g), m => m[1])
+      assert.deepEqual(headings, ['AdultSize · Foundation (3v3)', 'AdultSize · Advanced (5v5)'])
+      assert.match(dom['#listing'].innerHTML, /Power Intelligence|普瓦智能/)
+      assert.match(dom['#listing'].innerHTML, /CAU_COE/)
+      assert.match(dom['#listing'].innerHTML, /HTWK Robots \+ Nao Devils<\/span><b>0:1<\/b><span>Hephaestus/)
+      listed('', ev, 'Foundation')
+      assert.equal(rowsShown(), 4)
+      assert.equal(matchRows(), 13)
+      listed('', ev, 'Advanced')
+      assert.equal(rowsShown(), 4)
+      assert.equal(matchRows(), 26)
+    }
     if (ev === 'china') {
       assert.equal(matchRows(), 36)
       assert.equal((dom['#listing'].innerHTML.match(/class="extra-time"/g) || []).length, 3)
@@ -540,7 +575,7 @@ for (const lang of ['zh', 'en']) {
   check('team/sdu-robocat')
   assert.match(dom['#main'].innerHTML, /7:7 · (加时|ET) 2:3.*SDU RoboCat<\/td><td><b>9:10<\/b><\/td><td>THMOS/)
   check('team/thu-hephaestus')
-  assert.match(dom['#main'].innerHTML, /#results\/world-2025.*#results\/germany-2025.*#results\/world-2024/)
+  assert.match(dom['#main'].innerHTML, /#results\/beijing-2025.*#results\/world-2025.*#results\/germany-2025.*#results\/world-2024/)
   assert.match(dom['#main'].innerHTML, /Hephaestus<\/td><td><b>9:0<\/b><\/td><td>Sweaty/)
   assert.match(dom['#main'].innerHTML, /仅收录决赛比分|Only the final is listed/)
 
@@ -566,5 +601,15 @@ for (const lang of ['zh', 'en']) {
     assert.match(dom['#main'].innerHTML, /Advanced \(5v5\)/)
     assert.match(dom['#main'].innerHTML, /Foundation \(3v3\)/)
   }
+  for (const id of ['i-kid', 'water']) {
+    check('team/' + id)
+    assert.match(dom['#main'].innerHTML, /Blaze<\/td><td><b>2:3<\/b><\/td><td>SPQR Team/)
+    assert.match(dom['#main'].innerHTML, /Blaze<\/td><td><b>0:3<\/b><\/td><td>CAU_COE/)
+  }
+  check('team/vector-x')
+  assert.match(dom['#main'].innerHTML, /i-Know Team<\/td><td><b>0:4<\/b><\/td><td>CAU Mountain&amp;Sea/)
+  check('team/power-intelligence')
+  assert.match(dom['#main'].innerHTML, lang === 'zh' ? /普瓦智能/ : /Power Intelligence/)
+  assert.match(dom['#main'].innerHTML, /Power Intelligence<\/td><td><b>3:0<\/b><\/td><td>Dutch Nao Team/)
   console.log(lang, 'OK')
 }

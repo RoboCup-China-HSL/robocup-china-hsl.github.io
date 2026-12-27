@@ -29,7 +29,10 @@ HSL.roster = {
     "hust": "https://news.hust.edu.cn/info/1003/58507.htm",
     "thu": "https://www.au.tsinghua.edu.cn/en/info/1062/3578.htm",
     "booster": "https://newshub.medianet.com.au/2026/07/booster-robotics-humanoid-robots-claim-all-championship-titles-at-robocup-2026/161350/",
-    "brand": "https://robocupkorea.org/en"
+    "brand": "https://robocupkorea.org/en",
+    "tianjinSchedule": "https://docs.qq.com/sheet/DU1huZ1dkZ29PaWxC?tab=xhxv9f",
+    "beijingSchedule": "https://docs.qq.com/sheet/DU2pYZ0NJSXRGUEhv?tab=000002",
+    "beijing2025Scores": "https://docs.qq.com/s/6r7uzW2oSIiXYa0ef9Yhtq"
   },
   "upcoming": [
     {
@@ -436,11 +439,250 @@ HSL.roster = {
       "url": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf",
       "reports": [
         [
+          "天津邀请赛赛程与比分",
+          "Tianjin schedule and scores",
+          "https://docs.qq.com/sheet/DU1huZ1dkZ29PaWxC?tab=xhxv9f"
+        ],
+        [
           "天津邀请赛获奖名单（PDF）",
           "Tianjin award list (PDF)",
           "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf"
         ]
-      ]
+      ],
+      "games": {
+        "Small": [
+          [
+            "Round robin",
+            "HRT",
+            "7:0",
+            "SEU-Unirobot",
+            "05/29 10:00"
+          ],
+          [
+            "Round robin",
+            "PPT",
+            "1:1",
+            "Jinnan Vitality Team",
+            "05/29 14:00"
+          ],
+          [
+            "Round robin",
+            "HRT",
+            "3:0",
+            "Jinnan Vitality Team",
+            "05/29 15:30"
+          ],
+          [
+            "Round robin",
+            "PPT",
+            "0:0",
+            "SEU-Unirobot",
+            "05/29 17:00"
+          ],
+          [
+            "Round robin",
+            "HRT",
+            "1:1",
+            "PPT",
+            "05/30 11:15"
+          ],
+          [
+            "Round robin",
+            "Jinnan Vitality Team",
+            "0:0",
+            "SEU-Unirobot",
+            "05/30 13:30"
+          ],
+          [
+            "Semi-Final",
+            "HRT",
+            "7:0",
+            "SEU-Unirobot",
+            "05/30 15:00"
+          ],
+          [
+            "Semi-Final",
+            "PPT",
+            "0:1",
+            "Jinnan Vitality Team",
+            "05/30 16:30"
+          ],
+          [
+            "Third",
+            "PPT",
+            "2:0",
+            "SEU-Unirobot",
+            "05/31 09:00"
+          ],
+          [
+            "Final",
+            "Jinnan Vitality Team",
+            "0:3",
+            "HRT",
+            "05/31 10:30"
+          ]
+        ],
+        "Middle": [
+          [
+            "Round robin",
+            "RFC-Tsudanuma",
+            "0:0",
+            "CAU Mountain&Sea",
+            "05/29 10:30"
+          ],
+          [
+            "Round robin",
+            "550W",
+            "1:4",
+            "HTWK Robots",
+            "05/29 14:30"
+          ],
+          [
+            "Round robin",
+            "CAU Mountain&Sea",
+            "0:0",
+            "Starkit",
+            "05/29 16:00"
+          ],
+          [
+            "Round robin",
+            "550W",
+            "3:0",
+            "RFC-Tsudanuma",
+            "05/29 17:30"
+          ],
+          [
+            "Round robin",
+            "550W",
+            "1:0",
+            "CAU Mountain&Sea",
+            "05/30 10:45"
+          ],
+          [
+            "Round robin",
+            "550W",
+            "1:0",
+            "Starkit",
+            "05/30 14:30"
+          ],
+          [
+            "Round robin",
+            "HTWK Robots",
+            "4:3",
+            "CAU Mountain&Sea",
+            "05/30 16:00"
+          ],
+          [
+            "Semi-Final",
+            "550W",
+            "2:1",
+            "CAU Mountain&Sea",
+            "05/31 09:00"
+          ],
+          [
+            "Third",
+            "Starkit",
+            "0:4",
+            "CAU Mountain&Sea",
+            "05/31 10:30"
+          ],
+          [
+            "Final",
+            "HTWK Robots",
+            "5:1",
+            "550W",
+            "05/31 12:00"
+          ]
+        ],
+        "Large": [
+          [
+            "Group A",
+            "CAU Mountain&Sea",
+            "0:0",
+            "TJArk",
+            "05/29 09:30"
+          ],
+          [
+            "Group B",
+            "SJTU-SZSH1",
+            "0:2",
+            "KURA",
+            "05/29 11:00"
+          ],
+          [
+            "Group A",
+            "SJTU-SZSH",
+            "0:0",
+            "TJArk",
+            "05/29 13:30"
+          ],
+          [
+            "Group B",
+            "DUT_Future",
+            "0:0",
+            "KURA",
+            "05/29 15:00"
+          ],
+          [
+            "Group A",
+            "CAU Mountain&Sea",
+            "0:1",
+            "SJTU-SZSH",
+            "05/29 16:30"
+          ],
+          [
+            "Group B",
+            "SJTU-SZSH1",
+            "0:5",
+            "DUT_Future",
+            "05/30 11:00"
+          ],
+          [
+            "Play-In",
+            "TJArk",
+            "0:1",
+            "SJTU-SZSH1",
+            "05/30 13:15"
+          ],
+          [
+            "Play-In",
+            "CAU Mountain&Sea",
+            "3:2",
+            "KURA",
+            "05/30 14:45",
+            "2:2",
+            "1:0"
+          ],
+          [
+            "Semi-Final",
+            "SJTU-SZSH",
+            "1:0",
+            "SJTU-SZSH1",
+            "05/30 16:15"
+          ],
+          [
+            "Semi-Final",
+            "DUT_Future",
+            "2:8",
+            "CAU Mountain&Sea",
+            "05/30 17:45"
+          ],
+          [
+            "Third",
+            "SJTU-SZSH1",
+            "0:6",
+            "DUT_Future",
+            "05/31 09:00"
+          ],
+          [
+            "Final",
+            "SJTU-SZSH",
+            "0:5",
+            "CAU Mountain&Sea",
+            "05/31 10:30"
+          ]
+        ]
+      }
     },
     "incheon": {
       "season": 2026,
@@ -494,6 +736,11 @@ HSL.roster = {
       "url": "https://bjm2026.robocupap.org/wp-content/2026/2A1.%20RCAP-BJM_Award_Major_Humanoid.pdf",
       "reports": [
         [
+          "北京大师赛赛程与比分",
+          "Beijing Masters schedule and scores",
+          "https://docs.qq.com/sheet/DU2pYZ0NJSXRGUEhv?tab=000002"
+        ],
+        [
           "北京大师赛获奖名单（PDF）",
           "Beijing Masters awards (PDF)",
           "https://bjm2026.robocupap.org/wp-content/2026/2A1.%20RCAP-BJM_Award_Major_Humanoid.pdf"
@@ -503,7 +750,167 @@ HSL.roster = {
           "International tournament results",
           "https://hsl.robocup.org/rcap-beijing-masters-2026/"
         ]
-      ]
+      ],
+      "games": {
+        "Middle": [
+          [
+            "Round of 16",
+            "Aurora",
+            "17:0",
+            "Starkit",
+            "08/24 14:50"
+          ],
+          [
+            "Round of 16",
+            "CAU Mountain&Sea",
+            "1:21",
+            "B-Human",
+            "08/24 14:50"
+          ],
+          [
+            "Round of 16",
+            "HyperYe",
+            "7:0",
+            "Team RoboRoos",
+            "08/24 16:15"
+          ],
+          [
+            "Round of 16",
+            "550W",
+            "1:0",
+            "RFC Tsudanuma",
+            "08/24 16:15"
+          ],
+          [
+            "Round of 16",
+            "Yuxin Zhanqing",
+            "6:2",
+            "Inha-United",
+            "08/24 20:40"
+          ],
+          [
+            "Round of 16",
+            "I-Kid",
+            "1:9",
+            "HTWK Robots",
+            "08/24 20:40"
+          ],
+          [
+            "Round of 16",
+            "SC ROB-X",
+            "1:11",
+            "whIRLwind Amsterdam",
+            "08/24 21:20"
+          ],
+          [
+            "Round of 16",
+            "Haoye",
+            "6:2",
+            "Badger Bots",
+            "08/24 21:20"
+          ],
+          [
+            "Quarter-Final",
+            "Aurora",
+            "1:21",
+            "B-Human",
+            "08/25 14:00"
+          ],
+          [
+            "Quarter-Final",
+            "HyperYe",
+            "4:3",
+            "550W",
+            "08/25 14:00"
+          ],
+          [
+            "Quarter-Final",
+            "Yuxin Zhanqing",
+            "0:10",
+            "HTWK Robots",
+            "08/25 15:10"
+          ],
+          [
+            "Quarter-Final",
+            "whIRLwind Amsterdam",
+            "11:0",
+            "Haoye",
+            "08/25 15:10"
+          ],
+          [
+            "Semi-Final",
+            "B-Human",
+            "24:0",
+            "HyperYe",
+            "08/26 14:00"
+          ],
+          [
+            "Third",
+            "HyperYe",
+            "1:3",
+            "whIRLwind Amsterdam",
+            "08/26 15:30"
+          ]
+        ],
+        "Large": [
+          [
+            "Quarter-Final",
+            "Hephaestus",
+            "14:1",
+            "Robotedge",
+            "08/23 14:50"
+          ],
+          [
+            "Quarter-Final",
+            "Nongda Qinghe",
+            "8:3",
+            "KURA PUMAS",
+            "08/23 14:50"
+          ],
+          [
+            "Quarter-Final",
+            "Blaze",
+            "2:3",
+            "SPQR Team",
+            "08/23 19:00"
+          ],
+          [
+            "Quarter-Final",
+            "D.D.fantasy",
+            "6:4",
+            "BRAZIL-BART LAB",
+            "08/23 19:00"
+          ],
+          [
+            "Semi-Final",
+            "Hephaestus",
+            "7:1",
+            "Nongda Qinghe",
+            "08/25 20:10"
+          ],
+          [
+            "Semi-Final",
+            "SPQR Team",
+            "9:1",
+            "D.D.fantasy",
+            "08/25 20:10"
+          ],
+          [
+            "Third",
+            "Nongda Qinghe",
+            "15:1",
+            "D.D.fantasy",
+            "08/25 20:50"
+          ],
+          [
+            "Final",
+            "Hephaestus",
+            "10:1",
+            "SPQR Team",
+            "08/26 19:35"
+          ]
+        ]
+      }
     },
     "italy": {
       "season": 2026,
@@ -862,6 +1269,315 @@ HSL.roster = {
             "1:3",
             "CSN",
             "12/19 19:30"
+          ]
+        ]
+      }
+    },
+    "beijing-2025": {
+      "season": 2025,
+      "series": "rcap",
+      "rcapSuffix": [
+        "大师赛",
+        " Masters"
+      ],
+      "dates": [
+        "8 月 14–17 日",
+        "14–17 Aug"
+      ],
+      "venue": [
+        "北京",
+        "Beijing"
+      ],
+      "country": [
+        "中国",
+        "China"
+      ],
+      "regional": true,
+      "calendarRoute": "results/beijing-2025",
+      "url": "https://docs.qq.com/s/6r7uzW2oSIiXYa0ef9Yhtq",
+      "reports": [
+        [
+          "2025 北京大师赛赛程与比分",
+          "2025 Beijing Masters schedule and scores",
+          "https://docs.qq.com/s/6r7uzW2oSIiXYa0ef9Yhtq"
+        ]
+      ],
+      "games": {
+        "Foundation": [
+          [
+            "Group A",
+            "CAU Mountain&Sea",
+            "4:0",
+            "i-Know Team",
+            "08/15 09:00"
+          ],
+          [
+            "Group A",
+            "CAU Mountain&Sea",
+            "4:1",
+            "KURA",
+            "08/15 10:20"
+          ],
+          [
+            "Group A",
+            "i-Know Team",
+            "1:4",
+            "KURA",
+            "08/15 15:00"
+          ],
+          [
+            "Group A",
+            "CAU Mountain&Sea",
+            "6:1",
+            "RoboFEI",
+            "08/15 15:40"
+          ],
+          [
+            "Group A",
+            "i-Know Team",
+            "0:3",
+            "RoboFEI",
+            "08/15 16:20"
+          ],
+          [
+            "Group B",
+            "GeoHBots",
+            "5:0",
+            "I-Kid",
+            "08/16 09:00"
+          ],
+          [
+            "Group B",
+            "GeoHBots",
+            "1:5",
+            "Sweaty",
+            "08/16 10:20"
+          ],
+          [
+            "Group B",
+            "I-Kid",
+            "2:5",
+            "Sweaty",
+            "08/16 15:00"
+          ],
+          [
+            "Group B",
+            "GeoHBots",
+            "5:1",
+            "BART LAB",
+            "08/16 15:40"
+          ],
+          [
+            "Group B",
+            "I-Kid",
+            "1:7",
+            "BART LAB",
+            "08/16 16:20"
+          ],
+          [
+            "Semi-Final",
+            "CAU Mountain&Sea",
+            "5:3",
+            "GeoHBots",
+            "08/17 09:00"
+          ],
+          [
+            "Third",
+            "GeoHBots",
+            "4:2",
+            "KURA",
+            "08/17 10:20"
+          ],
+          [
+            "Final",
+            "CAU Mountain&Sea",
+            "3:0",
+            "Sweaty",
+            "08/17 11:00"
+          ]
+        ],
+        "Advanced": [
+          [
+            "Round robin",
+            "Blaze",
+            "4:2",
+            "Power Intelligence",
+            "08/15 09:00"
+          ],
+          [
+            "Round robin",
+            "CAU_COE",
+            "6:1",
+            "rUNSWift + Nubots",
+            "08/15 10:00"
+          ],
+          [
+            "Round robin",
+            "Dutch Nao Team",
+            "0:2",
+            "Hephaestus",
+            "08/15 10:00"
+          ],
+          [
+            "Round robin",
+            "RoboErectus",
+            "1:2",
+            "Power Intelligence",
+            "08/15 11:10"
+          ],
+          [
+            "Round robin",
+            "HTWK Robots + Nao Devils",
+            "6:0",
+            "Blaze",
+            "08/15 11:10"
+          ],
+          [
+            "Round robin",
+            "RoboErectus",
+            "0:2",
+            "Hephaestus",
+            "08/15 15:00"
+          ],
+          [
+            "Round robin",
+            "CAU_COE",
+            "5:0",
+            "Power Intelligence",
+            "08/15 16:00"
+          ],
+          [
+            "Round robin",
+            "rUNSWift + Nubots",
+            "0:2",
+            "Blaze",
+            "08/15 16:00"
+          ],
+          [
+            "Round robin",
+            "HTWK Robots + Nao Devils",
+            "5:0",
+            "Hephaestus",
+            "08/15 17:00"
+          ],
+          [
+            "Round robin",
+            "HTWK Robots + Nao Devils",
+            "4:2",
+            "CAU_COE",
+            "08/16 09:00"
+          ],
+          [
+            "Round robin",
+            "Blaze",
+            "0:5",
+            "Hephaestus",
+            "08/16 10:00"
+          ],
+          [
+            "Round robin",
+            "Power Intelligence",
+            "3:0",
+            "Dutch Nao Team",
+            "08/16 10:00"
+          ],
+          [
+            "Round robin",
+            "RoboErectus",
+            "1:8",
+            "CAU_COE",
+            "08/16 11:10"
+          ],
+          [
+            "Round robin",
+            "Power Intelligence",
+            "1:3",
+            "Hephaestus",
+            "08/16 15:00"
+          ],
+          [
+            "Round robin",
+            "CAU_COE",
+            "0:3",
+            "Blaze",
+            "08/16 15:00"
+          ],
+          [
+            "Round robin",
+            "HTWK Robots + Nao Devils",
+            "8:1",
+            "Power Intelligence",
+            "08/16 16:00"
+          ],
+          [
+            "Round robin",
+            "CAU_COE",
+            "0:2",
+            "Hephaestus",
+            "08/16 17:00"
+          ],
+          [
+            "Round robin",
+            "RoboErectus",
+            "2:3",
+            "Blaze",
+            "08/16 17:00"
+          ],
+          [
+            "Round robin",
+            "rUNSWift + Nubots",
+            "3:1",
+            "Power Intelligence",
+            "08/17 09:00"
+          ],
+          [
+            "Round robin",
+            "Blaze",
+            "3:0",
+            "Dutch Nao Team",
+            "08/17 09:00"
+          ],
+          [
+            "Round robin",
+            "rUNSWift + Nubots",
+            "0:3",
+            "Hephaestus",
+            "08/17 10:00"
+          ],
+          [
+            "Round robin",
+            "CAU_COE",
+            "5:1",
+            "Dutch Nao Team",
+            "08/17 10:00"
+          ],
+          [
+            "Semi-Final",
+            "HTWK Robots + Nao Devils",
+            "3:0",
+            "CAU_COE",
+            "08/17 11:10"
+          ],
+          [
+            "Semi-Final",
+            "Hephaestus",
+            "1:0",
+            "Blaze",
+            "08/17 11:10"
+          ],
+          [
+            "Third",
+            "CAU_COE",
+            "3:0",
+            "Blaze",
+            "08/17 15:10"
+          ],
+          [
+            "Final",
+            "HTWK Robots + Nao Devils",
+            "0:1",
+            "Hephaestus",
+            "08/17 15:10"
           ]
         ]
       }
@@ -1731,6 +2447,48 @@ HSL.roster = {
       "en": "SEU-Unirobot",
       "school": "东南大学",
       "uni": "Southeast University"
+    },
+    "tjark": {
+      "cn": "同济方舟队",
+      "en": "TJArk",
+      "school": "同济大学",
+      "uni": "Tongji University"
+    },
+    "dd-fantasy": {
+      "cn": "D.D.fantasy",
+      "en": "D.D.fantasy",
+      "school": "北京信息科技大学",
+      "uni": "Beijing Information Science and Technology University"
+    },
+    "aurora": {
+      "cn": "极光队",
+      "en": "Aurora",
+      "school": "北京市海淀区教师进修学校附属实验学校",
+      "uni": "Experimental School Affiliated to Haidian Teachers Training College"
+    },
+    "yuxin-zhanqing": {
+      "cn": "育新战擎队",
+      "en": "Yuxin Zhanqing",
+      "school": "首都师范大学附属育新学校",
+      "uni": "Yuxin School Attached to Capital Normal University"
+    },
+    "haoye": {
+      "cn": "好耶战队",
+      "en": "Haoye",
+      "school": "中央民族大学附属中学",
+      "uni": "High School Affiliated to Minzu University of China"
+    },
+    "sc-rob-x": {
+      "cn": "SC ROB-X",
+      "en": "SC ROB-X",
+      "school": "首都师范大学附属中学科学城学校",
+      "uni": "Capital Normal University High School Science City School"
+    },
+    "power-intelligence": {
+      "cn": "普瓦智能",
+      "en": "Power Intelligence",
+      "school": "清华大学",
+      "uni": "Tsinghua University"
     }
   },
   "rows": [
@@ -2005,7 +2763,16 @@ HSL.roster = {
       "entry": "HRT",
       "division": "Small",
       "result": "1",
-      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf"
+      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf",
+      "pool": [
+        "循环赛第 1 · 7 分",
+        "1st in round robin · 7 pts"
+      ],
+      "record": [
+        4,
+        1,
+        0
+      ]
     },
     {
       "id": "tianjin-cau-mountain-sea-middle-CAUMountainSea",
@@ -2014,7 +2781,16 @@ HSL.roster = {
       "entry": "CAU Mountain&Sea",
       "division": "Middle",
       "result": "3",
-      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf"
+      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf",
+      "pool": [
+        "循环赛第 3 · 2 分",
+        "3rd in round robin · 2 pts"
+      ],
+      "record": [
+        1,
+        2,
+        3
+      ]
     },
     {
       "id": "tianjin-cau-mountain-sea-large-CAUMountainSea",
@@ -2023,7 +2799,16 @@ HSL.roster = {
       "entry": "CAU Mountain&Sea",
       "division": "Large",
       "result": "1",
-      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf"
+      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf",
+      "pool": [
+        "A 组第 3 · 1 分",
+        "Group A 3rd · 1 pt"
+      ],
+      "record": [
+        3,
+        1,
+        1
+      ]
     },
     {
       "id": "incheon-whuai-invic-small-Invic",
@@ -2774,7 +3559,16 @@ HSL.roster = {
       "entry": "SJTU-SZSH",
       "result": "2",
       "event": "tianjin",
-      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf"
+      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf",
+      "pool": [
+        "A 组第 1 · 4 分",
+        "Group A 1st · 4 pts"
+      ],
+      "record": [
+        2,
+        1,
+        1
+      ]
     },
     {
       "id": "tianjin-SJTU-SZSH1",
@@ -2783,7 +3577,16 @@ HSL.roster = {
       "entry": "SJTU-SZSH1",
       "result": "4",
       "event": "tianjin",
-      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf"
+      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf",
+      "pool": [
+        "B 组第 3 · 0 分",
+        "Group B 3rd · 0 pts"
+      ],
+      "record": [
+        1,
+        0,
+        4
+      ]
     },
     {
       "id": "macao-hcl",
@@ -2825,7 +3628,16 @@ HSL.roster = {
       "entry": "Jinnan Vitality Team",
       "division": "Small",
       "result": "2",
-      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf"
+      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf",
+      "pool": [
+        "循环赛第 3 · 2 分",
+        "3rd in round robin · 2 pts"
+      ],
+      "record": [
+        1,
+        2,
+        2
+      ]
     },
     {
       "id": "tianjin-ppt-small",
@@ -2834,7 +3646,16 @@ HSL.roster = {
       "entry": "PPT",
       "division": "Small",
       "result": "3",
-      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf"
+      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf",
+      "pool": [
+        "循环赛第 2 · 3 分",
+        "2nd in round robin · 3 pts"
+      ],
+      "record": [
+        1,
+        3,
+        1
+      ]
     },
     {
       "id": "tianjin-seu-unirobot-small",
@@ -2843,7 +3664,16 @@ HSL.roster = {
       "entry": "SEU-Unirobot",
       "division": "Small",
       "result": "4",
-      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf"
+      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf",
+      "pool": [
+        "循环赛第 4 · 2 分",
+        "4th in round robin · 2 pts"
+      ],
+      "record": [
+        0,
+        2,
+        3
+      ]
     },
     {
       "id": "tianjin-thmos-middle",
@@ -2852,7 +3682,16 @@ HSL.roster = {
       "entry": "550W",
       "division": "Middle",
       "result": "2",
-      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf"
+      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf",
+      "pool": [
+        "循环赛第 2 · 9 分",
+        "2nd in round robin · 9 pts"
+      ],
+      "record": [
+        4,
+        0,
+        2
+      ]
     },
     {
       "id": "tianjin-dut-future-large",
@@ -2861,7 +3700,16 @@ HSL.roster = {
       "entry": "DUT_Future",
       "division": "Large",
       "result": "3",
-      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf"
+      "evidence": "https://tji2026.robocupap.org/wp-content/awards/5A.%20RCAP-TJI2026_Award_Major_Humanoid.pdf",
+      "pool": [
+        "B 组第 1 · 4 分",
+        "Group B 1st · 4 pts"
+      ],
+      "record": [
+        2,
+        1,
+        1
+      ]
     },
     {
       "id": "incheon-geohbots-small",
@@ -3149,10 +3997,11 @@ HSL.roster = {
       "id": "beijing-cau-mountain-sea-large",
       "team": "cau-mountain-sea",
       "event": "beijing",
-      "entry": "Mountain&Sea",
+      "entry": "Nongda Qinghe",
       "division": "Large",
       "result": "3",
-      "evidence": "https://bjm2026.robocupap.org/wp-content/2026/2A1.%20RCAP-BJM_Award_Major_Humanoid.pdf"
+      "evidence": "https://bjm2026.robocupap.org/wp-content/2026/2A1.%20RCAP-BJM_Award_Major_Humanoid.pdf",
+      "cn": "农大青禾队"
     },
     {
       "id": "changsha-csn-5v5",
@@ -3498,6 +4347,271 @@ HSL.roster = {
         6
       ],
       "evidence": "https://humanoid.robocup.org/wp-content/uploads/image-70.png"
+    },
+    {
+      "id": "tianjin-tjark-large",
+      "team": "tjark",
+      "event": "tianjin",
+      "division": "Large",
+      "entry": "TJArk",
+      "result": "5–6",
+      "pool": [
+        "A 组第 2 · 2 分",
+        "Group A 2nd · 2 pts"
+      ],
+      "record": [
+        0,
+        2,
+        1
+      ],
+      "evidence": "https://docs.qq.com/sheet/DU1huZ1dkZ29PaWxC?tab=xhxv9f"
+    },
+    {
+      "id": "beijing-550w-middle",
+      "team": "thmos",
+      "event": "beijing",
+      "division": "Middle",
+      "entry": "550W",
+      "result": "Quarter-finals",
+      "evidence": "https://docs.qq.com/sheet/DU2pYZ0NJSXRGUEhv?tab=000002"
+    },
+    {
+      "id": "beijing-cau-mountain-sea-middle",
+      "team": "cau-mountain-sea",
+      "event": "beijing",
+      "division": "Middle",
+      "cn": "中国农业大学山海队",
+      "entry": "CAU Mountain&Sea",
+      "result": "Round of 16",
+      "evidence": "https://docs.qq.com/sheet/DU2pYZ0NJSXRGUEhv?tab=000002"
+    },
+    {
+      "id": "beijing-i-kid-middle",
+      "team": "i-kid",
+      "event": "beijing",
+      "division": "Middle",
+      "entry": "I-Kid",
+      "result": "Round of 16",
+      "evidence": "https://docs.qq.com/sheet/DU2pYZ0NJSXRGUEhv?tab=000002"
+    },
+    {
+      "id": "beijing-aurora-middle",
+      "team": "aurora",
+      "event": "beijing",
+      "division": "Middle",
+      "cn": "极光队",
+      "entry": "Aurora",
+      "result": "Quarter-finals",
+      "evidence": "https://docs.qq.com/sheet/DU2pYZ0NJSXRGUEhv?tab=000002"
+    },
+    {
+      "id": "beijing-yuxin-zhanqing-middle",
+      "team": "yuxin-zhanqing",
+      "event": "beijing",
+      "division": "Middle",
+      "cn": "育新战擎队",
+      "entry": "Yuxin Zhanqing",
+      "result": "Quarter-finals",
+      "evidence": "https://docs.qq.com/sheet/DU2pYZ0NJSXRGUEhv?tab=000002"
+    },
+    {
+      "id": "beijing-haoye-middle",
+      "team": "haoye",
+      "event": "beijing",
+      "division": "Middle",
+      "cn": "好耶战队",
+      "entry": "Haoye",
+      "result": "Quarter-finals",
+      "evidence": "https://docs.qq.com/sheet/DU2pYZ0NJSXRGUEhv?tab=000002"
+    },
+    {
+      "id": "beijing-sc-rob-x-middle",
+      "team": "sc-rob-x",
+      "event": "beijing",
+      "division": "Middle",
+      "cn": "SC ROB-X队",
+      "entry": "SC ROB-X",
+      "result": "Round of 16",
+      "evidence": "https://docs.qq.com/sheet/DU2pYZ0NJSXRGUEhv?tab=000002"
+    },
+    {
+      "id": "beijing-dd-fantasy-large",
+      "team": "dd-fantasy",
+      "event": "beijing",
+      "division": "Large",
+      "entry": "D.D.fantasy",
+      "result": "4",
+      "evidence": "https://docs.qq.com/sheet/DU2pYZ0NJSXRGUEhv?tab=000002"
+    },
+    {
+      "id": "beijing-blaze-large",
+      "event": "beijing",
+      "division": "Large",
+      "cn": "光炽",
+      "entry": "Blaze",
+      "result": "Quarter-finals",
+      "teams": [
+        "i-kid",
+        "water"
+      ],
+      "evidence": "https://docs.qq.com/sheet/DU2pYZ0NJSXRGUEhv?tab=000002"
+    },
+    {
+      "id": "beijing-2025-cau-mountain-sea-foundation",
+      "event": "beijing-2025",
+      "team": "cau-mountain-sea",
+      "division": "AdultSize",
+      "configuration": "Foundation",
+      "entry": "CAU Mountain&Sea",
+      "result": "1",
+      "pool": [
+        "A 组第 1 · 9 分",
+        "Group A 1st · 9 pts"
+      ],
+      "record": [
+        5,
+        0,
+        0
+      ],
+      "evidence": "https://docs.qq.com/s/6r7uzW2oSIiXYa0ef9Yhtq"
+    },
+    {
+      "id": "beijing-2025-geohbots-foundation",
+      "event": "beijing-2025",
+      "team": "geohbots",
+      "division": "AdultSize",
+      "configuration": "Foundation",
+      "entry": "GeoHBots",
+      "result": "3",
+      "pool": [
+        "B 组第 2 · 6 分",
+        "Group B 2nd · 6 pts"
+      ],
+      "record": [
+        3,
+        0,
+        2
+      ],
+      "evidence": "https://docs.qq.com/s/6r7uzW2oSIiXYa0ef9Yhtq"
+    },
+    {
+      "id": "beijing-2025-i-know-foundation",
+      "event": "beijing-2025",
+      "team": "vector-x",
+      "division": "AdultSize",
+      "configuration": "Foundation",
+      "entry": "i-Know Team",
+      "result": "Group stage",
+      "pool": [
+        "A 组第 4 · 0 分",
+        "Group A 4th · 0 pts"
+      ],
+      "record": [
+        0,
+        0,
+        3
+      ],
+      "evidence": "https://docs.qq.com/s/6r7uzW2oSIiXYa0ef9Yhtq"
+    },
+    {
+      "id": "beijing-2025-i-kid-foundation",
+      "event": "beijing-2025",
+      "team": "i-kid",
+      "division": "AdultSize",
+      "configuration": "Foundation",
+      "entry": "I-Kid",
+      "result": "Group stage",
+      "pool": [
+        "B 组第 4 · 0 分",
+        "Group B 4th · 0 pts"
+      ],
+      "record": [
+        0,
+        0,
+        3
+      ],
+      "evidence": "https://docs.qq.com/s/6r7uzW2oSIiXYa0ef9Yhtq"
+    },
+    {
+      "id": "beijing-2025-thu-hephaestus-advanced",
+      "event": "beijing-2025",
+      "team": "thu-hephaestus",
+      "division": "AdultSize",
+      "configuration": "Advanced",
+      "entry": "Hephaestus",
+      "result": "1",
+      "pool": [
+        "循环赛第 2 · 18 分",
+        "2nd in round robin · 18 pts"
+      ],
+      "record": [
+        8,
+        0,
+        1
+      ],
+      "evidence": "https://docs.qq.com/s/6r7uzW2oSIiXYa0ef9Yhtq"
+    },
+    {
+      "id": "beijing-2025-cau-coe-advanced",
+      "event": "beijing-2025",
+      "team": "cau-mountain-sea",
+      "division": "AdultSize",
+      "configuration": "Advanced",
+      "entry": "CAU_COE",
+      "result": "3",
+      "pool": [
+        "循环赛第 4 · 12 分",
+        "4th in round robin · 12 pts"
+      ],
+      "record": [
+        5,
+        0,
+        4
+      ],
+      "evidence": "https://docs.qq.com/s/6r7uzW2oSIiXYa0ef9Yhtq"
+    },
+    {
+      "id": "beijing-2025-blaze-advanced",
+      "event": "beijing-2025",
+      "division": "AdultSize",
+      "configuration": "Advanced",
+      "cn": "光炽",
+      "entry": "Blaze",
+      "result": "4",
+      "pool": [
+        "循环赛第 3 · 15 分",
+        "3rd in round robin · 15 pts"
+      ],
+      "record": [
+        5,
+        0,
+        4
+      ],
+      "teams": [
+        "i-kid",
+        "water"
+      ],
+      "evidence": "https://docs.qq.com/s/6r7uzW2oSIiXYa0ef9Yhtq"
+    },
+    {
+      "id": "beijing-2025-power-intelligence-advanced",
+      "event": "beijing-2025",
+      "team": "power-intelligence",
+      "division": "AdultSize",
+      "configuration": "Advanced",
+      "cn": "普瓦智能",
+      "entry": "Power Intelligence",
+      "result": "6",
+      "pool": [
+        "循环赛第 6 · 6 分",
+        "6th in round robin · 6 pts"
+      ],
+      "record": [
+        2,
+        0,
+        5
+      ],
+      "evidence": "https://docs.qq.com/s/6r7uzW2oSIiXYa0ef9Yhtq"
     }
   ]
 };

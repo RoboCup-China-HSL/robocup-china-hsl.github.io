@@ -147,7 +147,7 @@ globalThis.HSL = globalThis.HSL || {};
     if (divs.some(d => d !== eventSize(d)) && !divs.includes('Middle')) divs.unshift('Middle');
     const groups = divs.map(d => [d, level(d)]);
     const configOptions = entries.some(r => r.configuration)
-      ? '<optgroup label="' + t('大型组赛制', 'Large configurations') + '">' +
+      ? '<optgroup label="' + t('赛制', 'Configurations') + '">' +
         qs('', Object.keys(configurations).map(key => [key, configurationLabel(key)])) + '</optgroup>'
       : '';
     return qs('', [['', t('全部组别', 'All divisions')], ...groups]) + configOptions;
@@ -198,10 +198,13 @@ globalThis.HSL = globalThis.HSL || {};
     const current = records.filter(r => isCurrentSeason(r.event));
     if (current.length) currentSeasonRecords.set(id, current);
   }
+  const allClubIds = Object.keys(clubs).sort((a, b) =>
+    clubs[a].en.localeCompare(clubs[b].en, 'en', { sensitivity: 'base', ignorePunctuation: true })
+  );
   const teamIds = [...currentSeasonRecords.keys()].sort((a, b) =>
     clubs[a].en.localeCompare(clubs[b].en, 'en', { sensitivity: 'base', ignorePunctuation: true })
   );
-  const teamSearch = new Map(teamIds.map(id => [id, norm([
+  const teamSearch = new Map(allClubIds.map(id => [id, norm([
     id,
     clubs[id].cn, clubs[id].en, clubs[id].school, clubs[id].uni,
     ...(clubs[id].aliases || []),
@@ -218,10 +221,11 @@ globalThis.HSL = globalThis.HSL || {};
     // Resolve event words before looking up teams so an empty result keeps the event's menu.
     // A location in an event name (e.g. China Open) can also occur in a school name.
     const eventWords = terms.filter((w, i) => Object.values(eventSearch).some(text => text.includes(w)) &&
-      (terms.includes('rcap') || terms[i + 1] === 'open' || !teamIds.some(id => teamSearch.get(id).includes(w))));
+      (terms.includes('rcap') || terms[i + 1] === 'open' || !allClubIds.some(id => teamSearch.get(id).includes(w))));
     const matchedEvents = new Set(event ? [event] : eventWords.length ? eventIds.filter(ev => eventWords.every(w => eventSearch[ev].includes(w))) : []);
+    const candidates = event || words.length ? allClubIds : teamIds;
     const teams = [];
-    for (const id of teamIds) {
+    for (const id of candidates) {
       const keywords = terms.filter(w => eventWords.includes(w) || !teamSearch.get(id).includes(w));
       const scoped = !!(event || keywords.length || sizes.length);
       const records = teamRecords.get(id);
@@ -245,7 +249,9 @@ globalThis.HSL = globalThis.HSL || {};
 
   function directoryDivisions(matchedEvents) {
     // Use whole events for the menu, even if the query found only one team.
-    const rows = seed.filter(r => (matchedEvents.size ? matchedEvents.has(r.event) : isCurrentSeason(r.event)) && participants(r).some(id => currentSeasonRecords.has(id)));
+    const rows = seed.filter(r => matchedEvents.size
+      ? matchedEvents.has(r.event) && participants(r).length
+      : isCurrentSeason(r.event) && participants(r).some(id => currentSeasonRecords.has(id)));
     if (rows.length && rows.every(r => r.configuration)) {
       return Object.keys(configurations).filter(key => rows.some(r => r.configuration === key)).map(key => [key, configurationLabel(key)]);
     }
@@ -255,7 +261,7 @@ globalThis.HSL = globalThis.HSL || {};
   function teamSummary({ id, entries, scoped }) {
     const club = clubs[id];
     const name = clubLink(id, club.en) + (!isEn() && club.cn !== club.en ? '<small>' + esc(club.cn) + '</small>' : '');
-    const badges = directorySizes(scoped ? entries : currentSeasonRecords.get(id)).map(d =>
+    const badges = directorySizes(scoped ? entries : currentSeasonRecords.get(id) || entries).map(d =>
       Object.hasOwn(stages, d) ? '<abbr title="' + level(d) + '">' + d[0] + '</abbr>' : '<span>' + d + '</span>'
     ).join('');
     const eventLabels = eventIds.map(ev => {
