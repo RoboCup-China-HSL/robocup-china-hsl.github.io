@@ -23,39 +23,36 @@ npm start
 
 ## 维护内容
 
+前端采用无构建单向分层结构（`roster.js` → `media.js` → `core.js` → `teams.js` → `app.js`），所有模块挂载在 `globalThis.HSL` 命名空间下，继续支持直接用浏览器通过 `file://` 打开：
+
 | 位置 | 内容 |
 | --- | --- |
-| [docs/index.html](./docs/index.html) | 中英文文案、赛历、导航和主样式 |
-| [docs/media.js](./docs/media.js) | 新闻、画廊顺序、中英文图注、来源与许可 |
-| [docs/roster.js](./docs/roster.js) | 队伍、参赛用名、名次、比分及来源 |
-| [docs/teams.js](./docs/teams.js) | 队名归并、分组筛选、搜索、主页与成绩表 |
-| [docs/teams.css](./docs/teams.css) | 队伍及成绩页的桌面和手机样式 |
-| [docs/photos](./docs/photos) 和 [docs/fonts](./docs/fonts) | 本站图片、标识、字体和字体许可文件 |
+| [docs/index.html](./docs/index.html) | 精简 HTML 入口壳文件 |
+| [docs/main.css](./docs/main.css) | 字体声明、主布局与响应式样式 |
+| [docs/teams.css](./docs/teams.css) | 队伍名录、成绩表与逐场比分样式 |
+| [docs/roster.js](./docs/roster.js) | 统一赛事元数据（`events`/`upcoming`/`links`/`currentSeason`）、队伍、成绩与比分 |
+| [docs/media.js](./docs/media.js) | 画廊顺序、中英文图注、预览图、图片来源与双语新闻数据 |
+| [docs/core.js](./docs/core.js) | 双语切换、DOM/HTML 辅助函数、导航图标与通用渲染工具 |
+| [docs/teams.js](./docs/teams.js) | 队名归并、分组筛选、搜索、队伍主页、赛历与成绩表逻辑 |
+| [docs/app.js](./docs/app.js) | 页眉页脚、页面路由、首屏按需轮播、灯箱与全局事件委托 |
+| [docs/photos](./docs/photos) 和 [docs/fonts](./docs/fonts) | 经 Web 优化的展示图、预览缩略图、标识与字体文件 |
 
-队伍名录按 `clubs` 中的英文名排序，每队只显示一次。添加参赛记录时，在 `rows` 中保留原始参赛名，用 `team` 指向固定的队伍 ID。联队用 `teams` 存放各成员队的 ID。例如，长沙的 CSN 在成绩表中占一行，BigHeroX 和 JLU AIM 的详情页都能查到这条记录。
+### 赛事与队伍维护
 
-中国赛页按年份切换，旧届赛事可直接访问 `#china/2025` 或 `#results/china-2025`。2023–2025 年中国赛均为 `KidSize`，赛事和队伍详情使用当年组别。历史赛历、报道链接和双方共享的比分维护在 `roster.chinaArchive`。外籍队伍用 `guest` 记录国别，仅列入比赛成绩。没有确切名次时留空，按赛报推定的名次标记 `inferred`。
+- **统一赛事配置**：所有赛事（当季赛事与历届归档）均维护在 [docs/roster.js](./docs/roster.js) 的 `HSL.roster.events` 中，包含 `season`、`series`、`dates`、`venue`、`country`、`reports`、`games` 等字段。新增赛事只需更新 `docs/roster.js`，赛历表、成绩筛选、年份切换与来源链接会自动同步。
+- **跨赛季切换**：中国队伍名录默认范围与组别徽章由 `HSL.roster.currentSeason`（当前为 `2026`）驱动；切换新赛季时无需改动 `teams.js` 逻辑代码。历史赛季（`season < currentSeason`）的参赛记录保留 `KidSize` 和 `AdultSize`，均不折算为 S、M、L。
+- **队伍与联队**：队伍名录按 `clubs` 中的英文名排序，每队只显示一次；曾用名/别名维护在各队的 `aliases` 字段。添加参赛记录时，在 `rows` 中保留原始参赛名，用 `team` 指向固定队伍 ID；联队用 `teams` 存放各成员队 ID（例如长沙 CSN 在成绩表中占一行，BigHeroX 与 JLU AIM 的详情页都能查到）。外籍队伍用 `guest` 记录国别，仅列入比赛成绩；按赛报推定的名次标记 `inferred`。
+- **比分与加时**：所有赛事的逐场比分统一存放在对应 `events[id].games` 中，按组别或赛制分组。每场前五项为阶段、队伍一、比分、队伍二和当地时间，打过加时的场次再附常规时间比分与加时比分，主比分为总分。队伍详情自动将本队得分放在前面。
+- **特殊组别与赛制**：澳门的 Major 和 U19 中型组归入 M；长沙的两种赛制归入大型组（`division: "Large"`），按 `configuration` 筛选 Foundation（3v3）与 Advanced（5v5）。
 
-世界杯页 `#world` 链接历届中国队成绩。2023–2025 年世界杯收录 10 条分组成绩及 53 场足球正赛，可按 `#results/world-2025` 的格式直接访问。每条参赛记录的 `pool` 为中英文循环赛排名，`record` 依次为胜、平、负场数。比赛按年份和组别存放在 `roster.worldArchive` 的 `games` 中，每场依次记录阶段、队伍一、比分、队伍二和当地时间。两支中国队交手只存一次。比分中的星号表示扩展点球。
+### 图片与新闻维护
 
-历届海外公开赛的成绩可在比赛成绩页和队伍详情中查询，赛事日历直接链接到国际官网。2025 年德国公开赛（`#results/germany-2025`）在 `roster.openArchive` 中收录了清华火神队的 AdultSize 冠军和决赛比分。仅有部分比分时，用 `note` 说明收录范围，未核实整届战绩时不填 `record`。
+- 画廊按 `galleryPhotos` 中的顺序显示，仅作新闻封面的图片放在 `photos` 中。照片的 `file` 指向经 Web 优化的高清展示图（长边上限 2400px），`preview` 指向宽 970px 的缩略图，供画廊、导航预览及移动端响应式加载；首屏轮播仅即时加载当前展示图，其余幻灯片按需预加载。
+- 新增高分辨率照片后，可运行 `npm run photos:optimize`（需本机安装 `ffmpeg` / `ffprobe`）自动压缩超大图并生成缺失的 `-preview.jpg`，随后在 [docs/media.js](./docs/media.js) 中更新 `ratio` 与 `preview`。
+- 新闻按日期从新到旧维护在 `HSL.media.stories` 中。照片来源见网页的“图片来源”栏目。
 
-`roster.games2026` 收录中国赛 36 场比分，以及中国队在德国公开赛 6 场、意大利公开赛 5 场、RCAP 澳门 12 场和长沙 19 场的比分。
-
-每场沿用世界杯的前五项，打过加时的场次再附常规时间比分和加时阶段比分，主比分为总分。长沙按 `Foundation` 和 `Advanced` 区分，其余按组别区分。队伍详情自动将本队得分放在前面，包括加时赛的分项比分。中国赛的三个原始对阵表链接见 `sources.chinaScores`。
-
-中国队伍名录暂以 2026 年参赛的 27 支队伍为范围。默认浏览或只搜索队名、曾用名、学校时，赛事列展示完整参赛历史，组别列只统计 2026 年实际参加的 S、M、L。2025 年及以前的参赛记录保留 `KidSize` 和 `AdultSize`，两者均不折算为 S、M、L。
-
-选择赛事或输入赛事、组别关键词后，组别和赛事列都只展示符合条件的参赛记录。同队参加多个组别时合并到一行。组别菜单根据相关赛事的实际记录生成，只有一个选项时隐藏。切换赛事时清除不适用的组别，清除筛选后恢复默认名录。
-
-澳门的 Major 和 U19 中型组都归入 M。长沙的两种赛制都归入大型组（`division: "Large"`），名录可按 `configuration` 筛选 Foundation（3v3）与 Advanced（5v5），两种赛制分别列出成绩。新增赛事时，同时更新 `docs/teams.js` 中的 `competitions` 和 `sourceFor`。
-
-画廊按 `galleryPhotos` 中的顺序显示。仅用作新闻封面的图片放在 `photos` 中，新闻与画廊可共用同一张图。照片的 `file` 指向原始文件，`ratio` 使用原图宽高。可选的 `preview` 仅供列表和导航预览，点击画廊图片即可查看原图。新闻按日期从新到旧维护在 `stories()` 中。
-
-修改后运行 `npm test`，再提交到 `main`。照片来源见网页的“图片来源”栏目。
+修改后运行 `npm test`，再提交到 `main`。
 
 ## 历史备份
 
-[第 3 版完整快照和原部署说明](https://github.com/RoboCup-China-HSL/robocup-china-hsl.github.io/tree/8f24d545317e782623caab151dba78e8ef086381) 保存了早期报名及审核实现。当前仓库中的 `site/`、`standalone/`、`snapshot/` 用于归档，不在 Pages 发布目录内，本地默认启动和容器也不会运行旧接口。
-
-运行 `npm run verify` 可校验原站 145 个文件，`npm run test:archive` 可使用临时测试数据检查旧版逻辑。备份时两张业务表均为空。仓库内容和历史在公开后均可访问，请勿提交个人资料、报名附件、数据库、密码或密钥。
+早期包含报名及审核接口的第 3 版动态站点（原 `site/`、`standalone/`、`snapshot/`）及未压缩原始照片已通过 Git 标签 `archive-v3`（以及原快照提交 [`8f24d545`](https://github.com/RoboCup-China-HSL/robocup-china-hsl.github.io/tree/8f24d545317e782623caab151dba78e8ef086381)）归档保存，主分支仅保留当前静态发布内容。仓库内容和历史在公开后均可访问，请勿提交个人资料、报名附件、数据库、密码或密钥。

@@ -9,7 +9,6 @@
   "scripts": {
     "start": "node scripts/serve.mjs",
     "test": "node scripts/test-pages.mjs",
-    "verify": "node standalone/verify.mjs",
-    "test:archive": "node --test standalone/test.mjs && cd site && node tests/portal.mjs && node tests/forms.mjs"
+    "photos:optimize": "node scripts/optimize-photos.mjs"
   }
 }
