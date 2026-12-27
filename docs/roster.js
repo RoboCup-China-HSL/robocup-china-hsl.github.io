@@ -128,8 +128,8 @@ HSL.roster = {
       "season": 2026,
       "series": "china",
       "dates": [
-        "5 月",
-        "May"
+        "5 月 2–4 日",
+        "2–4 May"
       ],
       "venue": [
         "北京",

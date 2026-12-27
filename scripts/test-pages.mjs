@@ -545,6 +545,7 @@ for (const lang of ['zh', 'en']) {
   assert.match(dom['#main'].innerHTML, /仅收录决赛比分|Only the final is listed/)
 
   check('events')
+  assert.match(dom['#main'].innerHTML, lang === 'zh' ? /<td>5 月 2–4 日<\/td><td><a class="" href="#china">2026 中国赛<\/a><\/td>/ : /<td>2–4 May<\/td><td><a class="" href="#china">RoboCup China Open 2026<\/a><\/td>/)
   const germanOpen = lang === 'zh' ? '2025 德国公开赛' : 'RoboCup German Open 2025'
   assert.ok(dom['#main'].innerHTML.includes('href="https://www.robocup.org/events/63" target="_blank" rel="noopener noreferrer">' + germanOpen + '</a>'))
   for (const [ev, path] of [['germany', '2026-robocup-german-open'], ['italy', 'robocup-italian-open-2026']]) {
