@@ -6,7 +6,9 @@ const read = p => readFileSync(new URL('../docs/' + p, import.meta.url), 'utf8')
 const html = read('index.html')
 const mainCss = read('main.css')
 const teamsCss = read('teams.css')
-const scripts = ['roster.js', 'media.js', 'core.js', 'teams.js', 'app.js']
+const scripts = [...html.matchAll(/<script src="\.\/([\w./-]+\.js)"><\/script>/g)].map(m => m[1])
+assert.equal(scripts.at(-1), 'app.js')
+assert.equal(new Set(scripts).size, scripts.length)
 const sources = Object.fromEntries(scripts.map(s => [s, read(s)]))
 const code = scripts.map(s => sources[s]).join('\n')
 const base = 'https://robocup-china-hsl.github.io/'
@@ -14,14 +16,14 @@ const base = 'https://robocup-china-hsl.github.io/'
 // Verify HTML shell stays modular (no inline styles or inline script blocks).
 assert.doesNotMatch(html, /<style\b/i)
 for (const [, attrs, body] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)) {
-  assert.match(attrs, /\bsrc="\.\/[\w.-]+\.js"/)
+  assert.match(attrs, /\bsrc="\.\/[\w./-]+\.js"/)
   assert.equal(body.trim(), '')
 }
 for (const file of ['main.css', 'teams.css', ...scripts]) {
   assert.ok(html.includes('./' + file), 'missing reference in index.html: ' + file)
 }
 
-const refs = [...(html + mainCss + teamsCss + sources['media.js'] + sources['core.js']).matchAll(/(?:url\(|["'])(\.\/(?:fonts|photos)\/[\w.-]+|\.\/(?:main|teams)\.css|\.\/(?:roster|media|core|teams|app)\.js)/g)]
+const refs = [...(html + mainCss + teamsCss + sources['media.js'] + sources['core.js']).matchAll(/(?:url\(|["'])(\.\/(?:fonts|photos)\/[\w.-]+|\.\/(?:main|teams)\.css|\.\/(?:data\/)?[\w-]+\.js)/g)]
 assert.ok(refs.length > 0)
 for (const [, path] of refs) {
   assert.ok(new URL(path, base).href.startsWith(base), path)
@@ -31,18 +33,18 @@ for (const [, path] of refs) {
 assert.doesNotMatch(html + mainCss + code, /\/api\/portal|fetch\(|(?:src|href)="\/|url\(\/|["']\/photos\//)
 assert.doesNotMatch(html + code, /chatgpt\.|#desk|#review|registration|signin-with|signout-with|提交报名|资料上传|审核|登录|<form\b|\/api\//i)
 
-// Verify unidirectional module loading: roster -> media -> core -> teams (without app/DOM).
+// Verify unidirectional module loading: data -> model -> search -> views (without app/DOM).
 const withHistory = runInNewContext(
-  sources['roster.js'] + `
+  scripts.filter(s => s.startsWith('data/')).map(s => sources[s]).join('\n') + `
   HSL.roster.clubs.past = { en: 'Past team', cn: '历史队', school: '', uni: '' }
   HSL.roster.rows.push(
     { id: 'past-china-2025', event: 'china-2025', team: 'past', division: 'KidSize' },
     { id: 'water-china-2025', event: 'china-2025', team: 'water', division: 'KidSize' },
     { id: 'seu-china-2025', event: 'china-2025', team: 'seu-unirobot', division: 'AdultSize' }
   )
-` + sources['core.js'] + '\n' + sources['teams.js'] + `
+` + scripts.filter(s => !s.startsWith('data/') && s !== 'app.js').map(s => sources[s]).join('\n') + `
   HSL.core.setEn(true)
-  const { teamIds, matchingTeams, teamSummary } = HSL.teams
+  const { teamIds } = HSL.model, { matchingTeams } = HSL.search, { teamSummary } = HSL.teams
   const badges = id => teamSummary(matchingTeams(id, '').teams[0])[2]
   ;[
     teamIds.length,
@@ -73,7 +75,7 @@ for (const lang of ['zh', 'en']) {
     document: { querySelector: s => dom[s], querySelectorAll: () => [], addEventListener() {}, documentElement: {} },
     window: { addEventListener() {}, scrollTo() {} },
     location: { hash: '#home' },
-    history: { replaceState(a, b, h) { context.location.hash = h } }
+    history: { replaceState(a, b, h) { if (h != null) context.location.hash = h } }
   }
   const run = expr => runInNewContext(expr, context)
   run(code)
@@ -149,21 +151,21 @@ for (const lang of ['zh', 'en']) {
 
   for (const slug of ['desk', 'review', 'registration', 'desk/hrt/file']) {
     check(slug)
-    assert.equal(run('HSL.teams.pageKey(HSL.core.labels())'), 'home')
+    assert.equal(run('HSL.router.pageKey(HSL.core.labels())'), 'home')
   }
 
   assert.equal(run('new Set(HSL.roster.rows.map(r=>r.id)).size'), run('HSL.roster.rows.length'))
   assert.equal(run('new Set(Object.values(HSL.roster.clubs).map(c=>c.en.toLowerCase())).size'), run('Object.keys(HSL.roster.clubs).length'))
-  assert.ok(run('HSL.roster.rows.every(r=>Object.hasOwn(HSL.roster.events,r.event)&&HSL.teams.participants(r).every(id=>Object.hasOwn(HSL.roster.clubs,id)))'))
+  assert.ok(run('HSL.roster.rows.every(r=>Object.hasOwn(HSL.roster.events,r.event)&&HSL.model.participants(r).every(id=>Object.hasOwn(HSL.roster.clubs,id)))'))
   assert.equal(run('HSL.roster.rows.filter(r=>r.guest).map(r=>r.entry).join()'), 'Starkit')
   assert.equal(run('Object.keys(HSL.roster.clubs).length'), 34)
-  assert.equal(run('HSL.teams.currentSeasonRecords.size'), 33)
-  assert.ok(run("Array.from(HSL.teams.currentSeasonRecords.values()).flat().every(r=>HSL.roster.events[r.event].season===HSL.roster.currentSeason)"))
-  assert.ok(run("HSL.roster.rows.filter(r=>r.event.startsWith('china-')).every(r=>r.division==='KidSize'&&r.evidence)"))
-  assert.ok(run(`HSL.teams.chinaArchiveIds.every(event=>(HSL.roster.events[event].games.KidSize||[]).every(([,a,score,b])=>
+  assert.equal(run('HSL.model.currentSeasonRecords.size'), 33)
+  assert.ok(run("Array.from(HSL.model.currentSeasonRecords.values()).flat().every(r=>HSL.roster.events[r.event].season===HSL.roster.currentSeason)"))
+  assert.ok(run("HSL.roster.rows.filter(r=>HSL.model.isChinaArchive(r.event)).every(r=>r.division==='KidSize'&&r.evidence)"))
+  assert.ok(run(`HSL.model.chinaArchiveIds.every(event=>(HSL.roster.events[event].games.KidSize||[]).every(([,a,score,b])=>
     /^\\d+:\\d+$/.test(score)&&[a,b].every(entry=>HSL.roster.rows.some(r=>r.event===event&&r.entry===entry))))`))
 
-  const worldRows = run('HSL.roster.rows.filter(r=>HSL.teams.isWorldArchive(r.event))')
+  const worldRows = run('HSL.roster.rows.filter(r=>HSL.model.isWorldArchive(r.event))')
   assert.equal(worldRows.length, 10)
   for (const r of worldRows) {
     assert.ok(['KidSize', 'AdultSize'].includes(r.division))
@@ -172,7 +174,7 @@ for (const lang of ['zh', 'en']) {
   }
   for (const r of run('HSL.roster.rows.filter(r=>r.record)')) {
     const group = r.configuration || r.division
-    const games = run(`HSL.teams.archiveGames('${r.event}','${group}',[HSL.roster.rows.find(r=>r.id==='${r.id}')])`)
+    const games = run(`HSL.model.archiveGames('${r.event}','${group}',[HSL.roster.rows.find(r=>r.id==='${r.id}')])`)
     const record = [0, 0, 0]
     for (const [, a, score, b] of games) {
       assert.ok(a === r.entry || b === r.entry)
@@ -223,29 +225,29 @@ for (const lang of ['zh', 'en']) {
   const listing = dom['#listing'].innerHTML
   assert.equal((listing.match(/<table>/g) || []).length, 1)
   assert.doesNotMatch(listing, /roster-block|线上赛排名|比赛名次|Online rank|Place/)
-  assert.deepEqual(new Set(allTeams), new Set(run('HSL.teams.teamIds')))
+  assert.deepEqual(new Set(allTeams), new Set(run('HSL.model.teamIds')))
   assert.doesNotMatch(listing, /Starkit|KidSize|AdultSize/)
-  const dancerEvents = run("HSL.teams.teamSummary(HSL.teams.matchingTeams('zjudancer','').teams[0])[3]").replace(/<[^>]*>/g, '')
+  const dancerEvents = run("HSL.teams.teamSummary(HSL.search.matchingTeams('zjudancer','').teams[0])[3]").replace(/<[^>]*>/g, '')
   assert.equal(dancerEvents, lang === 'zh'
     ? '2026 德国公开赛 · 2026 中国赛 · 2026 世界杯 · 2026 RCAP 澳门'
     : 'RoboCup German Open 2026 · RoboCup China Open 2026 · RoboCup 2026 · RCAP Macao 2026')
-  assert.deepEqual(Array.from(run('HSL.teams.getSelectedYears()')), [2026])
+  assert.deepEqual(Array.from(run('HSL.search.getSelectedYears()')), [2026])
   const choices = () => Array.from(dom['#division'].innerHTML.matchAll(/<option value="([^"]+)"/g), m => m[1])
   const current = ['Small', 'Middle', 'Large']
   const overviewNote = dom['#division-note'].textContent
   assert.match(overviewNote, /2026/)
   assert.deepEqual(choices(), current)
   // Verify multi-select Years behavior: [2025, 2026] keeps S/M/L; [2025] shows KidSize/AdultSize.
-  run('HSL.teams.setSelectedYears([2025, 2026])')
+  run('HSL.search.setSelectedYears([2025, 2026])')
   const mixedIds = listed()
   assert.ok(mixedIds.includes('power-intelligence'))
   assert.doesNotMatch(dom['#listing'].innerHTML, /KidSize|AdultSize/)
-  assert.equal(run('HSL.teams.formatYearLabel()'), '2025–2026')
+  assert.equal(run('HSL.search.formatYearLabel()'), '2025–2026')
   assert.deepEqual(choices(), current)
-  const mixedDancer = run("HSL.teams.teamSummary(HSL.teams.matchingTeams('zjudancer','').teams[0])[3]").replace(/<[^>]*>/g, '')
+  const mixedDancer = run("HSL.teams.teamSummary(HSL.search.matchingTeams('zjudancer','').teams[0])[3]").replace(/<[^>]*>/g, '')
   assert.match(mixedDancer, lang === 'zh' ? /2026 德国公开赛.*2025 世界杯.*2025 中国赛/ : /RoboCup German Open 2026.*RoboCup 2025.*RoboCup China Open 2025/)
   assert.doesNotMatch(mixedDancer, /2024|2023/)
-  run('HSL.teams.setSelectedYears([2025])')
+  run('HSL.search.setSelectedYears([2025])')
   const ids2025 = listed()
   assert.ok(ids2025.includes('power-intelligence'))
   assert.match(dom['#listing'].innerHTML, /KidSize/)
@@ -253,13 +255,13 @@ for (const lang of ['zh', 'en']) {
   assert.doesNotMatch(dom['#listing'].innerHTML, /<abbr|2026|2024|2023/)
   assert.deepEqual(choices(), ['KidSize', 'AdultSize'])
   // Empty selection means all years (includes 2026, so badges remain S/M/L only).
-  run('HSL.teams.setSelectedYears([])')
-  assert.equal(run('HSL.teams.formatYearLabel()'), lang === 'zh' ? '全部年份' : 'All years')
+  run('HSL.search.setSelectedYears([])')
+  assert.equal(run('HSL.search.formatYearLabel()'), lang === 'zh' ? '全部年份' : 'All years')
   const allYearIds = listed()
   assert.equal(allYearIds.length, 34)
   assert.doesNotMatch(dom['#listing'].innerHTML, /KidSize|AdultSize/)
-  for (const ev of run('HSL.teams.eventList()')) {
-    const short = run(`HSL.teams.eventShort('${ev}')`)
+  for (const ev of run('HSL.model.eventList()')) {
+    const short = run(`HSL.model.eventShort('${ev}')`)
     listed(short)
     const byKeyword = dom['#listing'].innerHTML
     const options = choices()
@@ -269,11 +271,11 @@ for (const lang of ['zh', 'en']) {
     assert.doesNotMatch(dom['#division-note'].textContent, /2026/)
   }
   run('HSL.teams.clearFilters()')
-  assert.deepEqual(Array.from(run('HSL.teams.getSelectedYears()')), [2026])
+  assert.deepEqual(Array.from(run('HSL.search.getSelectedYears()')), [2026])
 
   assert.deepEqual(listed('Starkit'), [])
-  assert.deepEqual(listed('German Open'), ['thu-hephaestus', 'zjudancer'])
-  assert.deepEqual(choices(), ['Small', 'AdultSize'])
+  assert.deepEqual(listed('German Open'), ['zjudancer'])
+  assert.deepEqual(choices(), ['Small'])
   assert.deepEqual(listed('German Open 2026'), ['zjudancer'])
   assert.deepEqual(listed('2025 德国公开赛 AdultSize'), ['thu-hephaestus'])
   assert.deepEqual(listed('German Open 2025 L'), [])
@@ -291,7 +293,7 @@ for (const lang of ['zh', 'en']) {
   const allBadges = badges(listing)
   assert.equal(Object.keys(allBadges).length, 33)
   assert.equal(allBadges['thu-hephaestus'], 'L')
-  run('HSL.teams.setSelectedYears([])')
+  run('HSL.search.setSelectedYears([])')
   assert.deepEqual(listed('', 'china-2025'), teams25)
   assert.deepEqual(badges(dom['#listing'].innerHTML), Object.fromEntries(teams25.map(id => [id, 'KidSize'])))
   assert.deepEqual(choices(), ['KidSize'])
@@ -309,13 +311,13 @@ for (const lang of ['zh', 'en']) {
   assert.deepEqual(listed('', 'world-2025'), ['cau-mountain-sea', 'thmos', 'thu-hephaestus', 'zjudancer'])
   assert.deepEqual(badges(dom['#listing'].innerHTML), { 'cau-mountain-sea': 'AdultSize', thmos: 'KidSizeAdultSize', 'thu-hephaestus': 'AdultSize', zjudancer: 'KidSize' })
 
-  for (const ev of run('HSL.teams.archiveIds')) {
+  for (const ev of run('HSL.model.archiveIds')) {
     const ids = listed('', ev)
     const records = run(`HSL.roster.rows.filter(r=>r.event==='${ev}'&&!r.guest)`)
     const hasConfigs = records.every(r => r.configuration)
     const sizes = Array.from(new Set(records.map(r => r.division)))
     const expectedChoices = hasConfigs
-      ? Array.from(run('Object.keys(HSL.teams.configurations)')).filter(k => records.some(r => r.configuration === k))
+      ? Array.from(run('Object.keys(HSL.model.configurations)')).filter(k => records.some(r => r.configuration === k))
       : sizes
     assert.deepEqual(choices(), expectedChoices)
     const expected = ids.map(id => [id, sizes.filter(d => records.some(r => (r.teams || [r.team]).includes(id) && r.division === d)).join('')])
@@ -349,15 +351,15 @@ for (const lang of ['zh', 'en']) {
   for (const name of names) assert.ok(listing.includes('>' + name.replaceAll('&', '&amp;') + '</a>'))
   for (const id of ['dut-future', 'pcms-hrg', 'seu-unirobot', 'geohbots', 'mountain', 'bigherox']) assert.ok(allTeams.includes(id))
   assert.ok(!allTeams.includes('csn'))
-  assert.ok(!listed('', 'china').includes('pcms-hrg'))
-  assert.deepEqual(listed('', 'macao'), ['pcms-hrg', 'zjudancer'])
+  assert.ok(!listed('', 'china-2026').includes('pcms-hrg'))
+  assert.deepEqual(listed('', 'macao-2026'), ['pcms-hrg', 'zjudancer'])
   assert.deepEqual(choices(), ['Middle'])
-  assert.deepEqual(listed('Large', 'macao'), [])
-  assert.deepEqual(listed('仁川 S'), listed('', 'incheon', 'Small'))
+  assert.deepEqual(listed('Large', 'macao-2026'), [])
+  assert.deepEqual(listed('仁川 S'), listed('', 'world-2026', 'Small'))
   assert.deepEqual(listed('2026 RCAP 天津 中型组'), ['cau-mountain-sea', 'thmos'])
   assert.deepEqual(listed('RCAP Beijing 2026'), ['aurora', 'cau-mountain-sea', 'dd-fantasy', 'haoye', 'vector-x', 'i-kid', 'sc-rob-x', 'thmos', 'thu-hephaestus', 'water', 'yuxin-zhanqing'])
   assert.deepEqual(listed('北京大师赛 M'), ['aurora', 'cau-mountain-sea', 'haoye', 'vector-x', 'i-kid', 'sc-rob-x', 'thmos', 'yuxin-zhanqing'])
-  run('HSL.teams.setSelectedYears([])')
+  run('HSL.search.setSelectedYears([])')
   assert.deepEqual(listed('Power Intelligence'), ['power-intelligence'])
   assert.deepEqual(listed('普瓦智能'), ['power-intelligence'])
   assert.deepEqual(listed('', 'beijing-2025'), ['cau-mountain-sea', 'geohbots', 'vector-x', 'i-kid', 'power-intelligence', 'thu-hephaestus', 'water'])
@@ -368,52 +370,52 @@ for (const lang of ['zh', 'en']) {
 
   const changsha = ['bigherox', 'hrt', 'jlu-aim', 'water']
   const advanced = ['bigherox', 'jlu-aim']
-  assert.ok(run("HSL.roster.rows.filter(r=>r.event==='changsha').every(r=>r.division==='Large' && Object.hasOwn(HSL.teams.configurations,r.configuration))"))
-  assert.deepEqual(listed('', 'changsha'), changsha)
+  assert.ok(run("HSL.roster.rows.filter(r=>r.event==='changsha-2026').every(r=>r.division==='Large' && Object.hasOwn(HSL.model.configurations,r.configuration))"))
+  assert.deepEqual(listed('', 'changsha-2026'), changsha)
   assert.deepEqual(choices(), ['Foundation', 'Advanced'])
   assert.equal((dom['#listing'].innerHTML.match(/>L<\/abbr>/g) || []).length, 4)
   assert.match(dom['#listing'].innerHTML, /Foundation \/ Advanced/)
-  assert.deepEqual(listed('Middle', 'changsha'), [])
-  assert.deepEqual(listed('', 'changsha', 'Foundation'), changsha)
-  assert.deepEqual(listed('', 'changsha', 'Advanced'), advanced)
+  assert.deepEqual(listed('Middle', 'changsha-2026'), [])
+  assert.deepEqual(listed('', 'changsha-2026', 'Foundation'), changsha)
+  assert.deepEqual(listed('', 'changsha-2026', 'Advanced'), advanced)
   assert.doesNotMatch(dom['#listing'].innerHTML, /Foundation/)
   assert.deepEqual(listed('长沙 L Foundation'), changsha)
-  assert.deepEqual(listed('Advanced L', 'changsha'), advanced)
-  run('HSL.teams.setSelectedYears([])')
+  assert.deepEqual(listed('Advanced L', 'changsha-2026'), advanced)
+  run('HSL.search.setSelectedYears([])')
   assert.deepEqual(listed('3v3'), ['bigherox', 'cau-mountain-sea', 'geohbots', 'hrt', 'vector-x', 'i-kid', 'jlu-aim', 'water'])
   assert.deepEqual(listed('5v5'), ['bigherox', 'cau-mountain-sea', 'i-kid', 'jlu-aim', 'power-intelligence', 'thu-hephaestus', 'water'])
   assert.deepEqual(listed('5对5'), ['bigherox', 'cau-mountain-sea', 'i-kid', 'jlu-aim', 'power-intelligence', 'thu-hephaestus', 'water'])
   run('HSL.teams.clearFilters()')
-  assert.deepEqual(listed('Advanced', 'changsha', 'Foundation'), [])
+  assert.deepEqual(listed('Advanced', 'changsha-2026', 'Foundation'), [])
   assert.deepEqual(listed('CSN'), ['bigherox', 'jlu-aim'])
-  assert.deepEqual(listed('浙江大学 M', 'macao'), ['zjudancer'])
-  assert.deepEqual(listed('ZJUDancer', 'incheon', 'Middle'), [])
-  assert.deepEqual(listed('Water L', 'changsha'), ['water'])
-  assert.deepEqual(listed('澳门 M', 'macao'), ['pcms-hrg', 'zjudancer'])
-  assert.deepEqual(listed('WHU United', 'incheon', 'Large'), ['whuai-invic'])
+  assert.deepEqual(listed('浙江大学 M', 'macao-2026'), ['zjudancer'])
+  assert.deepEqual(listed('ZJUDancer', 'world-2026', 'Middle'), [])
+  assert.deepEqual(listed('Water L', 'changsha-2026'), ['water'])
+  assert.deepEqual(listed('澳门 M', 'macao-2026'), ['pcms-hrg', 'zjudancer'])
+  assert.deepEqual(listed('WHU United', 'world-2026', 'Large'), ['whuai-invic'])
   assert.deepEqual(listed('Invic'), ['whuai-invic'])
   assert.deepEqual(Array.from(dom['#listing'].innerHTML.matchAll(/<abbr [^>]*>([SML])<\/abbr>/g), m => m[1]), ['S', 'M', 'L'])
   for (const [q, id] of Object.entries({ 'Vector X': 'vector-x', 'HyperYe': 'vector-x', 'WHUAI-Invic': 'whuai-invic', '550W': 'thmos', 'I-Teen': 'i-kid', 'PPT': 'namish1', 'Jinnan Vitality Team': 'namish1', 'HCL-Dancer': 'zjudancer', 'THU Hephaestus': 'thu-hephaestus', 'DUT_Future': 'dut-future' })) {
     assert.deepEqual(listed(q), [id], q)
   }
-  assert.deepEqual(listed('unmatched', 'china', 'Small'), [])
+  assert.deepEqual(listed('unmatched', 'china-2026', 'Small'), [])
   assert.ok(!dom['#clear'].hidden)
   run('HSL.teams.clearFilters()')
   assert.equal(dom['#listing'].innerHTML, listing)
   assert.ok(dom['#clear'].hidden)
   assert.equal(dom['#region'].value, '')
-  run('HSL.teams.setSelectedYears([])')
-  for (const ev of run('HSL.teams.eventList()')) {
-    assert.deepEqual(new Set(listed('', ev)), new Set(run('HSL.roster.rows.filter(r=>r.event===' + JSON.stringify(ev) + ').flatMap(HSL.teams.participants)')))
+  run('HSL.search.setSelectedYears([])')
+  for (const ev of run('HSL.model.eventList()')) {
+    assert.deepEqual(new Set(listed('', ev)), new Set(run('HSL.roster.rows.filter(r=>r.event===' + JSON.stringify(ev) + ').flatMap(HSL.model.participants)')))
   }
   run('HSL.teams.clearFilters()')
 
   openList('china')
   assert.equal(rowsShown(), 24)
   assert.equal(matchRows(), 36)
-  const chinaGames = run('HSL.roster.events.china.games')
+  const chinaGames = run('HSL.roster.events["china-2026"].games')
   for (const [division, games] of Object.entries(chinaGames)) {
-    const teams = run(`HSL.roster.rows.filter(r=>r.event==='china'&&r.division==='${division}')`)
+    const teams = run(`HSL.roster.rows.filter(r=>r.event==='china-2026'&&r.division==='${division}')`)
     assert.equal(games.length, 12)
     for (const r of teams) assert.equal(games.filter(([, a, , b]) => [a, b].includes(r.entry)).length, 3)
     for (const [stage, a, score, b, , regular, extra] of games) {
@@ -439,7 +441,7 @@ for (const lang of ['zh', 'en']) {
     [2025, ['TH-MOS', 'ZJUDancer', 'SEU-Unirobot', 'I-Kid'], ['1', '2', '3', '4']]
   ]) {
     check('china/' + year)
-    const records = run("HSL.roster.rows.filter(r=>r.event==='china-" + year + "').sort(HSL.teams.byRank)")
+    const records = run("HSL.roster.rows.filter(r=>r.event==='china-" + year + "').sort(HSL.model.byRank)")
     assert.deepEqual(Array.from(records, r => r.entry), entries)
     assert.deepEqual(Array.from(records, r => r.result ?? null), places)
     assert.equal(rowsShown(), entries.length)
@@ -454,7 +456,7 @@ for (const lang of ['zh', 'en']) {
     if (year === 2025) assert.match(dom['#listing'].innerHTML, /推定|Inferred/)
   }
 
-  for (const ev of run('HSL.teams.eventList()')) {
+  for (const ev of run('HSL.model.eventList()')) {
     openList('results', ev)
     assert.equal(rowsShown(), run('HSL.roster.rows.filter(r=>r.event===' + JSON.stringify(ev) + ').length'))
     if (ev === 'germany-2025') {
@@ -467,14 +469,14 @@ for (const lang of ['zh', 'en']) {
       assert.match(content, /robocup\.de\/news\/.*tsinghua\.edu\.cn\/info\/1182\/119130\.htm/)
       assert.doesNotMatch(content, /胜| W · |循环赛|round robin/)
     }
-    if (ev === 'germany' || ev === 'italy') {
+    if (ev === 'germany-2026' || ev === 'italy-2026') {
       assert.equal(rowsShown(), 1)
-      assert.equal(matchRows(), ev === 'germany' ? 6 : 5)
+      assert.equal(matchRows(), ev === 'germany-2026' ? 6 : 5)
       assert.match(dom['#listing'].innerHTML, /<strong>(冠军|1st)<\/strong>/)
-      assert.match(dom['#listing'].innerHTML, ev === 'germany' ? /5 胜 1 平 0 负|5 W · 1 D · 0 L/ : /3 胜 1 平 1 负|3 W · 1 D · 1 L/)
+      assert.match(dom['#listing'].innerHTML, ev === 'germany-2026' ? /5 胜 1 平 0 负|5 W · 1 D · 0 L/ : /3 胜 1 平 1 负|3 W · 1 D · 1 L/)
       assert.match(dom['#listing'].innerHTML, /hsl\.robocup\.org\//)
     }
-    if (ev.startsWith('china-')) {
+    if (run(`HSL.model.isChinaArchive('${ev}')`)) {
       assert.match(dom['#listing'].innerHTML, /<h3>KidSize<\/h3>/)
       assert.match(dom['#main'].innerHTML, /value="KidSize"/)
       assert.doesNotMatch(dom['#main'].innerHTML, /value="(Small|Middle|Large|AdultSize)"/)
@@ -485,7 +487,7 @@ for (const lang of ['zh', 'en']) {
         assert.match(dom['#listing'].innerHTML, lang === 'zh' ? /莫斯科物理技术学院/ : /Moscow Institute of Physics and Technology/)
       }
     }
-    if (ev.startsWith('world-')) {
+    if (run(`HSL.model.isWorldArchive('${ev}')`)) {
       const getListing = () => dom['#listing'].innerHTML
       const [kid, adult] = { 'world-2023': [8, 0], 'world-2024': [9, 9], 'world-2025': [11, 16] }[ev]
       assert.equal(matchRows(), kid + adult)
@@ -515,13 +517,14 @@ for (const lang of ['zh', 'en']) {
         assert.doesNotMatch(getListing(), /Boosted HTWK/)
       }
     }
-    if (ev === 'incheon') {
+    if (ev === 'world-2026') {
+      assert.equal(matchRows(), 94)
       const places = {
         Small: { ZJUDancer: 5, 'HUST-HRT': 6, 'I-Kid': 7, Mountain: 8, THMOS: 9 },
         Middle: { THMOS: 5, Invic: 6, 'CAU Mountain&Sea': 8 },
         Large: { 'PCMS-HRG': 6, 'DUT Future': 11, 'WHU United': 12 }
       }
-      const results = run("HSL.roster.rows.filter(r=>r.event==='incheon')")
+      const results = run("HSL.roster.rows.filter(r=>r.event==='world-2026')")
       for (const r of results) assert.match(r.result, /^\d+$/)
       for (const [division, teams] of Object.entries(places)) {
         for (const [name, place] of Object.entries(teams)) {
@@ -530,14 +533,16 @@ for (const lang of ['zh', 'en']) {
         }
       }
     }
-    if (ev === 'tianjin') {
+    if (ev === 'tianjin-2026') {
       assert.equal(matchRows(), 32)
       assert.equal((dom['#listing'].innerHTML.match(/class="extra-time"/g) || []).length, 1)
       assert.match(dom['#listing'].innerHTML, /TJArk/)
       assert.match(dom['#listing'].innerHTML, /CAU Mountain&amp;Sea<\/span><b>3:2<\/b><span>KURA/)
     }
-    if (ev === 'beijing') {
+    if (ev === 'beijing-2026') {
       assert.equal(matchRows(), 22)
+      assert.match(dom['#listing'].innerHTML, lang === 'zh' ? /八强/ : /Quarter-finals/)
+      assert.match(dom['#listing'].innerHTML, lang === 'zh' ? /十六强/ : /Round of 16/)
       assert.match(dom['#listing'].innerHTML, /Nongda Qinghe/)
       assert.match(dom['#listing'].innerHTML, /D\.D\.fantasy/)
       assert.match(dom['#listing'].innerHTML, /Aurora/)
@@ -572,7 +577,7 @@ for (const lang of ['zh', 'en']) {
       listed('I-Kid', ev)
       assert.equal(matchRows(), 6)
     }
-    if (ev === 'macao') {
+    if (ev === 'macao-2026') {
       assert.equal(matchRows(), 12)
       listed('', ev, 'U19 · Middle')
       assert.equal(matchRows(), 4)
@@ -583,7 +588,7 @@ for (const lang of ['zh', 'en']) {
       assert.equal(matchRows(), 8)
       assert.match(dom['#listing'].innerHTML, /HCL-Dancer<\/span><b>10:6<\/b><span>PCMS-HRG-Alpha/)
     }
-    if (ev === 'changsha') {
+    if (ev === 'changsha-2026') {
       assert.equal((dom['#listing'].innerHTML.match(/<td>CSN<small>/g) || []).length, 1)
       assert.equal(matchRows(), 19)
       assert.match(dom['#listing'].innerHTML, /瑞士轮第 7 名|Swiss rank 7/)
@@ -626,9 +631,9 @@ for (const lang of ['zh', 'en']) {
   assert.match(dom['#main'].innerHTML, lang === 'zh' ? /<td>5 月 2–4 日<\/td><td><a class="" href="#china">2026 中国赛<\/a><\/td>/ : /<td>2–4 May<\/td><td><a class="" href="#china">RoboCup China Open 2026<\/a><\/td>/)
   const germanOpen = lang === 'zh' ? '2025 德国公开赛' : 'RoboCup German Open 2025'
   assert.ok(dom['#main'].innerHTML.includes('href="https://www.robocup.org/events/63" target="_blank" rel="noopener noreferrer">' + germanOpen + '</a>'))
-  for (const [ev, path] of [['germany', '2026-robocup-german-open'], ['italy', 'robocup-italian-open-2026']]) {
+  for (const [ev, path] of [['germany-2026', '2026-robocup-german-open'], ['italy-2026', 'robocup-italian-open-2026']]) {
     const url = 'https://hsl.robocup.org/' + path + '/'
-    const name = run("HSL.teams.eventShort('" + ev + "')")
+    const name = run("HSL.model.eventShort('" + ev + "')")
     assert.ok(dom['#main'].innerHTML.includes('href="' + url + '" target="_blank" rel="noopener noreferrer">' + name + '</a>'))
   }
   for (const year of [2023, 2024, 2025]) assert.match(dom['#main'].innerHTML, new RegExp('href="#china/' + year + '"'))

@@ -1,6 +1,6 @@
 # RoboCup China HSL
 
-中国人形机器人足球联赛中英文网站。公开版包含赛事日历、新闻、联赛规则、队伍名录、成绩、技术资源和比赛影像。当前收录 34 支中国队伍（默认名录展示 2026 年参赛的 33 支），16 届赛事共 108 条参赛记录，其中 1 条为中国赛外籍参赛队伍。
+中国人形机器人足球联赛中英文网站。公开版包含赛事日历、新闻、联赛规则、队伍名录、成绩、技术资源和比赛影像。当前收录 34 支中国队伍（默认名录展示 2026 年参赛的 33 支），16 届赛事共 108 条参赛记录和 329 场比赛。参赛记录中含 1 条中国赛外籍队伍记录。
 
 ## GitHub Pages
 
@@ -21,37 +21,59 @@ npm start
 
 访问 [首页](http://127.0.0.1:3000/)、[队伍](http://127.0.0.1:3000/#teams)或[成绩](http://127.0.0.1:3000/#results)。也可以运行 `docker compose up --build -d` 预览同一版本。
 
+### 自动化检查
+
+`npm test` 只需要 Node.js，检查中英文页面、数据一致性、预览服务器和图片处理脚本。完整测试还会使用 jsdom 模拟筛选、浏览器历史记录、本地文件打开和赛季切换。首次运行完整测试时安装开发依赖。
+
+```sh
+npm ci --ignore-scripts
+npm run test:all
+```
+
+[GitHub Actions](./.github/workflows/test.yml) 在推送和拉取请求时执行完整测试。开发依赖不会加载到公开网页。
+
 ## 维护内容
 
-前端采用无构建单向分层结构（`roster.js` → `media.js` → `core.js` → `teams.js` → `app.js`），所有模块挂载在 `globalThis.HSL` 命名空间下，继续支持直接用浏览器通过 `file://` 打开：
+网站无需构建。浏览器按 [docs/index.html](./docs/index.html) 中的顺序加载普通脚本，模块通过 `globalThis.HSL` 共享数据，支持 `file://`、站点根路径和项目子路径。
 
 | 位置 | 内容 |
 | --- | --- |
-| [docs/index.html](./docs/index.html) | 精简 HTML 入口壳文件 |
-| [docs/main.css](./docs/main.css) | 字体声明、主布局与响应式样式 |
-| [docs/teams.css](./docs/teams.css) | 队伍名录、成绩表与逐场比分样式 |
-| [docs/roster.js](./docs/roster.js) | 统一赛事元数据（`events`/`upcoming`/`links`/`currentSeason`）、队伍、成绩与比分 |
-| [docs/media.js](./docs/media.js) | 画廊顺序、中英文图注、预览图、图片来源与双语新闻数据 |
-| [docs/core.js](./docs/core.js) | 双语切换、DOM/HTML 辅助函数、导航图标与通用渲染工具 |
-| [docs/teams.js](./docs/teams.js) | 队名归并、分组筛选、搜索、队伍主页、赛历与成绩表逻辑 |
-| [docs/app.js](./docs/app.js) | 页眉页脚、页面路由、首屏按需轮播、灯箱与全局事件委托 |
-| [docs/photos](./docs/photos) 和 [docs/fonts](./docs/fonts) | 经 Web 优化的展示图、预览缩略图、标识与字体文件 |
+| [config.js](./docs/data/config.js) | 当前赛季、世界杯通知和规则、联赛链接、尚未产生参赛记录的赛事 |
+| [events.js](./docs/data/events.js) | 赛事 ID、日期、举办地、成绩来源、赛历链接和旧网址别名 |
+| [matches.js](./docs/data/matches.js) | 各赛事按组别或赛制组织的比分 |
+| [clubs.js](./docs/data/clubs.js) 和 [entries.js](./docs/data/entries.js) | 队伍及其别名、参赛记录、名次、证据链接 |
+| [media.js](./docs/media.js) | 画廊、图注、图片来源和新闻 |
+| [core.js](./docs/core.js) | 语言切换、DOM、链接和通用页面组件 |
+| [model.js](./docs/model.js) | 赛事名称、队伍索引、联队成员和比分查询 |
+| [search.js](./docs/search.js) | 年份、赛事、队名和组别筛选 |
+| [router.js](./docs/router.js) | 地址解析、旧链接兼容和历史记录中的筛选条件 |
+| [results.js](./docs/results.js) | 成绩表、队伍详情和逐场比分 |
+| [teams.js](./docs/teams.js) | 队伍名录、中国赛年份导航、筛选控件和赛历 |
+| [app.js](./docs/app.js) | 页面组装、导航、首屏轮播、灯箱和交互 |
+| [main.css](./docs/main.css) 和 [teams.css](./docs/teams.css) | 主布局、响应式样式、名录和成绩表 |
+| [photos](./docs/photos) 和 [fonts](./docs/fonts) | 展示图、预览图、标识与字体 |
 
-### 赛事与队伍维护
+### 添加赛事和切换赛季
 
-- **统一赛事配置**：所有赛事（当季赛事与历届归档）均维护在 [docs/roster.js](./docs/roster.js) 的 `HSL.roster.events` 中，包含 `season`、`series`、`dates`、`venue`、`country`、`reports`、`games` 等字段。新增赛事只需更新 `docs/roster.js`，赛历表、成绩筛选、年份切换与来源链接会自动同步。
-- **跨赛季与年份筛选**：中国队伍名录提供可多选的“参赛年份（Years）”筛选器（默认仅选中最新年份，取消全部勾选等效于“全部年份”）。组别徽章、组别菜单和赛事列均随选中年份联动：仅选中 2025 年及以前时保留 `KidSize` / `AdultSize`；只要包含 2026 年及以后，组别列与组别筛选框仅显示 S、M、L。选择具体赛事或在关键词中输入往届赛事名时会自动放宽年份范围。
-- **队伍与联队**：队伍名录按 `clubs` 中的英文名排序，每队只显示一次；曾用名/别名维护在各队的 `aliases` 字段。添加参赛记录时，在 `rows` 中保留原始参赛名，用 `team` 指向固定队伍 ID；联队用 `teams` 存放各成员队 ID（例如长沙 CSN 在成绩表中占一行，BigHeroX 与 JLU AIM 的详情页都能查到）。外籍队伍用 `guest` 记录所属机构，仅列入比赛成绩；按赛报推定的名次标记 `inferred`。
-- **比分与加时**：所有赛事的逐场比分统一存放在对应 `events[id].games` 中，按组别或赛制分组。每场前五项为阶段、队伍一、比分、队伍二和当地时间，打过加时的场次再附常规时间比分与加时比分，主比分为总分。队伍详情自动将本队得分放在前面。
-- **特殊组别与赛制**：澳门的 Major 和 U19 中型组归入 M；长沙的两种赛制归入大型组（`division: "Large"`），按 `configuration` 筛选 Foundation（3v3）与 Advanced（5v5）。
+1. 在 `events.js` 新建带年份的永久 ID，例如 `world-2026`。填写 `season`、`series`、首日 `start`（YYYY-MM-DD）、双语 `dates`、`venue`、`country` 及资料来源。赛历和队伍履历按首日倒序排列。保留历史 ID 和 `legacyId`，旧链接 `#results/incheon` 会转到 `#results/world-2026`。
+2. 在 `clubs.js` 维护固定队伍 ID 与 `aliases`。在 `entries.js` 中保留当届参赛名，用 `team` 指向队伍。联队使用 `teams` 列出成员，成绩表只计一行，各成员履历都显示这条记录。中国赛外籍队伍用 `guest` 记录所属机构，仅列入比赛成绩。推定的名次标记 `inferred`。
+3. 在 `matches.js` 为 `events[id].games` 添加分组。每场只录一次，格式为 `[阶段, 队伍一, 总比分, 队伍二, 当地时间?, 常规比分?, 加时比分?]`。时间采用 `MM/DD HH:mm` 或 `MM/DD`，未知时省略。队名应与当届参赛名一致。队伍详情自动按本队在前显示比分。仁川世界杯的 94 场正赛对应 122 条本队出场记录。
+4. 换季时更新 `config.js` 的 `currentSeason`。世界杯公告的年份、地点、截止日期和组别限制由 `worldInfo` 提供，相关链接和名录年份分别维护在 `links` 与 `directoryYear`。其他待办赛事放在 `upcoming`，录入正式赛事时移出。`#china` 指向最近一届中国赛，往届使用 `#china/2025` 等地址。保留已发布的新闻和照片所对应的历史赛事。
+
+北京两届混合赛事统一使用 **RCAP Beijing Masters**。只收录中国队参加的正赛，包括中国队之间的比赛和中外对阵。2025 年共 39 场，2026 年共 22 场。
+
+### 查询规则
+
+- 队伍名录默认选择已有赛事的最新年份。可同时选多个年份，全部取消表示不限年份。“中国赛”“World Cup”等赛事词只在选定年份内查询。输入具体年份会暂时覆盖手选年份，清除关键词后恢复。重新勾选年份时会移除关键词中的年份。
+- 仅选旧赛季时显示 KidSize 和 AdultSize。跨越 `divisionChangeYear` 的总览显示 S、M、L，选择具体赛事时使用当届组别。澳门的 Major、U19 中型组归入 M。长沙的大型组可按 Foundation（3v3）与 Advanced（5v5）筛选。
+- 成绩页优先匹配完整参赛名。例如搜索 CSN 只列出该联队的成绩和比赛。浏览器前进、后退或切换语言时保留该页面的筛选条件。
 
 ### 图片与新闻维护
 
-- 画廊按 `galleryPhotos` 中的顺序显示，仅作新闻封面的图片放在 `photos` 中。照片的 `file` 指向经 Web 优化的高清展示图（长边上限 2400px），`preview` 指向宽 970px 的缩略图，供画廊、导航预览及移动端响应式加载；首屏轮播仅即时加载当前展示图，其余幻灯片按需预加载。
-- 新增高分辨率照片后，可运行 `npm run photos:optimize`（需本机安装 `ffmpeg` / `ffprobe`）自动压缩超大图并生成缺失的 `-preview.jpg`，随后在 [docs/media.js](./docs/media.js) 中更新 `ratio` 与 `preview`。
-- 新闻按日期从新到旧维护在 `HSL.media.stories` 中。照片来源见网页的“图片来源”栏目。
-
-修改后运行 `npm test`，再提交到 `main`。
+- 在 [media.js](./docs/media.js) 中按展示顺序维护 `galleryPhotos`。仅用于新闻封面的图片放在 `photos`，新闻在 `stories` 中按日期倒序排列。照片使用对应的赛事 ID，来源按赛事汇总，不受当前赛季影响。
+- 安装 ffprobe 后运行 `npm run photos:check` 查看处理计划。脚本会拒绝可能共用预览图的同名文件，检查模式不会写入照片或备份。
+- 执行 `npm run photos:optimize` 需要 ffmpeg 和 ffprobe。脚本会缩小长边超过 2400 px 的图片，尝试压缩大于 400 KiB 的文件，并为超过 250 KiB 的图片补充预览图。保留原扩展名。所有输出在临时目录中生成并校验后，脚本先备份再替换。备份位于 `backups/photos/run-*`，需要恢复时将该次备份中的同名文件复制回 `docs/photos/`。
+- 根据处理结果在 `media.js` 中维护 `ratio`（实际像素宽/高）、`preview` 和 `previewWidth`（默认 970，较小的预览图填写实际宽度）。修改后运行 `npm run test:all`。
 
 ## 历史备份
 

@@ -8,7 +8,13 @@
   },
   "scripts": {
     "start": "node scripts/serve.mjs",
-    "test": "node scripts/test-pages.mjs",
+    "test": "node scripts/test-pages.mjs && node --test scripts/test-data.mjs scripts/test-photos.mjs scripts/test-server.mjs",
+    "test:dom": "node --test scripts/test-dom.mjs",
+    "test:all": "npm test && npm run test:dom",
+    "photos:check": "node scripts/optimize-photos.mjs --dry-run",
     "photos:optimize": "node scripts/optimize-photos.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
   }
 }

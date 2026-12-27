@@ -12,7 +12,7 @@ const types={
   '.woff':'font/woff','.woff2':'font/woff2'
 }
 const paths=new Map()
-for (const folder of ['', 'photos/', 'fonts/']){
+for (const folder of ['', 'data/', 'photos/', 'fonts/']){
   for(const file of readdirSync(new URL(folder,root),{withFileTypes:true})){
     const name=folder+file.name
     const type=types[extname(name)]

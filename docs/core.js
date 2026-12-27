@@ -18,7 +18,9 @@ globalThis.HSL = globalThis.HSL || {};
   const ext = (href, label, cl = '') => '<a class="' + cl + '" href="' + href + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
   const link = (id, label, cl = '') => '<a class="' + cl + '" href="#' + id + '">' + label + '</a>';
   const route = () => location.hash.slice(1) || 'home';
-  const routePieces = () => { try { return decodeURIComponent(route()).split('/'); } catch { return []; } };
+  const routePieces = () => route().split('/').map(part => {
+    try { return decodeURIComponent(part); } catch { return ''; }
+  });
   const ico = (path, width = 20) => '<svg aria-hidden="true" width="' + width + '" height="' + width + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + path + '</svg>';
   const chevron = i => ico('<path d="' + (i > 0 ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7') + '"/>');
   const btn = (cl, name, content) => '<button class="' + cl + '" aria-label="' + name + '">' + content + '</button>';
