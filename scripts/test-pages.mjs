@@ -194,6 +194,11 @@ for (const lang of ['zh', 'en']) {
     check('team/' + alias)
     assert.equal(context.location.hash, '#team/' + canon)
   }
+  for (const alias of ['Invic', 'WHU%20United', 'WHUAI-Invic']) {
+    check('team/' + alias)
+    assert.equal(context.location.hash, '#team/whuai-invic')
+    assert.match(dom['#main'].innerHTML, /<h1>WHUAI-Invic<\/h1>/)
+  }
 
   function openList(mode, ev = '') {
     Object.assign(dom, {
@@ -394,6 +399,7 @@ for (const lang of ['zh', 'en']) {
   assert.deepEqual(listed('澳门 M', 'macao-2026'), ['pcms-hrg', 'zjudancer'])
   assert.deepEqual(listed('WHU United', 'world-2026', 'Large'), ['whuai-invic'])
   assert.deepEqual(listed('Invic'), ['whuai-invic'])
+  assert.match(dom['#listing'].innerHTML, /href="#team\/whuai-invic">WHUAI-Invic<\/a>/)
   assert.deepEqual(Array.from(dom['#listing'].innerHTML.matchAll(/<abbr [^>]*>([SML])<\/abbr>/g), m => m[1]), ['S', 'M', 'L'])
   for (const [q, id] of Object.entries({ 'Vector X': 'vector-x', 'HyperYe': 'vector-x', 'WHUAI-Invic': 'whuai-invic', '550W': 'thmos', 'I-Teen': 'i-kid', 'PPT': 'namish1', 'Jinnan Vitality Team': 'namish1', 'HCL-Dancer': 'zjudancer', 'THU Hephaestus': 'thu-hephaestus', 'DUT_Future': 'dut-future' })) {
     assert.deepEqual(listed(q), [id], q)

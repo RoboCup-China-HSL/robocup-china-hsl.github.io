@@ -55,8 +55,8 @@ HSL.roster.clubs = {
     "uni": "Beijing Information Science and Technology University"
   },
   "whuai-invic": {
-    "cn": "Invic",
-    "en": "Invic",
+    "cn": "WHUAI-Invic",
+    "en": "WHUAI-Invic",
     "school": "武汉大学",
     "uni": "Wuhan University"
   },
