@@ -30,6 +30,20 @@ globalThis.HSL = globalThis.HSL || {};
   }
 
   const eventIds = Object.keys(events);
+  const availableYears = [...new Set(eventIds.map(id => events[id].season))].sort((a, b) => b - a);
+  const latestYear = availableYears[0] ?? currentSeason;
+  let selectedYears = new Set([latestYear]);
+  const getSelectedYears = () => [...selectedYears].sort((a, b) => b - a);
+  const setSelectedYears = years => {
+    selectedYears = new Set((years || []).map(Number).filter(y => availableYears.includes(y)));
+  };
+  const activeYearsList = () => selectedYears.size ? getSelectedYears() : availableYears;
+  const formatYearLabel = (years = selectedYears) => {
+    if (!years.size || years.size === availableYears.length) return t('全部年份', 'All years');
+    const asc = [...years].sort((a, b) => a - b);
+    const contiguous = asc.length > 1 && asc.every((y, i) => i === 0 || y === asc[i - 1] + 1);
+    return contiguous ? asc[0] + '–' + asc[asc.length - 1] : asc.join(', ');
+  };
   const isCurrentSeason = id => Object.hasOwn(events, id) && events[id].season === currentSeason;
   const isArchive = id => Object.hasOwn(events, id) && events[id].season < currentSeason;
   const isChinaArchive = id => isArchive(id) && events[id].series === 'china';
@@ -153,16 +167,34 @@ globalThis.HSL = globalThis.HSL || {};
     return qs('', [['', t('全部组别', 'All divisions')], ...groups]) + configOptions;
   }
 
+  function yearPickerMarkup() {
+    const checkboxes = availableYears.map(y =>
+      '<label><input type="checkbox" data-year="' + y + '"' + (selectedYears.has(y) ? ' checked' : '') + '><span>' + y + '</span></label>'
+    ).join('');
+    return '<div class="year-filter"><span class="filter-label" id="years-label">' + t('参赛年份', 'Years') + '</span>' +
+      '<details id="years-picker" class="years-picker">' +
+      '<summary id="years-summary" aria-labelledby="years-label years-summary">' + esc(formatYearLabel()) + '</summary>' +
+      '<div class="years-menu" role="group" aria-labelledby="years-label">' + checkboxes +
+      '<button type="button" class="bare years-all">' + t('全部年份', 'All years') + '</button></div></details></div>';
+  }
+
+  function eventOptionsForYears(years, selectedEvent = '') {
+    const list = eventIds.filter(ev => !years.size || years.has(events[ev].season));
+    return qs(selectedEvent, [['', t('全部赛事', 'All events')], ...list.map(ev => [ev, eventName(ev)])]);
+  }
+
   function findControls(mode) {
     const teams = mode === 'teams';
-    const eventOpts = eventIds.map(ev => [ev, eventName(ev)]);
-    if (teams) eventOpts.unshift(['', t('全部赛事', 'All events')]);
+    const eventOpts = teams
+      ? [['', t('全部赛事', 'All events')], ...eventIds.filter(ev => !selectedYears.size || selectedYears.has(events[ev].season)).map(ev => [ev, eventName(ev)])]
+      : eventIds.map(ev => [ev, eventName(ev)]);
     const event = teams ? '' : mode === 'china' ? chinaEvent() : routePieces()[1] || 'china';
     const label = teams ? t('关键词', 'Search') : t('队伍或学校', 'Team or institution');
     const placeholder = teams
       ? t('队名、曾用名、学校、赛事或组别', 'Team, alias, school, event or division')
       : t('搜索队名、曾用名或学校', 'Search names, aliases or institutions');
     return '<div class="filters teamfilter"><label class="find">' + label + '<input id="query" type="search" placeholder="' + placeholder + '" autocomplete="off"></label>' +
+      (teams ? yearPickerMarkup() : '') +
       (mode === 'china' ? '' : '<label>' + t('赛事', 'Event') + '<select id="region">' + qs(event, eventOpts) + '</select></label>') +
       '<label>' + t('组别', 'Division') + '<select id="division">' + (teams ? '' : divisionOptions(event)) + '</select></label></div>' +
       '<div class="table-meta"><div id="total" aria-live="polite"></div><button class="bare" id="clear" hidden>' + t('清除筛选', 'Clear filters') + '</button></div><div id="listing"></div>';
@@ -213,7 +245,7 @@ globalThis.HSL = globalThis.HSL || {};
   ].join('|'))]));
 
   // A name identifies a team. All other terms must match the same entry.
-  function matchingTeams(query, event) {
+  function matchingTeams(query, event, years = selectedYears) {
     // Keep "RoboCup 2026" together so it doesn't also match "RoboCup China Open 2026".
     const words = query.trim().replace(/\brobocup\s+(\d{4})\b/ig, 'RoboCup$1').split(/\s+/).map(norm).filter(Boolean);
     const sizes = words.filter(w => sizeTerms.has(w)).map(w => sizeTerms.get(w));
@@ -222,24 +254,28 @@ globalThis.HSL = globalThis.HSL || {};
     // A location in an event name (e.g. China Open) can also occur in a school name.
     const eventWords = terms.filter((w, i) => Object.values(eventSearch).some(text => text.includes(w)) &&
       (terms.includes('rcap') || terms[i + 1] === 'open' || !allClubIds.some(id => teamSearch.get(id).includes(w))));
+    const explicitEvents = !!(event || eventWords.length);
     const matchedEvents = new Set(event ? [event] : eventWords.length ? eventIds.filter(ev => eventWords.every(w => eventSearch[ev].includes(w))) : []);
-    const candidates = event || words.length ? allClubIds : teamIds;
+    // Year filter applies unless user explicitly targeted a specific event via dropdown or keyword.
+    const yearSet = !explicitEvents && years && years.size ? new Set(years) : null;
     const teams = [];
-    for (const id of candidates) {
+    for (const id of allClubIds) {
       const keywords = terms.filter(w => eventWords.includes(w) || !teamSearch.get(id).includes(w));
       const scoped = !!(event || keywords.length || sizes.length);
       const records = teamRecords.get(id);
-      const entries = !scoped ? records : records.filter(r => {
+      const entries = records.filter(r => {
+        if (yearSet && !yearSet.has(events[r.event].season)) return false;
         if (event && event !== r.event) return false;
+        if (!scoped) return true;
         const tags = eventSearch[r.event] + '|' + norm(r.division) + (r.configuration
           ? '|' + norm(r.configuration) + '|' + configurations[r.configuration] + '|' + configurations[r.configuration].replace('v', '对')
           : '');
         return keywords.every(w => tags.includes(w)) && sizes.every(d => d === eventSize(r.division));
       });
       if (scoped && !event && !eventWords.length) for (const r of entries) matchedEvents.add(r.event);
-      if (entries.length) teams.push({ id, entries, scoped });
+      if (entries.length) teams.push({ id, entries, scoped, explicitEvents });
     }
-    return { teams, events: matchedEvents };
+    return { teams, events: matchedEvents, explicitEvents, yearSet };
   }
 
   const directorySizes = entries => {
@@ -247,21 +283,36 @@ globalThis.HSL = globalThis.HSL || {};
     return Object.keys(sizeKeywords).filter(d => sizes.has(d));
   };
 
-  function directoryDivisions(matchedEvents) {
-    // Use whole events for the menu, even if the query found only one team.
-    const rows = seed.filter(r => matchedEvents.size
-      ? matchedEvents.has(r.event) && participants(r).length
-      : isCurrentSeason(r.event) && participants(r).some(id => currentSeasonRecords.has(id)));
+  function hasModernSeason(yearSet) {
+    const years = yearSet ? [...yearSet] : availableYears;
+    return years.some(y => y >= 2026);
+  }
+
+  function filterBadgeSizes(sizes, explicitEvents, yearSet) {
+    if (explicitEvents) return sizes;
+    return hasModernSeason(yearSet) ? sizes.filter(d => Object.hasOwn(stages, d)) : sizes;
+  }
+
+  function directoryDivisions(matchedEvents, explicitEvents = false, yearSet = null) {
+    // Use whole events (or selected year scope) for the menu, even if the query found only one team.
+    const rows = seed.filter(r => {
+      if (!participants(r).length) return false;
+      if (matchedEvents.size) return matchedEvents.has(r.event);
+      if (yearSet) return yearSet.has(events[r.event].season);
+      return true;
+    });
     if (rows.length && rows.every(r => r.configuration)) {
       return Object.keys(configurations).filter(key => rows.some(r => r.configuration === key)).map(key => [key, configurationLabel(key)]);
     }
-    return directorySizes(rows).map(d => [d, Object.hasOwn(stages, d) ? d[0] + ' · ' + level(d) : d]);
+    const sizes = filterBadgeSizes(directorySizes(rows), explicitEvents, yearSet);
+    return sizes.map(d => [d, Object.hasOwn(stages, d) ? d[0] + ' · ' + level(d) : d]);
   }
 
-  function teamSummary({ id, entries, scoped }) {
+  function teamSummary({ id, entries, explicitEvents = false }, yearSet = null) {
     const club = clubs[id];
     const name = clubLink(id, club.en) + (!isEn() && club.cn !== club.en ? '<small>' + esc(club.cn) + '</small>' : '');
-    const badges = directorySizes(scoped ? entries : currentSeasonRecords.get(id) || entries).map(d =>
+    const badgeList = filterBadgeSizes(directorySizes(entries), explicitEvents, yearSet);
+    const badges = badgeList.map(d =>
       Object.hasOwn(stages, d) ? '<abbr title="' + level(d) + '">' + d[0] + '</abbr>' : '<span>' + d + '</span>'
     ).join('');
     const eventLabels = eventIds.map(ev => {
@@ -274,14 +325,18 @@ globalThis.HSL = globalThis.HSL || {};
     return [name, school(id), '<div class="team-sizes">' + (badges || '—') + '</div>', '<div class="team-events">' + eventLabels + '</div>'];
   }
 
-  function showDirectory({ teams, events: matchedEvents }, division) {
-    $('#division-note').textContent = matchedEvents.size || division
+  function showDirectory({ teams, events: matchedEvents, explicitEvents, yearSet }, division) {
+    const yearNote = yearSet
+      ? formatYearLabel(yearSet)
+      : t('全部年份', 'all years');
+    $('#division-note').textContent = explicitEvents || division
       ? t('按英文队名 A–Z 排列 · 组别以当届赛事为准', 'Teams A–Z · Divisions reflect each event’s rules')
-      : t('按英文队名 A–Z 排列 · 组别统计自 ' + currentSeason + ' 年参赛记录', 'Teams A–Z · Divisions reflect ' + currentSeason + ' participation');
+      : t('按英文队名 A–Z 排列 · 统计范围：' + yearNote + (hasModernSeason(yearSet) ? '（组别显示 S / M / L）' : ''),
+          'Teams A–Z · Years: ' + yearNote + (hasModernSeason(yearSet) ? ' (showing S / M / L divisions)' : ''));
     const rows = [];
     for (const match of teams) {
       const entries = division ? match.entries.filter(r => matchesDivision(r, division)) : match.entries;
-      if (entries.length) rows.push(teamSummary({ id: match.id, entries, scoped: match.scoped || !!division }));
+      if (entries.length) rows.push(teamSummary({ id: match.id, entries, explicitEvents: explicitEvents || !!division }, yearSet));
     }
     $('#total').textContent = t(rows.length + ' 支队伍', rows.length + (rows.length === 1 ? ' team' : ' teams'));
     const head = [t('队伍', 'Team'), t('学校', 'Institution'), t('参赛组别', 'Divisions'), t('参加过的赛事', 'Events')];
@@ -352,27 +407,59 @@ globalThis.HSL = globalThis.HSL || {};
       '<p class="hint">' + t('赛事资料', 'Sources') + ' · ' + sourceFor(ev, division) + '</p>';
   }
 
+  function isDefaultYears() {
+    return selectedYears.size === 1 && selectedYears.has(latestYear);
+  }
+
+  function syncYearPickerDom() {
+    const summary = $('#years-summary');
+    if (summary) summary.textContent = formatYearLabel();
+    const picker = $('#years-picker');
+    if (picker?.querySelectorAll) {
+      for (const box of picker.querySelectorAll('input[data-year]')) {
+        box.checked = selectedYears.has(Number(box.dataset.year));
+      }
+    }
+  }
+
   function clearFilters() {
     if (!$('#query')) return;
     $('#query').value = '';
     $('#division').value = '';
-    if ($('.directory')?.dataset.scope === 'teams' && $('#region')) $('#region').value = '';
+    if ($('.directory')?.dataset.scope === 'teams') {
+      selectedYears = new Set([latestYear]);
+      syncYearPickerDom();
+      if ($('#region')) {
+        $('#region').innerHTML = eventOptionsForYears(selectedYears, '');
+        $('#region').value = '';
+      }
+    }
     filterTeams();
   }
 
   function filterTeams(selected = $('#division').value) {
     const mode = $('.directory').dataset.scope, raw = $('#query').value;
-    const ev = mode === 'china' ? chinaEvent() : $('#region').value;
+    let ev = mode === 'china' ? chinaEvent() : $('#region').value;
     let matches;
     if (mode === 'teams') {
-      matches = matchingTeams(raw, ev);
-      const filter = $('#division'), choices = directoryDivisions(matches.events);
+      const regionEl = $('#region');
+      if (regionEl) {
+        const expectedEvents = eventOptionsForYears(selectedYears, ev);
+        if (regionEl.innerHTML !== expectedEvents) regionEl.innerHTML = expectedEvents;
+        const stillValid = !ev || !selectedYears.size || selectedYears.has(events[ev]?.season);
+        if (!stillValid) {
+          ev = '';
+          regionEl.value = '';
+        }
+      }
+      matches = matchingTeams(raw, ev, selectedYears);
+      const filter = $('#division'), choices = directoryDivisions(matches.events, matches.explicitEvents, matches.yearSet);
       const options = qs(null, [['', t('全部组别', 'All divisions')], ...choices]);
       if (filter.innerHTML !== options) filter.innerHTML = options;
       filter.value = choices.length > 1 && choices.some(([id]) => id === selected) ? selected : '';
     }
     const div = $('#division').value;
-    $('#clear').hidden = !raw && !div && !(mode === 'teams' && ev);
+    $('#clear').hidden = !raw && !div && !(mode === 'teams' && (ev || !isDefaultYears()));
     if (mode === 'teams') return showDirectory(matches, div);
     if (mode === 'results' && route() !== 'results/' + encodeURIComponent(ev) && (!routePieces()[1] || eventIds.includes(routePieces()[1]))) {
       history.replaceState(null, '', '#results/' + encodeURIComponent(ev));
@@ -508,7 +595,8 @@ globalThis.HSL = globalThis.HSL || {};
   }
 
   HSL.teams = {
-    stages, configurations, competitions, currentSeason,
+    stages, configurations, competitions, currentSeason, availableYears, latestYear,
+    getSelectedYears, setSelectedYears, formatYearLabel, syncYearPickerDom,
     eventList, currentEventIds, archiveIds, chinaArchiveIds, worldArchiveIds,
     isCurrentSeason, isArchive, isChinaArchive, isWorldArchive,
     eventName, eventShort, chinaEvent, participants, teamIds, currentSeasonRecords,

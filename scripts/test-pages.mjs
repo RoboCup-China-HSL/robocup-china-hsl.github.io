@@ -194,7 +194,18 @@ for (const lang of ['zh', 'en']) {
   }
 
   function openList(mode, ev = '') {
-    Object.assign(dom, { '.directory': { dataset: { scope: mode } }, '#query': { value: '' }, '#division': { value: '' }, '#division-note': {}, '#total': {}, '#listing': {}, '#region': { value: ev }, '#clear': {} })
+    Object.assign(dom, {
+      '.directory': { dataset: { scope: mode } },
+      '#query': { value: '' },
+      '#division': { value: '' },
+      '#division-note': {},
+      '#total': {},
+      '#listing': {},
+      '#region': { value: ev, innerHTML: '' },
+      '#years-picker': { addEventListener() {}, querySelectorAll: () => [] },
+      '#years-summary': {},
+      '#clear': {}
+    })
     check(ev ? 'results/' + ev : mode)
   }
   function listed(query = '', event = '', division = '') {
@@ -216,13 +227,37 @@ for (const lang of ['zh', 'en']) {
   assert.doesNotMatch(listing, /Starkit|KidSize|AdultSize/)
   const dancerEvents = run("HSL.teams.teamSummary(HSL.teams.matchingTeams('zjudancer','').teams[0])[3]").replace(/<[^>]*>/g, '')
   assert.equal(dancerEvents, lang === 'zh'
-    ? '2026 德国公开赛 · 2026 中国赛 · 2026 世界杯 · 2026 RCAP 澳门 · 2025 世界杯 · 2025 中国赛 · 2024 世界杯 · 2023 中国赛'
-    : 'RoboCup German Open 2026 · RoboCup China Open 2026 · RoboCup 2026 · RCAP Macao 2026 · RoboCup 2025 · RoboCup China Open 2025 · RoboCup 2024 · RoboCup China Open 2023')
+    ? '2026 德国公开赛 · 2026 中国赛 · 2026 世界杯 · 2026 RCAP 澳门'
+    : 'RoboCup German Open 2026 · RoboCup China Open 2026 · RoboCup 2026 · RCAP Macao 2026')
+  assert.deepEqual(Array.from(run('HSL.teams.getSelectedYears()')), [2026])
   const choices = () => Array.from(dom['#division'].innerHTML.matchAll(/<option value="([^"]+)"/g), m => m[1])
   const current = ['Small', 'Middle', 'Large']
   const overviewNote = dom['#division-note'].textContent
   assert.match(overviewNote, /2026/)
   assert.deepEqual(choices(), current)
+  // Verify multi-select Years behavior: [2025, 2026] keeps S/M/L; [2025] shows KidSize/AdultSize.
+  run('HSL.teams.setSelectedYears([2025, 2026])')
+  const mixedIds = listed()
+  assert.ok(mixedIds.includes('power-intelligence'))
+  assert.doesNotMatch(dom['#listing'].innerHTML, /KidSize|AdultSize/)
+  assert.equal(run('HSL.teams.formatYearLabel()'), '2025–2026')
+  assert.deepEqual(choices(), current)
+  const mixedDancer = run("HSL.teams.teamSummary(HSL.teams.matchingTeams('zjudancer','').teams[0])[3]").replace(/<[^>]*>/g, '')
+  assert.match(mixedDancer, lang === 'zh' ? /2026 德国公开赛.*2025 世界杯.*2025 中国赛/ : /RoboCup German Open 2026.*RoboCup 2025.*RoboCup China Open 2025/)
+  assert.doesNotMatch(mixedDancer, /2024|2023/)
+  run('HSL.teams.setSelectedYears([2025])')
+  const ids2025 = listed()
+  assert.ok(ids2025.includes('power-intelligence'))
+  assert.match(dom['#listing'].innerHTML, /KidSize/)
+  assert.match(dom['#listing'].innerHTML, /AdultSize/)
+  assert.doesNotMatch(dom['#listing'].innerHTML, /<abbr|2026|2024|2023/)
+  assert.deepEqual(choices(), ['KidSize', 'AdultSize'])
+  // Empty selection means all years (includes 2026, so badges remain S/M/L only).
+  run('HSL.teams.setSelectedYears([])')
+  assert.equal(run('HSL.teams.formatYearLabel()'), lang === 'zh' ? '全部年份' : 'All years')
+  const allYearIds = listed()
+  assert.equal(allYearIds.length, 34)
+  assert.doesNotMatch(dom['#listing'].innerHTML, /KidSize|AdultSize/)
   for (const ev of run('HSL.teams.eventList()')) {
     const short = run(`HSL.teams.eventShort('${ev}')`)
     listed(short)
@@ -233,6 +268,8 @@ for (const lang of ['zh', 'en']) {
     assert.deepEqual(choices(), options, short)
     assert.doesNotMatch(dom['#division-note'].textContent, /2026/)
   }
+  run('HSL.teams.clearFilters()')
+  assert.deepEqual(Array.from(run('HSL.teams.getSelectedYears()')), [2026])
 
   assert.deepEqual(listed('Starkit'), [])
   assert.deepEqual(listed('German Open'), ['thu-hephaestus', 'zjudancer'])
@@ -254,6 +291,7 @@ for (const lang of ['zh', 'en']) {
   const allBadges = badges(listing)
   assert.equal(Object.keys(allBadges).length, 33)
   assert.equal(allBadges['thu-hephaestus'], 'L')
+  run('HSL.teams.setSelectedYears([])')
   assert.deepEqual(listed('', 'china-2025'), teams25)
   assert.deepEqual(badges(dom['#listing'].innerHTML), Object.fromEntries(teams25.map(id => [id, 'KidSize'])))
   assert.deepEqual(choices(), ['KidSize'])
@@ -294,7 +332,6 @@ for (const lang of ['zh', 'en']) {
   assert.deepEqual(listed('ZJUDancer'), ['zjudancer'])
   assert.equal(badges(dom['#listing'].innerHTML).zjudancer, 'SM')
   assert.ok(dom['#listing'].innerHTML.includes('2023'))
-  assert.equal(dom['#division-note'].textContent, overviewNote)
   listed('', 'world-2025', 'AdultSize')
   dom['#region'].value = 'china-2023'
   run('HSL.teams.filterTeams()')
@@ -320,9 +357,11 @@ for (const lang of ['zh', 'en']) {
   assert.deepEqual(listed('2026 RCAP 天津 中型组'), ['cau-mountain-sea', 'thmos'])
   assert.deepEqual(listed('RCAP Beijing 2026'), ['aurora', 'cau-mountain-sea', 'dd-fantasy', 'haoye', 'vector-x', 'i-kid', 'sc-rob-x', 'thmos', 'thu-hephaestus', 'water', 'yuxin-zhanqing'])
   assert.deepEqual(listed('北京大师赛 M'), ['aurora', 'cau-mountain-sea', 'haoye', 'vector-x', 'i-kid', 'sc-rob-x', 'thmos', 'yuxin-zhanqing'])
+  run('HSL.teams.setSelectedYears([])')
   assert.deepEqual(listed('Power Intelligence'), ['power-intelligence'])
   assert.deepEqual(listed('普瓦智能'), ['power-intelligence'])
   assert.deepEqual(listed('', 'beijing-2025'), ['cau-mountain-sea', 'geohbots', 'vector-x', 'i-kid', 'power-intelligence', 'thu-hephaestus', 'water'])
+  run('HSL.teams.clearFilters()')
   assert.deepEqual(listed('中型组'), listed('', '', 'Middle'))
   assert.ok(Object.values(badges(dom['#listing'].innerHTML)).every(d => d === 'M'))
   assert.doesNotMatch(dom['#listing'].innerHTML, /2025|2024|2023/)
@@ -340,9 +379,11 @@ for (const lang of ['zh', 'en']) {
   assert.doesNotMatch(dom['#listing'].innerHTML, /Foundation/)
   assert.deepEqual(listed('长沙 L Foundation'), changsha)
   assert.deepEqual(listed('Advanced L', 'changsha'), advanced)
+  run('HSL.teams.setSelectedYears([])')
   assert.deepEqual(listed('3v3'), ['bigherox', 'cau-mountain-sea', 'geohbots', 'hrt', 'vector-x', 'i-kid', 'jlu-aim', 'water'])
   assert.deepEqual(listed('5v5'), ['bigherox', 'cau-mountain-sea', 'i-kid', 'jlu-aim', 'power-intelligence', 'thu-hephaestus', 'water'])
   assert.deepEqual(listed('5对5'), ['bigherox', 'cau-mountain-sea', 'i-kid', 'jlu-aim', 'power-intelligence', 'thu-hephaestus', 'water'])
+  run('HSL.teams.clearFilters()')
   assert.deepEqual(listed('Advanced', 'changsha', 'Foundation'), [])
   assert.deepEqual(listed('CSN'), ['bigherox', 'jlu-aim'])
   assert.deepEqual(listed('浙江大学 M', 'macao'), ['zjudancer'])
@@ -361,9 +402,11 @@ for (const lang of ['zh', 'en']) {
   assert.equal(dom['#listing'].innerHTML, listing)
   assert.ok(dom['#clear'].hidden)
   assert.equal(dom['#region'].value, '')
+  run('HSL.teams.setSelectedYears([])')
   for (const ev of run('HSL.teams.eventList()')) {
     assert.deepEqual(new Set(listed('', ev)), new Set(run('HSL.roster.rows.filter(r=>r.event===' + JSON.stringify(ev) + ').flatMap(HSL.teams.participants)')))
   }
+  run('HSL.teams.clearFilters()')
 
   openList('china')
   assert.equal(rowsShown(), 24)

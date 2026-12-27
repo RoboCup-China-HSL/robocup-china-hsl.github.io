@@ -40,7 +40,7 @@ npm start
 ### 赛事与队伍维护
 
 - **统一赛事配置**：所有赛事（当季赛事与历届归档）均维护在 [docs/roster.js](./docs/roster.js) 的 `HSL.roster.events` 中，包含 `season`、`series`、`dates`、`venue`、`country`、`reports`、`games` 等字段。新增赛事只需更新 `docs/roster.js`，赛历表、成绩筛选、年份切换与来源链接会自动同步。
-- **跨赛季切换**：中国队伍名录默认范围与组别徽章由 `HSL.roster.currentSeason`（当前为 `2026`）驱动；切换新赛季时无需改动 `teams.js` 逻辑代码。历史赛季（`season < currentSeason`）的参赛记录保留 `KidSize` 和 `AdultSize`，均不折算为 S、M、L。
+- **跨赛季与年份筛选**：中国队伍名录提供可多选的“参赛年份（Years）”筛选器（默认仅选中最新年份，取消全部勾选等效于“全部年份”）。组别徽章、组别菜单和赛事列均随选中年份联动：仅选中 2025 年及以前时保留 `KidSize` / `AdultSize`；只要包含 2026 年及以后，组别列与组别筛选框仅显示 S、M、L。选择具体赛事或在关键词中输入往届赛事名时会自动放宽年份范围。
 - **队伍与联队**：队伍名录按 `clubs` 中的英文名排序，每队只显示一次；曾用名/别名维护在各队的 `aliases` 字段。添加参赛记录时，在 `rows` 中保留原始参赛名，用 `team` 指向固定队伍 ID；联队用 `teams` 存放各成员队 ID（例如长沙 CSN 在成绩表中占一行，BigHeroX 与 JLU AIM 的详情页都能查到）。外籍队伍用 `guest` 记录所属机构，仅列入比赛成绩；按赛报推定的名次标记 `inferred`。
 - **比分与加时**：所有赛事的逐场比分统一存放在对应 `events[id].games` 中，按组别或赛制分组。每场前五项为阶段、队伍一、比分、队伍二和当地时间，打过加时的场次再附常规时间比分与加时比分，主比分为总分。队伍详情自动将本队得分放在前面。
 - **特殊组别与赛制**：澳门的 Major 和 U19 中型组归入 M；长沙的两种赛制归入大型组（`division: "Large"`），按 `configuration` 筛选 Foundation（3v3）与 Advanced（5v5）。

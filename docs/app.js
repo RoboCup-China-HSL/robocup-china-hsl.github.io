@@ -6,6 +6,7 @@ globalThis.HSL = globalThis.HSL || {};
   const { $, all, isEn, setEn, t, esc, ext, link, ico, chevron, btn, logo, flags, textures, labels, divisions, social, tabular, h, p, row } = HSL.core;
   const {
     currentEventIds, eventName, chinaEvent, divisionOptions,
+    getSelectedYears, setSelectedYears, syncYearPickerDom,
     pageKey, teamsPanel, chinaPanel, results, filterTeams, clearFilters, profile,
     calendarData, worldHistoryIds
   } = HSL.teams;
@@ -321,6 +322,20 @@ globalThis.HSL = globalThis.HSL || {};
         if (old[i]) $(q).value = old[i];
         $(q).oninput = () => filterTeams();
       });
+      const picker = $('#years-picker');
+      if (picker) {
+        picker.addEventListener('change', e => {
+          const box = e.target.closest('input[data-year]');
+          if (!box) return;
+          const next = new Set(getSelectedYears());
+          const y = Number(box.dataset.year);
+          if (box.checked) next.add(y);
+          else next.delete(y);
+          setSelectedYears([...next]);
+          syncYearPickerDom();
+          filterTeams();
+        });
+      }
       filterTeams(old[1]);
     }
     if (!keep) window.scrollTo(0, 0);
@@ -332,9 +347,12 @@ globalThis.HSL = globalThis.HSL || {};
 
   document.addEventListener('click', e => {
     const o = e.target, b = o.closest('button,a');
+    const picker = $('#years-picker');
+    if (picker?.open && !o.closest('#years-picker')) picker.open = false;
     if (!o.closest('.main-nav,.burger') || o.closest('a')) navReset();
     if (b?.matches('.skip')) { e.preventDefault(); $('#main').focus(); $('#main').scrollIntoView(); return; }
     if (!b) { if (o === viewer) viewer.close(); return; }
+    if (b.matches('.years-all')) { setSelectedYears([]); syncYearPickerDom(); filterTeams(); return; }
     if (b.matches('a[href^="#"]') && b.hash === location.hash) { window.scrollTo(0, 0); return; }
     if (b.matches('#clear')) { clearFilters(); return; }
     if (b.matches('.language')) { setEn(!isEn()); render(true); $('.language').focus({ preventScroll: true }); }
@@ -351,7 +369,13 @@ globalThis.HSL = globalThis.HSL || {};
 
   document.addEventListener('keydown', e => {
     if (viewer.open) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') showPhoto(current + (e.key === 'ArrowRight' ? 1 : -1)); return; }
-    if (e.key === 'Escape') { const f = $('.nav-item[aria-expanded=true]') || $('.burger[aria-expanded=true]'); navReset(!f || f.matches('.burger')); f?.focus(); }
+    if (e.key === 'Escape') {
+      const picker = $('#years-picker');
+      if (picker?.open) { picker.open = false; picker.querySelector('summary')?.focus(); return; }
+      const f = $('.nav-item[aria-expanded=true]') || $('.burger[aria-expanded=true]');
+      navReset(!f || f.matches('.burger'));
+      f?.focus();
+    }
   });
 
   document.addEventListener('focusin', e => { if (!e.target.closest('header')) navReset(); });

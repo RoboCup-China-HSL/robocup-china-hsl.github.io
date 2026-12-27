@@ -50,6 +50,17 @@
 .directory[data-scope=teams] .teamfilter .find{flex:2 1 280px}
 .directory[data-scope=teams] .teamfilter :is(select,input){width:100%;height:50px;font-weight:400;color:var(--ink);background-color:white}
 .directory[data-scope=teams] .teamfilter label:last-child{min-width:160px}
+.year-filter{display:flex;flex-direction:column;gap:5px;min-width:132px;position:relative}
+.year-filter .filter-label{font-size:1rem;font-weight:600}
+.years-picker{position:relative}
+.years-picker summary{list-style:none;display:flex;align-items:center;height:50px;border:1px solid #a39794;border-radius:3px;padding:10px 42px 10px 14px;font-size:1.125rem;font-weight:400;color:var(--ink);cursor:pointer;white-space:nowrap;user-select:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M2 5L8 11L14 5' fill='none' stroke='%23c41620' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 13px center}
+.years-picker summary::-webkit-details-marker{display:none}
+.years-picker[open] summary{border-color:var(--primary)}
+.years-menu{position:absolute;top:calc(100% + 4px);left:0;z-index:40;min-width:100%;width:max-content;background:#fff;border:1px solid #a39794;border-radius:3px;box-shadow:0 8px 20px #0000001a;padding:6px 0}
+.directory[data-scope=teams] .teamfilter .years-menu label{display:flex;flex-direction:row;align-items:center;gap:10px;padding:7px 14px;font-size:1rem;font-weight:400;cursor:pointer;white-space:nowrap}
+.directory[data-scope=teams] .teamfilter .years-menu label:hover{background:#fff4f3}
+.directory[data-scope=teams] .teamfilter .years-menu input[type=checkbox]{width:16px;height:16px;accent-color:var(--primary);cursor:pointer;flex:none;margin:0;padding:0;border:0}
+.years-all{display:block;width:100%;text-align:left;padding:7px 14px 5px;margin-top:4px;border-top:1px solid #e6cdc9;font-size:.9375rem}
 .directory[data-scope=teams] .table-meta{min-height:32px;margin-bottom:6px}
 .directory[data-scope=teams] table{table-layout:fixed}
 .directory[data-scope=teams] :is(td,th):first-child{width:24%}
@@ -67,12 +78,12 @@
 .team-events span{display:inline-block;color:#444;vertical-align:top}
 @media(max-width:920px){
 .directory[data-scope=teams] .teamfilter .find{flex-basis:100%}
-.directory[data-scope=teams] .teamfilter label:not(.find){flex:1}
+.directory[data-scope=teams] .teamfilter label:not(.find),.directory[data-scope=teams] .teamfilter .year-filter{flex:1;min-width:0}
 .directory-intro{font-size:1rem}
 .directory[data-scope=teams] .teamfilter{gap:12px}
-.directory[data-scope=teams] .teamfilter :is(select,input){font-size:1rem;height:44px}
+.directory[data-scope=teams] .teamfilter :is(select,input),.directory[data-scope=teams] .years-picker summary{font-size:1rem;height:44px}
 .directory[data-scope=teams] .teamfilter label:last-child{min-width:0;flex:0 0 36%}
-.directory[data-scope=teams] .teamfilter select{padding-inline:9px 28px;background-position:right 7px center}
+.directory[data-scope=teams] .teamfilter select,.directory[data-scope=teams] .years-picker summary{padding-inline:9px 28px;background-position:right 7px center}
 .directory[data-scope=teams] .scrolltable{overflow:visible}
 .directory[data-scope=teams] table{display:block}
 .directory[data-scope=teams] thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
