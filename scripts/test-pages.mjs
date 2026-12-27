@@ -396,8 +396,9 @@ for (const lang of ['zh', 'en']) {
     assert.match(dom['#listing'].innerHTML, /<h3>KidSize<\/h3>/)
     assert.doesNotMatch(dom['#listing'].innerHTML, /Online rank|线上赛排名|AdultSize/)
     if (year === 2023) {
+      assert.match(dom['#listing'].innerHTML, /Starkit<\/span><b>8:0<\/b><span>ZJUDancer/)
       assert.match(dom['#listing'].innerHTML, /TH-MOS<\/span><b>2:0<\/b><span>ZJUDancer/)
-      assert.doesNotMatch(dom['#listing'].innerHTML, /#team\/starkit/)
+      assert.doesNotMatch(dom['#listing'].innerHTML, /#team\/starkit|Institution \/ Country|学校 \/ 国家/)
     }
     if (year === 2025) assert.match(dom['#listing'].innerHTML, /推定|Inferred/)
   }
@@ -427,9 +428,10 @@ for (const lang of ['zh', 'en']) {
       assert.match(dom['#main'].innerHTML, /value="KidSize"/)
       assert.doesNotMatch(dom['#main'].innerHTML, /value="(Small|Middle|Large|AdultSize)"/)
       if (ev === 'china-2023') {
-        listed('Russia', ev, 'KidSize')
+        listed('Moscow Institute of Physics and Technology', ev, 'KidSize')
         assert.equal(rowsShown(), 1)
         assert.match(dom['#listing'].innerHTML, /Starkit/)
+        assert.match(dom['#listing'].innerHTML, lang === 'zh' ? /莫斯科物理技术学院/ : /Moscow Institute of Physics and Technology/)
       }
     }
     if (ev.startsWith('world-')) {
@@ -525,6 +527,7 @@ for (const lang of ['zh', 'en']) {
   for (const key of ['#query', '#division', '#region', '.directory']) delete dom[key]
   check('team/zjudancer')
   assert.match(dom['#main'].innerHTML, /ZJUDancer<\/td><td><b>4:1<\/b><\/td><td>Hamburg Bit-Bots/)
+  assert.match(dom['#main'].innerHTML, /ZJUDancer<\/td><td><b>0:8<\/b><\/td><td>Starkit/)
   assert.match(dom['#main'].innerHTML, /ZJUDancer<\/td><td><b>0:2<\/b><\/td><td>TH-MOS/)
   assert.match(dom['#main'].innerHTML, /#results\/china-2025[\s\S]+#results\/china-2023/)
   check('team/thmos')

@@ -391,7 +391,6 @@ globalThis.HSL = globalThis.HSL || {};
       const head = ev === 'china'
         ? t(['参赛队名', '学校', '线上赛排名', '分组', '比赛名次'], ['Entry', 'Institution', 'Online rank', 'Group', 'Place'])
         : t(['参赛队名', '学校', '成绩'], ['Entry', 'Institution', 'Result']);
-      if (list.some(r => r.guest)) head[1] = t('学校 / 国家', 'Institution / Country');
       html += '<section class="roster-block"><h3>' + esc(entryLevel(list[0])) + '</h3>' + tabular(head, list.map(r => {
         if (r.guest) return [esc(r.entry), esc(t(...r.guest)), resultCell(r)];
         const extraNames = r.teams ? [] : [trName(r.team)];

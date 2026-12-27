@@ -1444,6 +1444,12 @@ HSL.roster = {
           ],
           [
             "Group stage",
+            "Starkit",
+            "8:0",
+            "ZJUDancer"
+          ],
+          [
+            "Group stage",
             "TH-MOS",
             "2:0",
             "ZJUDancer"
@@ -3221,8 +3227,8 @@ HSL.roster = {
       "division": "KidSize",
       "entry": "Starkit",
       "guest": [
-        "俄罗斯",
-        "Russia"
+        "莫斯科物理技术学院",
+        "Moscow Institute of Physics and Technology"
       ],
       "result": "1",
       "evidence": "https://jjjjb.fjdaily.com/pc/att/202310/16/beea192f-6088-4e6a-87da-4c0698e8bc61.pdf#page=1"
