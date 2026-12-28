@@ -11,6 +11,8 @@ assert.equal(scripts.at(-1), 'app.js')
 assert.equal(new Set(scripts).size, scripts.length)
 const sources = Object.fromEntries(scripts.map(s => [s, read(s)]))
 const code = scripts.map(s => sources[s]).join('\n')
+// Exercise every archived record, including full restoration of hidden competitions.
+const fullSource = file => (file === 'catalog.js' ? 'HSL.roster.visibility.rcap = true;\n' : '') + sources[file]
 const base = 'https://robocup-china-hsl.github.io/'
 
 // Verify HTML shell stays modular (no inline styles or inline script blocks).
@@ -42,7 +44,7 @@ const withHistory = runInNewContext(
     { id: 'water-china-2025', event: 'china-2025', team: 'water', division: 'KidSize' },
     { id: 'seu-china-2025', event: 'china-2025', team: 'seu-unirobot', division: 'AdultSize' }
   )
-` + scripts.filter(s => !s.startsWith('data/') && s !== 'app.js').map(s => sources[s]).join('\n') + `
+` + scripts.filter(s => !s.startsWith('data/') && s !== 'app.js').map(fullSource).join('\n') + `
   HSL.core.setEn(true)
   const { teamIds } = HSL.model, { matchingTeams } = HSL.search, { teamSummary } = HSL.teams
   const badges = id => teamSummary(matchingTeams(id, '').teams[0])[2]
@@ -78,7 +80,7 @@ for (const lang of ['zh', 'en']) {
     history: { replaceState(a, b, h) { if (h != null) context.location.hash = h } }
   }
   const run = expr => runInNewContext(expr, context)
-  run(code)
+  run(scripts.map(fullSource).join('\n'))
   const check = hash => { context.location.hash = '#' + hash; run('HSL.app.render()'); assert.ok(dom['#main'].innerHTML.length > 30, hash) }
 
   // Verify hero slideshow defers off-screen slides so initial paint only fetches 1 hero image.

@@ -1,6 +1,7 @@
 'use strict';
 (() => {
-  const { events, links } = HSL.roster;
+  const { links } = HSL.roster;
+  const { events } = HSL.catalog;
   const { $, t, isEn, esc, ext, link, p, h, norm, tabular, routePieces } = HSL.core;
   const {
     currentSeason, configurations, configurationLabel, stages, isArchive, isChinaArchive, eventName,

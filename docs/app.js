@@ -1,8 +1,8 @@
 'use strict';
 globalThis.HSL = globalThis.HSL || {};
 (() => {
-  const { links, events, worldInfo: cup, directoryYear } = HSL.roster;
-  const { photos, galleryKeys, groupPhotos, heroKeys, slideKeys, stories: rawStories } = HSL.media;
+  const { links, worldInfo: cup, directoryYear } = HSL.roster;
+  const { events, hasRegional, photos, galleryKeys, groupPhotos, heroKeys, slideKeys, stories: rawStories } = HSL.catalog;
   const { $, all, isEn, setEn, t, esc, ext, link, ico, chevron, btn, logo, flags, textures, labels, divisions, social, tabular, h, p, row } = HSL.core;
   const { eventName, newestFirst } = HSL.model;
   const { setSelectedYears } = HSL.search;
@@ -61,7 +61,7 @@ globalThis.HSL = globalThis.HSL || {};
     return [
       [t('关于我们', 'About us'), 'game1', t('了解人形机器人足球联赛。', 'Meet the Humanoid Soccer League.'), [['RoboCup China HSL', 'about', 'leagues'], [t('组织与联系', 'People'), 'organization', 'contact'], [t('合作与致谢', 'Acknowledgements'), 'partners', 'credits']]],
       [t('赛事活动', 'Events'), 'china0', t('查看赛事影像', 'Photos and video'), [
-        [t('赛事系列', 'Competitions'), 'china', 'regional', 'world'],
+        [t('赛事系列', 'Competitions'), 'china', ...(hasRegional ? ['regional'] : []), 'world'],
         [t('快速查询', 'Quick links'), 'events', 'teams', 'results', 'media']
       ], 'media'],
       [cupName, 'game0', cupSummary(), [[t('赛事信息', 'Tournament'), 'world', 'leagues'], [t('竞赛公告', 'Notices'), 'news', [links.cfp, t('参赛通知全文', 'Call for participation')]], [t('参赛资料', 'For teams'), 'resources', 'contact']]],
@@ -73,16 +73,17 @@ globalThis.HSL = globalThis.HSL || {};
 
   function header() {
     const l = labels();
-    l.regional = t('亚太赛（RCAP）', 'RoboCup Asia-Pacific (RCAP)');
+    if (hasRegional) l.regional = t('亚太赛（RCAP）', 'RoboCup Asia-Pacific (RCAP)');
     const lang = '<button type="button" class="language" title="' + t('切换到英文', 'Switch to Chinese') + '" aria-label="' + t('切换到英文', 'Switch to Chinese') + '">' + flags[isEn() ? 0 : 1] + '<span lang="' + t('en', 'zh-CN') + '">' + t('EN', '中文') + '</span></button>';
     const nav = menuData().map(([name, key, desc, groups, photoLink], i) => {
       if (!groups) return '<li>' + link(key, name, 'nav-item') + '</li>';
       const item = m => typeof m === 'string' ? link(m, l[m], m === photoLink ? 'compact-link' : '') : ext(...m);
       const list = groups.map(([title, ...items]) => '<section><h3>' + title + '</h3>' + items.map(item).join('') + '</section>').join('');
-      const photo = photoLink
+      const photo = !photos[key] ? '' : photoLink
         ? link(photoLink, img(key, { preview: true }) + '<span>' + desc + ico('<path d="M3 12H21M14 5L21 12L14 19"/>', 23) + '</span>', 'menu-photo')
         : img(key, { preview: true }) + '<figcaption>' + desc + '</figcaption>';
-      return '<li><button class="nav-item" aria-expanded="false" aria-controls="menu-' + i + '">' + name + '</button><div hidden id="menu-' + i + '" class="mega' + (photoLink ? ' events-menu' : '') + '"><div class="frame mega-inner"><figure>' + photo + '</figure><div class="grouping">' + list + '</div></div></div></li>';
+      const figure = photo ? '<figure>' + photo + '</figure>' : '';
+      return '<li><button class="nav-item" aria-expanded="false" aria-controls="menu-' + i + '">' + name + '</button><div hidden id="menu-' + i + '" class="mega' + (photoLink ? ' events-menu' : '') + '"><div class="frame mega-inner">' + figure + '<div class="grouping">' + list + '</div></div></div></li>';
     }).join('');
     $('header').innerHTML = '<div class="frame mast">' + logo() + '<div class="header-right">' + lang + '<button class="burger" aria-controls="nav" aria-expanded="false" aria-label="' + t('导航菜单', 'Menu') + '">☰</button><nav id="nav" class="main-nav" aria-label="' + t('主导航', 'Main navigation') + '"><ul class="nav-list">' + nav + '</ul></nav></div></div>';
     const columns = [['RoboCup China HSL', 'about', 'organization', 'partners'], [t('赛事信息', 'Competitions'), 'events', 'teams', 'results'], [t('联赛资料', 'Information'), 'resources', 'news', 'media', 'credits']];

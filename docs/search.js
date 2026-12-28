@@ -1,6 +1,7 @@
 'use strict';
 (() => {
-  const { events, clubs, rows: seed, divisionChangeYear } = HSL.roster;
+  const { divisionChangeYear } = HSL.roster;
+  const { events, clubs, rows: seed } = HSL.catalog;
   const { t, norm } = HSL.core;
   const {
     eventIds, competitions, isArchive, allClubIds, teamRecords, participants,

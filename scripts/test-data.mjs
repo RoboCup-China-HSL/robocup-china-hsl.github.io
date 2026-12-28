@@ -5,10 +5,70 @@ import { runInNewContext } from 'node:vm'
 
 const read = file => readFileSync(new URL('../docs/' + file, import.meta.url), 'utf8')
 const scripts = [...read('index.html').matchAll(/<script src="\.\/([\w./-]+\.js)"><\/script>/g)].map(m => m[1])
-const scope = {}
-for (const file of scripts.filter(s => s !== 'app.js')) runInNewContext(read(file), scope, { filename: file })
+function load(rcap) {
+  const scope = {}
+  for (const file of scripts.filter(s => s !== 'app.js')) {
+    if (file === 'catalog.js') scope.HSL.roster.visibility.rcap = rcap
+    runInNewContext(read(file), scope, { filename: file })
+  }
+  return scope
+}
+const scope = load(true)
 const { roster, search, model, media } = scope.HSL
 const { rows, events } = roster
+
+test('series visibility changes every public index while preserving the complete archive', () => {
+  const site = load(false).HSL
+  const visible = site.catalog
+  const full = scope.HSL.catalog
+  const countGames = data => Object.values(data.events).flatMap(e => Object.values(e.games || {}).flat()).length
+  const totals = data => [
+    Object.keys(data.events).length, data.rows.length, countGames(data), Object.keys(data.clubs).length,
+    data.stories.length, Object.keys(data.photos).length, data.galleryKeys.length
+  ]
+  assert.deepEqual(totals(full), [16, 108, 329, 34, 15, 48, 45])
+  assert.deepEqual(totals(visible), [11, 67, 205, 27, 9, 34, 33])
+  for (const key of ['events', 'rows', 'clubs']) {
+    assert.equal(JSON.stringify(site.roster[key]), JSON.stringify(roster[key]), key)
+  }
+  assert.equal(JSON.stringify(site.media), JSON.stringify(media))
+  const keep = id => events[id].series !== 'rcap'
+  const keepPhoto = key => keep(media.photos[key].event)
+  assert.deepEqual(Object.keys(visible.events), Object.keys(events).filter(keep))
+  assert.deepEqual(Array.from(visible.rows, r => r.id), Array.from(rows.filter(r => keep(r.event)), r => r.id))
+  assert.deepEqual(Object.keys(visible.photos), Object.keys(media.photos).filter(keepPhoto))
+  for (const key of ['galleryKeys', 'slideKeys', 'heroKeys']) {
+    assert.deepEqual([...visible[key]], [...media[key]].filter(keepPhoto), key)
+  }
+  assert.deepEqual(Array.from(visible.stories, story => story[2]), Array.from(media.stories.filter(s => keepPhoto(s[1])), s => s[2]))
+  assert.equal(site.teams.calendarData().length, 12)
+  assert.equal(site.model.currentSeasonRecords.size, 26)
+  assert.equal(site.search.matchingTeams('', '', new Set([2025])).teams.length, 6)
+  for (const id of Object.keys(events).filter(id => !keep(id))) {
+    assert.equal(site.model.resolveEvent(id), undefined)
+    assert.equal(site.search.matchingEntries(id, '', '').length, 0)
+    assert.equal(site.model.archiveGames(id, Object.keys(events[id].games)[0], rows).length, 0)
+  }
+})
+
+test('hidden team names and aliases cannot match visible records in either search', () => {
+  const site = load(false).HSL
+  const allYears = new Set()
+  for (const query of ['RCAP', '亚太', 'RCAP Beijing Masters', '澳门邀请赛', 'HCL-Dancer', 'CSN',
+    '550W', 'PCMS-HRG-Delta', 'Blaze', 'PPT', 'SJTU-SZSH1', 'i-Know Team', 'CAU_COE', 'TJArk']) {
+    assert.equal(site.search.matchingTeams(query, '', allYears).teams.length, 0, query)
+    assert.equal(site.model.aliases.has(site.core.norm(query)), false, query)
+    for (const event of site.model.eventIds) {
+      assert.equal(site.search.matchingEntries(event, '', query).length, 0, event + ' ' + query)
+    }
+  }
+  for (const [query, id] of [['武汉大学', 'whuai-invic'], ['HyperYe', 'vector-x'], ['Vector X', 'vector-x'],
+    ['澳门培正中学', 'pcms-hrg'], ['天津理工大学', 'namish1'], ['数字山海1队', 'sjtu-szsh']]) {
+    assert.deepEqual(Array.from(site.search.matchingTeams(query, '', allYears).teams, t => t.id), [id], query)
+  }
+  assert.equal(site.model.teamRecords.get('seu-unirobot').length, 3)
+  assert.equal(site.model.currentSeasonRecords.has('seu-unirobot'), false)
+})
 
 test('event IDs, dates, old links, entries, and image credits resolve', () => {
   for (const [id, event] of Object.entries(events)) {

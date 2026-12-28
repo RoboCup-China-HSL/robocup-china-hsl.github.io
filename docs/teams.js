@@ -1,6 +1,7 @@
 'use strict';
 (() => {
-  const { events, clubs, rows: seed, upcoming, worldInfo } = HSL.roster;
+  const { worldInfo } = HSL.roster;
+  const { events, clubs, rows: seed, upcoming, isRegional } = HSL.catalog;
   const { $, t, esc, link, isEn, h, p, tabular } = HSL.core;
   const {
     eventIds, eventName, eventShort, availableYears, latestYear, chinaIds, chinaRoute,
@@ -184,7 +185,7 @@
       location: formatLocation(item.venue, item.country),
       route: item.calendarRoute,
       url: item.url,
-      regional: !!item.regional
+      regional: isRegional(item)
     }));
 
     const eventRows = newestFirst.map(id => {
@@ -197,7 +198,7 @@
         location: formatLocation(ev.venue, ev.country),
         route: ev.series === 'china' ? chinaRoute(id) : ev.calendarRoute,
         url: ev.calendarUrl || ev.url,
-        regional: !!ev.regional
+        regional: isRegional(ev)
       };
     });
     return [...upcomingRows, ...eventRows];

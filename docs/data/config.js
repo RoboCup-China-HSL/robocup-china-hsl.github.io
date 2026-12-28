@@ -2,6 +2,9 @@
 globalThis.HSL = globalThis.HSL || {};
 HSL.roster = {
   "currentSeason": 2026,
+  "visibility": {
+    "rcap": false
+  },
   "links": {
     "world": "https://hsl.robocup.org/robocup-2027/",
     "cfp": "https://hsl.robocup.org/robocup-2027/call-for-participation/",

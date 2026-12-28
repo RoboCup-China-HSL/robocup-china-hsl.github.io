@@ -1,6 +1,7 @@
 'use strict';
 (() => {
-  const { currentSeason, events, clubs, rows: seed } = HSL.roster;
+  const { currentSeason } = HSL.roster;
+  const { events, clubs, rows: seed, participants } = HSL.catalog;
   const { isEn, t, esc, norm, link, divisions } = HSL.core;
 
   const stages = { Small: 0, Middle: 1, Large: 2 };
@@ -56,7 +57,6 @@
   const clubLink = (id, name = trName(id)) => link('team/' + id, esc(name));
   // A joint entry counts once in the standings and belongs to every member's history.
   // Guest teams appear in China Open standings only.
-  const participants = r => r.guest ? [] : r.teams || [r.team];
   const teamRecords = new Map(Object.keys(clubs).map(id => [id, []]));
   for (const r of seed) for (const id of participants(r)) teamRecords.get(id).push(r);
 

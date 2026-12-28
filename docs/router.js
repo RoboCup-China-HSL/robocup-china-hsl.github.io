@@ -1,7 +1,7 @@
 'use strict';
 (() => {
   const { esc, norm, route, routePieces } = HSL.core;
-  const { events } = HSL.roster;
+  const { events, hiddenEventIds, hasRegional } = HSL.catalog;
   const { aliases, trName, chinaIds, chinaRoute, resolveEvent, defaultEvent } = HSL.model;
 
   function replace(path, state) {
@@ -28,6 +28,10 @@
 
   function pageKey(labels) {
     const [top, slug] = routePieces();
+    if ((top === 'regional' && !hasRegional) || (top === 'results' && hiddenEventIds.has(slug))) {
+      canonical('events');
+      return 'events';
+    }
     if (top === 'team' || (top === 'teams' && slug)) {
       const id = aliases.get(norm(slug || ''));
       if (!id) { canonical('teams'); return 'teams'; }
